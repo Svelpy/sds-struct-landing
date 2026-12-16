@@ -1,0 +1,9 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "sds-landing",
+	"compatibility_date": "2026-12-15",
+	// Static site: no Worker code, Cloudflare serves dist/ as is
+	"assets": {
+		"directory": "./dist"
+	}
+}

@@ -96,3 +96,11 @@ Las secciones claras comparten una sola lámina de fondo (`LoadPath.astro` y `sr
 - La deformada es el primer modo de vibración de la viga: con un scroll rápido, la viga sigue vibrando un momento después de que pasa la carga.
 - Para sumar un piso, basta con poner `data-floor` en una sección clara sin fondo propio. Las secciones oscuras tapan el dibujo.
 - Con "reducir movimiento" se ve el edificio quieto con la ruta completa, sin la carga. Sin JavaScript queda solo la retícula del papel.
+
+## Despliegue (Cloudflare Workers)
+
+El sitio se publica como archivos estáticos en un Worker (`wrangler.jsonc`). Los headers de caché están en `public/_headers`.
+
+- `npm run preview:cf` compila y lo sirve en local con el runtime de Cloudflare.
+- `npx wrangler login` inicia sesión en Cloudflare (solo la primera vez).
+- `npm run deploy` compila y publica.
