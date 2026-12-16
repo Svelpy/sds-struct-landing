@@ -1,0 +1,680 @@
+---
+import { Image } from 'astro:assets';
+import fallbackImage from '../assets/projects/galpon-delta-asuncion/cover.png';
+import WhatsApp from './icons/WhatsApp.astro';
+import { quoteMessage, site, whatsappLink } from '../data/site';
+
+const stages = [
+	{
+		title: 'Estructuración',
+		caption: 'Ejes, fundaciones y pórticos de sección variable, uno por uno.',
+	},
+	{
+		title: 'Cargas',
+		caption: 'Peso propio y carga de uso sobre la cubierta, viento sobre la fachada.',
+	},
+	{
+		title: 'Análisis',
+		caption: 'Deformada de los pórticos calculada por el método de rigidez, amplificada ×{amp}.',
+	},
+	{
+		title: 'Verificación',
+		caption: 'Relación demanda/capacidad de cada elemento. Resultados ilustrativos.',
+	},
+	{
+		title: 'Planos',
+		caption: 'El mismo modelo se aplana en la elevación del pórtico tipo, acotada para el plano.',
+	},
+];
+---
+
+<!--
+	A tall section whose stage stays pinned while the page scrolls through it: scrolling runs
+	the calculation of the reference warehouse, stage by stage, and ends on its drawing.
+	Without scripts, WebGL or with reduced motion, it is a regular full-height section.
+-->
+<section
+	id="inicio"
+	class="hero relative bg-cian text-white"
+	data-hero
+	data-state="loading"
+	data-copy="shown"
+	data-theme-dark
+	aria-labelledby="hero-title"
+>
+	<!-- The sheet background lives on the stage: the fallback image blends with it -->
+	<div class="hero-stage blueprint sticky top-0 overflow-hidden" data-hero-stage>
+		<div class="hero-viewport absolute inset-0" data-hero-viewport>
+			<Image
+				src={fallbackImage}
+				alt="Modelo 3D del galpón metálico de 67,5 × 30 m de DELTA Ingeniería, con pórticos de sección variable."
+				widths={[640, 960, 1280, 1627]}
+				sizes="(min-width: 1024px) 58vw, 100vw"
+				loading="eager"
+				class="hero-fallback"
+				data-hero-fallback
+			/>
+			<canvas
+				class="hero-canvas absolute inset-0 h-full w-full"
+				data-hero-canvas
+				role="img"
+				aria-label="Animación de un galpón metálico de 67,5 por 30 metros: se trazan sus ejes y pórticos, recibe cargas de gravedad y viento, se deforma, se colorea según la verificación de cada elemento y termina como la elevación acotada del pórtico tipo."
+			></canvas>
+			<div class="pointer-events-none absolute inset-0 overflow-hidden" data-hero-labels></div>
+		</div>
+
+		<div class="hero-sheet-frame" data-hero-sheet aria-hidden="true"></div>
+
+		<div class="hero-layer mx-auto max-w-7xl px-5 sm:px-8">
+			<div class="hero-copy" data-hero-copy>
+				<h1 id="hero-title" class="type-display">Estructuras seguras y eficientes</h1>
+				<p class="hero-lead mt-4 max-w-[34rem] text-[1.04rem] leading-snug sm:mt-5 sm:text-lead lg:mt-6">
+					Cálculo y diseño estructural a cualquier escala: estructuras metálicas, de hormigón armado y de
+					perfiles conformados en frío, con planos y memorias de cálculo listos para fabricar y construir.
+				</p>
+				<div class="mt-6 flex flex-wrap items-center gap-x-7 gap-y-2 sm:mt-7 lg:mt-8">
+					<a class="btn-primary btn-on-dark" href={whatsappLink(quoteMessage)} target="_blank" rel="noopener" data-hero-cta>
+						<WhatsApp />
+						Cotizar por WhatsApp
+					</a>
+					<a class="btn-quiet btn-quiet-dark hidden sm:inline-flex" href="#proyectos">Ver proyectos</a>
+				</div>
+
+				<dl class="hero-facts cajetin cajetin-dark mt-9 grid-cols-[auto_1fr]">
+					<div>
+						<dt class="type-label">Proyectos</dt>
+						<dd class="mt-0.5 text-h3 leading-none font-semibold font-stretch-90% tabular-nums" data-count-to={site.projectsDelivered}>
+							{site.projectsDelivered}
+						</dd>
+					</div>
+					<div>
+						<dt class="type-label">Clientes en</dt>
+						<dd class="type-data mt-1">{site.countries.join(', ')}</dd>
+					</div>
+					<div class="col-span-2">
+						<dt class="type-label">Modelo de referencia</dt>
+						<dd class="type-data mt-1">
+							Galpón de 67,5 × 30 m con pórticos de sección variable, DELTA Ingeniería, Asunción (2026)
+						</dd>
+					</div>
+				</dl>
+
+				<p class="hero-cue" aria-hidden="true">
+					<span class="hero-cue-line"></span>
+					Desplácese y vea cómo se calcula
+				</p>
+			</div>
+
+			<div
+				class="hero-legend absolute right-5 w-48 px-3 pt-2 pb-2.5 sm:right-8"
+				data-hero-legend
+				data-visible="false"
+			>
+				<p class="type-label">Relación demanda/capacidad</p>
+				<div
+					class="mt-2 h-2 bg-[linear-gradient(to_right,var(--color-ratio-0),var(--color-ratio-1),var(--color-ratio-2),var(--color-ratio-3),var(--color-ratio-4))]"
+				>
+				</div>
+				<div class="type-data mt-1 flex justify-between">
+					<span>0</span><span>0,5</span><span>1,0</span>
+				</div>
+			</div>
+
+			<dl class="hero-titleblock cajetin cajetin-dark grid-cols-[1fr_auto]" data-hero-titleblock data-visible="false" aria-hidden="true">
+				<div class="col-span-2">
+					<dt class="type-label">Proyecto</dt>
+					<dd class="type-data mt-0.5">Galpón de 67,5 × 30 m · DELTA Ingeniería</dd>
+				</div>
+				<div>
+					<dt class="type-label">Lámina</dt>
+					<dd class="type-data mt-0.5">Pórtico tipo, elevación</dd>
+				</div>
+				<div>
+					<dt class="type-label">N.º</dt>
+					<dd class="type-data mt-0.5">E-03</dd>
+				</div>
+				<div class="col-span-2 flex items-center justify-between gap-4">
+					<span class="text-[0.95rem] font-bold tracking-[0.04em] font-stretch-125%">SDS</span>
+					<span class="type-label text-right">Structures Design &amp; Solutions</span>
+				</div>
+			</dl>
+
+			<div class="hero-hud" data-hero-hud>
+				<div class="hero-hud-text">
+					<p class="hero-caption type-data" data-hero-caption aria-live="polite">{stages[0].caption}</p>
+					<a class="hero-skip" href="#servicios">Saltar animación</a>
+				</div>
+				<ol class="hero-tabs" aria-label="Etapas del cálculo">
+					{
+						stages.map((s, i) => (
+							<li>
+								<button
+									type="button"
+									class="hero-tab"
+									data-hero-tab={i}
+									data-caption={s.caption}
+									aria-current={i === 0 ? 'step' : undefined}
+								>
+									<span class="hero-tab-num" aria-hidden="true">
+										{i + 1}
+									</span>
+									<span class="hero-tab-title">{s.title}</span>
+								</button>
+							</li>
+						))
+					}
+				</ol>
+			</div>
+		</div>
+	</div>
+</section>
+
+<noscript>
+	<style>
+		.hero-fallback {
+			opacity: 1 !important;
+		}
+		.hero-hud,
+		.hero-cue {
+			display: none !important;
+		}
+	</style>
+</noscript>
+
+<style>
+	/* Pinned only when the scroll-driven sequence can run */
+	.hero-stage {
+		height: 100svh;
+		min-height: 36rem;
+	}
+
+	@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+		.hero:not([data-state='fallback']) {
+			height: 380svh;
+		}
+	}
+
+	.hero-viewport {
+		cursor: grab;
+	}
+
+	.hero-viewport[data-dragging] {
+		cursor: grabbing;
+	}
+
+	.hero-canvas {
+		opacity: 0;
+		transition: opacity 700ms ease;
+	}
+
+	[data-state='ready'] .hero-canvas {
+		opacity: 1;
+	}
+
+	/* No WebGL: the rendered model, inverted onto the blueprint */
+	.hero-fallback {
+		position: absolute;
+		inset: 18% 4% 22% 44%;
+		width: 52%;
+		height: 60%;
+		object-fit: contain;
+		filter: invert(1) hue-rotate(180deg) saturate(0.7) brightness(1.1);
+		mix-blend-mode: screen;
+		opacity: 0;
+		transition: opacity 400ms ease;
+	}
+
+	@media (max-width: 63.99rem) {
+		.hero-fallback {
+			inset: auto 4% 20% 4%;
+			width: 92%;
+			height: 40%;
+		}
+	}
+
+	[data-state='fallback'] .hero-fallback {
+		opacity: 1;
+	}
+
+	[data-state='fallback'] .hero-canvas,
+	[data-state='fallback'] .hero-hud,
+	[data-state='fallback'] .hero-cue,
+	[data-state='fallback'] .hero-legend,
+	[data-state='fallback'] .hero-titleblock {
+		display: none;
+	}
+
+	/* Layer over the canvas: text column, HUD, legend, title block */
+	.hero-layer {
+		position: absolute;
+		inset: 0;
+		display: grid;
+		grid-template-rows: 1fr auto;
+		gap: 1rem;
+		padding-top: 5.5rem;
+		padding-bottom: 1.1rem;
+		pointer-events: none;
+	}
+
+	.hero-layer > * {
+		pointer-events: auto;
+	}
+
+	.hero-copy {
+		align-self: start;
+		position: relative;
+		will-change: opacity, transform;
+	}
+
+	.hero-lead {
+		color: rgb(226 238 250 / 0.82);
+	}
+
+	.hero-facts {
+		display: none;
+	}
+
+	.hero-cue {
+		display: none;
+		align-items: center;
+		gap: 0.75rem;
+		margin-top: 1.1rem;
+		font-size: 0.875rem;
+		color: rgb(190 216 242 / 0.75);
+	}
+
+	.hero-cue-line {
+		position: relative;
+		width: 2.75rem;
+		height: 1px;
+		overflow: hidden;
+		background: rgb(190 216 242 / 0.25);
+	}
+
+	.hero-cue-line::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: var(--color-sds-blue-light);
+		animation: cue 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+	}
+
+	@keyframes cue {
+		0% {
+			transform: translateX(-100%);
+		}
+		60%,
+		100% {
+			transform: translateX(100%);
+		}
+	}
+
+	@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+		.hero:not([data-state='fallback']) .hero-cue {
+			display: flex;
+		}
+	}
+
+	@media (min-width: 40rem) {
+		.hero-cue {
+			margin-top: 1.75rem;
+		}
+	}
+
+	@media (min-width: 40rem) and (min-height: 46rem) {
+		.hero-facts {
+			display: grid;
+			max-width: 34rem;
+		}
+	}
+
+	/* Phones: the model preview under the text is small; its labels wait for the full view */
+	@media (max-width: 63.99rem) {
+		.hero-layer {
+			padding-top: 5rem;
+		}
+
+		[data-hero-labels] {
+			transition: opacity 300ms ease;
+		}
+
+		[data-copy='shown'] [data-hero-labels] {
+			opacity: 0;
+		}
+
+		:global(.hero-eje) {
+			width: 1.15rem;
+			height: 1.15rem;
+			font-size: 0.58rem;
+		}
+
+		:global(.hero-dim) {
+			font-size: 0.68rem;
+			transform: translateY(-0.7rem);
+		}
+
+		:global(.hero-dim.is-v) {
+			transform: rotate(-90deg) translateY(-0.7rem);
+		}
+	}
+
+	@media (min-width: 64rem) {
+		.hero-layer {
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			column-gap: 2.5rem;
+			padding-top: 6.5rem;
+			padding-bottom: 1.5rem;
+		}
+
+		.hero-copy {
+			grid-column: 1 / span 5;
+			align-self: center;
+		}
+
+		.hero-hud {
+			grid-column: 1 / -1;
+		}
+	}
+
+	/* HUD: caption and stage tabs */
+	.hero-hud {
+		align-self: end;
+		display: grid;
+		gap: 0.85rem;
+	}
+
+	.hero-hud-text {
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 1.5rem;
+	}
+
+	.hero-caption {
+		max-width: 46ch;
+		min-height: 2.7em;
+		color: rgb(214 232 250 / 0.85);
+		transition: opacity 300ms ease;
+	}
+
+	.hero-skip {
+		flex: none;
+		font-size: 0.85rem;
+		font-weight: 560;
+		font-stretch: 92%;
+		color: rgb(214 232 250 / 0.8);
+		text-decoration: underline;
+		text-decoration-color: rgb(214 232 250 / 0.35);
+		text-underline-offset: 0.3em;
+	}
+
+	.hero-skip:hover {
+		color: #fff;
+		text-decoration-color: #fff;
+	}
+
+	.hero-tabs {
+		display: grid;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		gap: 0.6rem;
+	}
+
+	@media (min-width: 64rem) {
+		.hero-hud {
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			column-gap: 2.5rem;
+			align-items: end;
+		}
+
+		.hero-hud-text {
+			grid-column: 1 / span 5;
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 0.35rem;
+		}
+
+		.hero-tabs {
+			grid-column: 6 / -1;
+			gap: 0.9rem;
+		}
+
+		/* While the text column is up, the caption gives way to it */
+		[data-copy='shown'] .hero-caption {
+			opacity: 0;
+		}
+	}
+
+	.hero-tab {
+		--p: 0;
+		position: relative;
+		display: flex;
+		width: 100%;
+		align-items: center;
+		gap: 0.5rem;
+		padding-top: 0.75rem;
+		text-align: left;
+		color: rgb(190 216 242 / 0.62);
+		box-shadow: inset 0 1px 0 rgb(190 216 242 / 0.25);
+		transition: color 200ms ease;
+	}
+
+	.hero-tab::before {
+		content: '';
+		position: absolute;
+		inset: 0 0 auto;
+		height: 2px;
+		background: var(--color-sds-blue-light);
+		transform-origin: left;
+		transform: scaleX(var(--p));
+	}
+
+	.hero-tab[aria-current='step'],
+	.hero-tab:hover {
+		color: #fff;
+	}
+
+	.hero-tab-num {
+		display: inline-grid;
+		place-items: center;
+		width: 1.45rem;
+		height: 1.45rem;
+		flex: none;
+		border: 1px solid currentColor;
+		border-radius: 999px;
+		font-size: 0.72rem;
+		font-weight: 650;
+		font-stretch: 80%;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.hero-tab[aria-current='step'] .hero-tab-num {
+		background: var(--color-sds-blue-light);
+		border-color: var(--color-sds-blue-light);
+		color: var(--color-cian);
+	}
+
+	.hero-tab-title {
+		min-width: 0;
+		font-size: 0.92rem;
+		line-height: 1.15;
+		font-weight: 600;
+		font-stretch: 88%;
+	}
+
+	@media (max-width: 47.99rem) {
+		.hero-tab-title {
+			display: none;
+		}
+
+		.hero-tab[aria-current='step'] .hero-tab-title {
+			display: block;
+			position: absolute;
+			left: 0;
+			top: calc(100% + 0.3rem);
+			white-space: nowrap;
+			font-size: 0.85rem;
+		}
+
+		.hero-hud {
+			padding-bottom: 1.6rem;
+		}
+
+		/* Room for the floating WhatsApp button */
+		.hero-tabs {
+			padding-right: 4.5rem;
+		}
+
+		.hero-tabs li:nth-child(n + 4) .hero-tab[aria-current='step'] .hero-tab-title {
+			left: auto;
+			right: 0;
+		}
+	}
+
+	/* Legend of the verification stage */
+	.hero-legend {
+		top: 5.25rem;
+		border: 1px solid rgb(190 216 242 / 0.3);
+		background: rgb(9 31 55 / 0.72);
+		backdrop-filter: blur(6px);
+		color: rgb(214 232 250 / 0.85);
+		opacity: 0;
+		visibility: hidden;
+		transition:
+			opacity 400ms ease,
+			visibility 0s linear 400ms;
+	}
+
+	@media (min-width: 64rem) {
+		.hero-legend {
+			top: 6.5rem;
+		}
+	}
+
+	.hero-legend :global(.type-label) {
+		color: rgb(214 232 250 / 0.75);
+	}
+
+	.hero-legend[data-visible='true'] {
+		opacity: 1;
+		visibility: visible;
+		transition: opacity 400ms ease;
+	}
+
+	/* Title block of the elevation sheet */
+	.hero-titleblock {
+		position: absolute;
+		right: 1.25rem;
+		bottom: calc(var(--hud-h, 7rem) + 1rem);
+		width: min(20rem, calc(100% - 2.5rem));
+		opacity: 0;
+		transform: translateY(0.75rem);
+		transition:
+			opacity 500ms ease,
+			transform 500ms cubic-bezier(0.2, 0, 0, 1);
+	}
+
+	@media (min-width: 40rem) {
+		.hero-titleblock {
+			right: 2rem;
+		}
+	}
+
+	@media (min-width: 64rem) {
+		.hero-titleblock {
+			width: 19rem;
+		}
+	}
+
+	.hero-titleblock[data-visible='true'] {
+		opacity: 1;
+		transform: none;
+	}
+
+	/* Sheet border that appears with the drawing */
+	.hero-sheet-frame {
+		position: absolute;
+		inset: 4.75rem 0.75rem calc(var(--hud-h, 7rem) + 0.25rem);
+		border: 1px solid rgb(190 216 242 / 0.4);
+		box-shadow: inset 0 0 0 5px rgb(9 31 55 / 0), inset 0 0 0 6px rgb(190 216 242 / 0.16);
+		pointer-events: none;
+		opacity: 0;
+	}
+
+	@media (min-width: 64rem) {
+		.hero-sheet-frame {
+			inset: 5.5rem max(1rem, calc((100vw - 80rem) / 2 + 1rem)) calc(var(--hud-h, 7rem) + 0.5rem);
+		}
+	}
+
+	/* Labels drawn by the scene */
+	:global(.hero-labels) {
+		pointer-events: none;
+	}
+
+	:global(.hero-eje) {
+		display: grid;
+		place-items: center;
+		width: 1.45rem;
+		height: 1.45rem;
+		border: 1px solid rgb(150 194 236 / 0.75);
+		border-radius: 999px;
+		background: var(--color-cian);
+		color: rgb(214 232 250 / 0.9);
+		font-size: 0.68rem;
+		font-weight: 600;
+		font-stretch: 80%;
+		font-variant-numeric: tabular-nums;
+	}
+
+	:global(.hero-eje.is-sheet) {
+		width: 1.7rem;
+		height: 1.7rem;
+		font-size: 0.8rem;
+		border-color: rgb(214 232 250 / 0.85);
+	}
+
+	:global(.hero-dim) {
+		display: block;
+		transform: translateY(-0.85rem);
+		padding: 0 0.3rem;
+		font-size: 0.78rem;
+		font-weight: 600;
+		font-stretch: 82%;
+		font-variant-numeric: tabular-nums;
+		color: rgb(214 232 250 / 0.92);
+		white-space: nowrap;
+	}
+
+	:global(.hero-dim.is-v) {
+		transform: rotate(-90deg) translateY(-0.85rem);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.hero-canvas,
+		.hero-fallback,
+		.hero-legend,
+		.hero-titleblock,
+		.hero-caption {
+			transition: none;
+		}
+	}
+</style>
+
+<script>
+	import { mountHero } from '../scripts/hero/mount';
+
+	document.querySelectorAll<HTMLElement>('[data-hero]').forEach((el) => mountHero(el));
+
+	// The project count rises once, as the page opens
+	const counter = document.querySelector<HTMLElement>('[data-count-to]');
+	if (counter && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		const to = Number(counter.dataset.countTo);
+		const start = performance.now();
+		const step = (now: number) => {
+			const k = Math.min(1, (now - start) / 1400);
+			counter.textContent = String(Math.round(to * (1 - (1 - k) ** 3)));
+			if (k < 1) requestAnimationFrame(step);
+		};
+		requestAnimationFrame(step);
+	}
+</script>

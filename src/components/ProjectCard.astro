@@ -1,0 +1,250 @@
+---
+import { Image } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
+import WhatsApp from './icons/WhatsApp.astro';
+import { whatsappLink } from '../data/site';
+
+interface Props {
+	entry: CollectionEntry<'projects'>;
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+const dialogId = `proyecto-${entry.id}`;
+const place = [data.city, data.country].filter(Boolean).join(', ');
+const quote = `Hola, vi el proyecto "${data.title}" en su sitio y quisiera cotizar algo similar.`;
+---
+
+{
+	data.featured ? (
+		<article class="project-card relative grid gap-6 lg:grid-cols-12 lg:gap-10">
+			<div class="project-media flex items-center justify-center p-5 sm:p-8 lg:col-span-8 lg:p-10">
+				<Image
+					data-card-image
+					src={data.cover}
+					alt={data.coverAlt}
+					widths={[640, 960, 1280, 1680]}
+					sizes="(min-width: 1280px) 760px, (min-width: 1024px) 60vw, 100vw"
+					class="h-auto w-full object-contain"
+				/>
+			</div>
+			<div class="flex flex-col lg:col-span-4 lg:py-3">
+				<h3 class="type-h3">
+					<button
+						type="button"
+						class="project-open text-left after:absolute after:inset-0"
+						data-open-dialog={dialogId}
+						aria-haspopup="dialog"
+					>
+						{data.title}
+					</button>
+				</h3>
+				<div class="mt-3 text-ink-soft">
+					<Content />
+				</div>
+				<dl class="facts mt-6">
+					<div>
+						<dt>Cliente</dt>
+						<dd>{data.client}</dd>
+					</div>
+					<div>
+						<dt>Lugar</dt>
+						<dd>{place}</dd>
+					</div>
+					<div>
+						<dt>Año</dt>
+						<dd>{data.year}</dd>
+					</div>
+					<div>
+						<dt>Claves</dt>
+						<dd>{data.keywords.join(', ')}</dd>
+					</div>
+				</dl>
+				<p class="project-more mt-6">Ver lámina completa</p>
+			</div>
+		</article>
+	) : (
+		<article class="project-card relative flex h-full flex-col">
+			<div class="project-media aspect-4/3 min-h-0 shrink-0 p-5">
+				<Image
+					data-card-image
+					src={data.cover}
+					alt={data.coverAlt}
+					widths={[400, 640, 800]}
+					sizes="(min-width: 1280px) 400px, (min-width: 1024px) 31vw, (min-width: 768px) 46vw, 100vw"
+					class="size-full object-contain"
+				/>
+			</div>
+			<div class="mt-4">
+				<h3 class="text-[1.0625rem] leading-snug font-semibold">
+					<button
+						type="button"
+						class="project-open text-left after:absolute after:inset-0"
+						data-open-dialog={dialogId}
+						aria-haspopup="dialog"
+					>
+						{data.title}
+					</button>
+				</h3>
+				<p class="mt-1.5 text-[0.9375rem] leading-snug text-ink-soft">{data.client}</p>
+				<p class="mt-0.5 text-[0.9375rem] leading-snug text-ink-mute tabular-nums">
+					{data.country}, {data.year}
+				</p>
+			</div>
+		</article>
+	)
+}
+
+<dialog id={dialogId} class="project-dialog" aria-labelledby={`${dialogId}-titulo`} closedby="any">
+	<div class="flex items-start justify-between gap-6 border-b border-rule px-5 py-4 sm:px-8 sm:py-5">
+		<h2 id={`${dialogId}-titulo`} class="type-h3 pt-1.5">
+			{data.title}
+		</h2>
+		<button type="button" class="btn-quiet shrink-0 py-1.5!" data-close-dialog>Cerrar</button>
+	</div>
+	<div class="grid lg:grid-cols-12">
+		<div class="space-y-6 p-5 sm:p-8 lg:col-span-8">
+			<Image
+				data-sheet-image
+				src={data.cover}
+				alt={data.coverAlt}
+				widths={[640, 960, 1280]}
+				sizes="(min-width: 1024px) 760px, 100vw"
+				loading="lazy"
+				class="mx-auto max-h-[60vh] w-auto object-contain"
+			/>
+			{
+				data.gallery.length > 0 && (
+					<ul class="grid gap-4 sm:grid-cols-2 sm:gap-6">
+						{data.gallery.map((item) => (
+							<li class="flex items-center justify-center rounded-lg border border-rule p-3">
+								<Image
+									src={item.src}
+									alt={item.alt}
+									widths={[320, 480, 720]}
+									sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 100vw"
+									loading="lazy"
+									class="max-h-72 w-auto object-contain"
+								/>
+							</li>
+						))}
+					</ul>
+				)
+			}
+		</div>
+		<aside class="border-t border-rule bg-paper lg:col-span-4 lg:border-t-0 lg:border-l">
+			<div class="p-5 sm:p-6">
+				<div class="text-ink-soft">
+					<Content />
+				</div>
+				<dl class="facts mt-6">
+					<div>
+						<dt>Cliente</dt>
+						<dd>{data.client}</dd>
+					</div>
+					<div>
+						<dt>Lugar</dt>
+						<dd>{place}</dd>
+					</div>
+					<div>
+						<dt>Año</dt>
+						<dd>{data.year}</dd>
+					</div>
+					<div>
+						<dt>Claves</dt>
+						<dd>{data.keywords.join(', ')}</dd>
+					</div>
+				</dl>
+				<a class="btn-primary mt-7" href={whatsappLink(quote)} target="_blank" rel="noopener">
+					<WhatsApp />
+					Cotizar un proyecto similar
+				</a>
+			</div>
+		</aside>
+	</div>
+</dialog>
+
+<style>
+	/* The drawing sits on a white plotted sheet; the text sits on the page */
+	.project-media {
+		background: #fff;
+		border: 1px solid var(--color-rule);
+		border-radius: 10px;
+		transition: border-color 200ms ease;
+	}
+
+	.project-card:hover .project-media {
+		border-color: var(--color-rule-strong);
+	}
+
+	.project-open {
+		outline: none;
+	}
+
+	.project-card:has(.project-open:focus-visible) {
+		outline: 2px solid var(--color-sds-blue);
+		outline-offset: 6px;
+		border-radius: 10px;
+	}
+
+	.project-card:hover .project-open {
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-decoration-color: rgb(14 39 66 / 0.4);
+		text-underline-offset: 0.22em;
+	}
+
+	.project-more {
+		font-weight: 550;
+		color: var(--color-sds-blue);
+	}
+
+	.project-dialog {
+		width: min(72rem, calc(100vw - 2rem));
+		max-width: none;
+		max-height: calc(100dvh - 2rem);
+		margin: auto;
+		padding: 0;
+		border: 1px solid var(--color-rule);
+		border-radius: 14px;
+		background: #fff;
+		color: var(--color-ink);
+		overflow: auto;
+		overscroll-behavior: contain;
+		box-shadow: 0 24px 64px -24px rgb(14 39 66 / 0.45);
+	}
+
+	.project-dialog::backdrop {
+		background: rgb(14 39 66 / 0.55);
+	}
+
+	/* Plain open only; when the sheet grows from its card (data-morph) the view transition
+	   does the motion, and the mark stays until close so the animation never restarts */
+	.project-dialog[open]:not([data-morph]) {
+		animation: dialog-in 200ms ease-out;
+	}
+
+	@keyframes dialog-in {
+		from {
+			opacity: 0;
+			transform: translateY(10px);
+		}
+	}
+
+	@media (max-width: 40rem) {
+		.project-dialog {
+			width: 100vw;
+			height: 100dvh;
+			max-height: 100dvh;
+			border: 0;
+			border-radius: 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.project-dialog[open]:not([data-morph]) {
+			animation: none;
+		}
+	}
+</style>

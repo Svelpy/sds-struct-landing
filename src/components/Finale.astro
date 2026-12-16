@@ -1,0 +1,269 @@
+---
+import { Image } from 'astro:assets';
+import mark from '../assets/brand/sds-mark.png';
+---
+
+<!--
+	Closing chapter on the drafting sheet: the SDS mark rebuilt as a building of nine floors,
+	drafted from the ground up, filled in brand colour, then seen from the one direction where
+	the building is the mark. Without scripts or WebGL it shows the copy and the mark itself.
+-->
+<section id="firma" class="finale relative bg-paper" data-finale data-state="loading" aria-labelledby="finale-title">
+	<div class="finale-stage" data-finale-stage>
+		<canvas
+			class="finale-canvas"
+			data-finale-canvas
+			role="img"
+			aria-label="Animación del logo de SDS construido como un edificio de nueve niveles: se dibuja piso por piso, se colorea y gira hasta coincidir con el logo."
+		></canvas>
+
+		<div class="finale-layer mx-auto max-w-7xl px-5 sm:px-8">
+			<div class="finale-copy" data-finale-copy>
+				<p class="finale-kicker">Nuestra firma</p>
+				<h2 id="finale-title" class="finale-title type-h2">Hasta el logo es una estructura</h2>
+				<p class="finale-text">
+					Nueve niveles vistos desde una esquina: así se dibuja SDS. El mismo cuidado va en cada proyecto, del
+					primer eje al último detalle.
+				</p>
+				<a class="btn-primary finale-cta" href="#contacto">Hablemos de su proyecto</a>
+			</div>
+
+			<figure class="finale-fallback">
+				<Image src={mark} alt="" width={180} height={180} densities={[1, 2]} />
+			</figure>
+		</div>
+
+		<p class="finale-caption" aria-hidden="true">Structures Design &amp; Solutions</p>
+	</div>
+</section>
+
+<style>
+	/* ------------------------------------------------ without the 3D: copy beside the mark */
+	.finale-stage {
+		position: relative;
+		padding-block: 5rem;
+	}
+
+	.finale-canvas,
+	.finale-caption {
+		display: none;
+	}
+
+	.finale-layer {
+		display: grid;
+		gap: 3rem;
+		align-items: center;
+	}
+
+	.finale-fallback {
+		justify-self: center;
+	}
+
+	@media (min-width: 64rem) {
+		.finale-stage {
+			padding-block: 7rem;
+		}
+
+		.finale-layer {
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			column-gap: 2.5rem;
+		}
+
+		.finale-copy {
+			grid-column: 1 / span 5;
+		}
+
+		.finale-fallback {
+			grid-column: 7 / -1;
+		}
+	}
+
+	/* ------------------------------------------------ copy */
+	.finale-kicker {
+		display: flex;
+		align-items: center;
+		gap: 0.7rem;
+		font-size: 0.9375rem;
+		font-weight: 550;
+		color: var(--color-sds-blue);
+	}
+
+	.finale-kicker::before {
+		content: '';
+		width: 1.75rem;
+		height: 1px;
+		background: currentColor;
+	}
+
+	.finale-title {
+		margin-top: 0.85rem;
+		max-width: 14ch;
+	}
+
+	.finale-text {
+		margin-top: 1.1rem;
+		max-width: 40ch;
+		font-size: var(--text-lead);
+		line-height: var(--text-lead--line-height);
+		color: var(--color-ink-soft);
+	}
+
+	.finale-cta {
+		margin-top: 2rem;
+	}
+
+	/* ------------------------------------------------ with the 3D: a pinned chapter */
+	@media (scripting: enabled) {
+		.finale:not([data-state='fallback']) .finale-stage {
+			position: sticky;
+			top: 0;
+			height: 100svh;
+			min-height: 36rem;
+			padding: 0;
+			overflow: hidden;
+		}
+
+		/* A faint drafting grid that clears once the drawing becomes the mark */
+		.finale:not([data-state='fallback']) .finale-stage::before {
+			content: '';
+			position: absolute;
+			inset: 0;
+			background-image:
+				linear-gradient(rgb(14 39 66 / 0.05) 1px, transparent 1px),
+				linear-gradient(90deg, rgb(14 39 66 / 0.05) 1px, transparent 1px),
+				linear-gradient(rgb(14 39 66 / 0.025) 1px, transparent 1px),
+				linear-gradient(90deg, rgb(14 39 66 / 0.025) 1px, transparent 1px);
+			background-size:
+				120px 120px,
+				120px 120px,
+				24px 24px,
+				24px 24px;
+			background-position: center;
+			transition: opacity 700ms ease;
+		}
+
+		.finale[data-locked='true'] .finale-stage::before {
+			opacity: 0;
+		}
+
+		.finale:not([data-state='fallback']) .finale-canvas {
+			display: block;
+			position: absolute;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+			opacity: 0;
+			transition: opacity 600ms ease;
+		}
+
+		.finale[data-state='ready'] .finale-canvas {
+			opacity: 1;
+		}
+
+		.finale:not([data-state='fallback']) .finale-fallback {
+			display: none;
+		}
+
+		.finale:not([data-state='fallback']) .finale-layer {
+			position: absolute;
+			inset: 0;
+			display: block;
+			padding-top: 5.5rem;
+			pointer-events: none;
+		}
+
+		.finale:not([data-state='fallback']) .finale-copy {
+			pointer-events: auto;
+		}
+
+		.finale:not([data-state='fallback']) .finale-caption {
+			display: block;
+			position: absolute;
+			left: var(--mark-left, 50%);
+			top: calc(var(--mark-top, 50%) + var(--mark-height, 0px) + 1.4rem);
+			width: var(--mark-width, auto);
+			text-align: center;
+			font-size: clamp(0.68rem, 0.55rem + 0.5vw, 0.95rem);
+			font-weight: 560;
+			font-stretch: 112%;
+			letter-spacing: 0.3em;
+			text-transform: uppercase;
+			white-space: nowrap;
+			color: var(--color-sds-grey);
+			opacity: 0;
+			transform: translateY(0.5rem);
+			transition:
+				opacity 500ms ease,
+				transform 600ms cubic-bezier(0.2, 0, 0, 1);
+		}
+
+		.finale[data-locked='true'] .finale-caption {
+			opacity: 1;
+			transform: none;
+		}
+	}
+
+	@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+		.finale:not([data-state='fallback']) {
+			height: 300svh;
+		}
+	}
+
+	@media (scripting: enabled) and (max-width: 63.99rem) {
+		.finale:not([data-state='fallback']) .finale-layer {
+			padding-top: 5rem;
+		}
+
+		.finale:not([data-state='fallback']) .finale-title {
+			margin-top: 0.5rem;
+			font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.075rem);
+		}
+
+		.finale:not([data-state='fallback']) .finale-text {
+			margin-top: 0.6rem;
+			font-size: 0.98rem;
+			line-height: 1.5;
+		}
+
+		.finale:not([data-state='fallback']) .finale-cta {
+			margin-top: 1rem;
+			padding: 0.7rem 1.1rem;
+		}
+	}
+
+	@media (scripting: enabled) and (max-width: 63.99rem) and (max-height: 44rem) {
+		.finale:not([data-state='fallback']) .finale-text {
+			display: none;
+		}
+	}
+
+	@media (scripting: enabled) and (min-width: 64rem) {
+		.finale:not([data-state='fallback']) .finale-layer {
+			display: grid;
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			grid-template-rows: minmax(0, 1fr);
+			column-gap: 2.5rem;
+			padding-top: 4.5rem;
+			padding-bottom: 2rem;
+		}
+
+		.finale:not([data-state='fallback']) .finale-copy {
+			grid-column: 1 / span 5;
+			align-self: center;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.finale-stage::before,
+		.finale-canvas,
+		.finale-caption {
+			transition: none !important;
+		}
+	}
+</style>
+
+<script>
+	import { mountFinale } from '../scripts/finale/mount';
+
+	document.querySelectorAll<HTMLElement>('[data-finale]').forEach((el) => mountFinale(el));
+</script>

@@ -1,0 +1,378 @@
+---
+import { clientsByCountry } from '../data/site';
+import { MAP_HEIGHT, MAP_WIDTH, dotPaths, dotSize, markers, office } from '../data/clientMap';
+
+const keyOf: Record<string, string> = { Bolivia: 'bolivia', México: 'mexico', Argentina: 'argentina', Paraguay: 'paraguay' };
+const pct = (x: number, total: number) => `${((x / total) * 100).toFixed(3)}%`;
+// Arcs start in order of length, so the nearest clients light up first
+const arcs = markers
+	.flatMap((m) => m.arcs.map((a) => ({ ...a, key: m.key })))
+	.sort((a, b) => a.len - b.len)
+	.map((a, i) => ({ ...a, i, delay: i * 0.22 }));
+const delayOf = (key: string) => Math.max(0, ...arcs.filter((a) => a.key === key).map((a) => a.delay)) + 1;
+const clientKeys = ['bolivia', 'mexico', 'argentina', 'paraguay'] as const;
+---
+
+<section id="clientes" class="clientes blueprint relative overflow-hidden text-white" aria-labelledby="clientes-titulo" data-theme-dark>
+	<div
+		class="mx-auto grid max-w-7xl px-5 py-24 sm:px-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:py-32"
+	>
+		<div class="lg:col-span-5 lg:col-start-1 lg:row-start-1" data-reveal>
+			<h2 id="clientes-titulo" class="type-h2">Clientes en cuatro países</h2>
+			<p class="mt-5 max-w-[46ch] text-lead text-white/75">
+				Desde la oficina en {office.name} calculamos y documentamos proyectos para constructoras, fabricantes y
+				consultoras de Bolivia, México, Argentina y Paraguay.
+			</p>
+		</div>
+
+		<figure
+			class="mapa relative mt-10 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:mt-0"
+			data-mapa
+			data-state="static"
+		>
+			<div class="relative">
+				<svg
+					viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
+					class="block h-auto w-full"
+					role="img"
+					aria-label="Mapa de América con la oficina de SDS en Santa Cruz de la Sierra y líneas hacia los clientes en Oruro, Asunción, Córdoba y Nuevo León."
+				>
+					<defs>
+						{
+							arcs.map((a) => (
+								<mask id={`arco-${a.i}`} maskUnits="userSpaceOnUse" x="0" y="0" width={MAP_WIDTH} height={MAP_HEIGHT}>
+									<path
+										d={a.d}
+										class="arc-reveal"
+										pathLength="1"
+										style={`animation-delay: ${a.delay}s`}
+									/>
+								</mask>
+							))
+						}
+					</defs>
+
+					<g fill="none" stroke-linecap="round" stroke-width={dotSize}>
+						<path d={dotPaths.land} class="dots-land" />
+						{clientKeys.map((k) => <path d={dotPaths[k]} class="dots-client" data-pais={k} />)}
+					</g>
+
+					<g fill="none">
+						{arcs.map((a) => <path d={a.d} class="arc" mask={`url(#arco-${a.i})`} data-pais={a.key} />)}
+						{markers.map((m) => <path d={m.leader} class="leader" data-pais={m.key} style={`animation-delay: ${delayOf(m.key)}s`} />)}
+					</g>
+
+					{
+						markers.flatMap((m) =>
+							m.cities.map((c) =>
+								c.isOffice ? (
+									<g class="office" transform={`translate(${c.xy[0]} ${c.xy[1]})`}>
+										<circle r="17" class="office-halo" />
+										<circle r="10.5" class="office-ring" />
+										<circle r="5.5" class="office-dot" />
+									</g>
+								) : (
+									<g transform={`translate(${c.xy[0]} ${c.xy[1]})`} data-pais={m.key}>
+										<g class="city" style={`animation-delay: ${delayOf(m.key) - 0.15}s`}>
+											<circle r="8.5" class="city-ring" />
+											<circle r="4" class="city-dot" />
+										</g>
+									</g>
+								),
+							),
+						)
+					}
+
+					<!-- North arrow, as on a site plan -->
+					<g class="north" transform={`translate(34 ${MAP_HEIGHT - 70})`} aria-hidden="true">
+						<circle r="17" />
+						<path d="M0 -24 L6 8 L0 3 L-6 8 Z" />
+						<text y="34" text-anchor="middle">N</text>
+					</g>
+				</svg>
+
+				<!-- Labels in HTML so they keep a readable size on any screen -->
+				{
+					markers.map((m) => (
+						<p
+							class:list={['map-label', m.side === 'left' ? 'is-left' : 'is-right']}
+							style={`left: ${pct(m.label[0], MAP_WIDTH)}; top: ${pct(m.label[1], MAP_HEIGHT)}; animation-delay: ${delayOf(m.key)}s`}
+							data-pais={m.key}
+							aria-hidden="true"
+						>
+							<span class="map-country">{m.country}</span>
+							<span class="map-cities">
+								{m.cities.map((c) => (
+									<span class="block">{c.name}</span>
+								))}
+							</span>
+						</p>
+					))
+				}
+			</div>
+			<figcaption class="type-data mt-4 flex flex-wrap gap-x-6 gap-y-1 text-white/65">
+				<span class="flex items-center gap-2"><span class="legend-office"></span>Oficina central</span>
+				<span class="flex items-center gap-2"><span class="legend-city"></span>Ciudad con clientes</span>
+			</figcaption>
+		</figure>
+
+		<dl class="mt-12 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:mt-14 lg:self-end">
+			{
+				clientsByCountry.map((group) => (
+					<div class="country-group border-t border-white/20 pt-3" data-pais-item={keyOf[group.country]}>
+						<dt class="flex items-center gap-2 font-semibold">
+							<span class="legend-country" aria-hidden="true" />
+							{group.country}
+						</dt>
+						<dd>
+							<ul class="mt-2 space-y-2.5">
+								{group.clients.map((client) => (
+									<li>
+										<span class="block leading-snug font-medium text-white/90">{client.name}</span>
+										{client.city && <span class="type-data block text-white/60">{client.city}</span>}
+									</li>
+								))}
+							</ul>
+						</dd>
+					</div>
+				))
+			}
+		</dl>
+	</div>
+</section>
+
+<style>
+	.dots-land {
+		stroke: rgb(255 255 255 / 0.14);
+	}
+
+	.dots-client {
+		stroke: var(--color-sds-blue-light);
+		opacity: 0.85;
+	}
+
+	.arc {
+		stroke: #fff;
+		stroke-width: 1.5;
+		stroke-dasharray: 11 4 2 4;
+		opacity: 0.9;
+	}
+
+	.arc-reveal {
+		fill: none;
+		stroke: #fff;
+		stroke-width: 8;
+		stroke-dasharray: 1;
+		stroke-dashoffset: 0;
+	}
+
+	.leader {
+		stroke: rgb(255 255 255 / 0.55);
+		stroke-width: 1;
+	}
+
+	.office-halo {
+		fill: none;
+		stroke: rgb(255 255 255 / 0.18);
+	}
+
+	.office-ring {
+		fill: var(--color-cian);
+		stroke: var(--color-sds-blue-light);
+		stroke-width: 1.5;
+	}
+
+	.office-dot {
+		fill: var(--color-sds-blue-light);
+	}
+
+	.city-ring {
+		fill: var(--color-cian);
+		stroke: rgb(255 255 255 / 0.6);
+	}
+
+	.city-dot {
+		fill: #fff;
+	}
+
+	.city {
+		transform-box: fill-box;
+		transform-origin: center;
+	}
+
+	.north circle {
+		fill: none;
+		stroke: rgb(255 255 255 / 0.3);
+	}
+
+	.north path {
+		fill: rgb(255 255 255 / 0.75);
+	}
+
+	.north text {
+		fill: rgb(255 255 255 / 0.75);
+		font-size: 13px;
+		font-weight: 600;
+		font-stretch: 85%;
+	}
+
+	/* Callout label: the bottom border is the shelf the leader line meets */
+	.map-label {
+		position: absolute;
+		display: grid;
+		gap: 0.1rem;
+		padding-bottom: 0.3rem;
+		border-bottom: 1px solid rgb(255 255 255 / 0.55);
+		white-space: nowrap;
+		pointer-events: auto;
+	}
+
+	.map-label.is-left {
+		transform: translate(-100%, -100%);
+		text-align: right;
+	}
+
+	.map-label.is-right {
+		transform: translate(0, -100%);
+	}
+
+	.map-country {
+		font-size: clamp(0.82rem, 0.7rem + 0.5vw, 1.05rem);
+		font-weight: 600;
+	}
+
+	.map-cities {
+		font-size: clamp(0.7rem, 0.62rem + 0.3vw, 0.84rem);
+		line-height: 1.3;
+		font-stretch: 88%;
+		color: rgb(255 255 255 / 0.7);
+	}
+
+	.legend-office,
+	.legend-city,
+	.legend-country {
+		display: inline-block;
+		width: 0.7rem;
+		height: 0.7rem;
+		border-radius: 999px;
+	}
+
+	.legend-office {
+		background: var(--color-sds-blue-light);
+		box-shadow: 0 0 0 2px var(--color-cian), 0 0 0 3px var(--color-sds-blue-light);
+	}
+
+	.legend-city {
+		background: #fff;
+		box-shadow: 0 0 0 2px var(--color-cian), 0 0 0 3px rgb(255 255 255 / 0.6);
+	}
+
+	.legend-country {
+		width: 0.55rem;
+		height: 0.55rem;
+		background: var(--color-sds-blue-light);
+	}
+
+	/* Highlight one country from the list or its label */
+	[data-pais],
+	.country-group {
+		transition: opacity 200ms ease;
+	}
+
+	.clientes.is-dim [data-pais]:not(.is-active),
+	.clientes.is-dim .country-group:not(.is-active) {
+		opacity: 0.3;
+	}
+
+	.clientes.is-dim .dots-client.is-active {
+		stroke: #9ccbf5;
+	}
+
+	/* One-time drawing when the map scrolls into view (set up by the script) */
+	[data-state='ready'] .arc-reveal {
+		stroke-dashoffset: 1;
+	}
+
+	[data-state='ready'] .city,
+	[data-state='ready'] .map-label,
+	[data-state='ready'] .leader {
+		opacity: 0;
+	}
+
+	[data-state='run'] .arc-reveal {
+		animation: arc-draw 1.1s cubic-bezier(0.45, 0, 0.2, 1) both;
+	}
+
+	[data-state='run'] .city {
+		animation: city-in 450ms cubic-bezier(0.3, 1.6, 0.5, 1) both;
+	}
+
+	[data-state='run'] .map-label,
+	[data-state='run'] .leader {
+		animation: fade-in 400ms ease-out both;
+	}
+
+	@keyframes arc-draw {
+		from {
+			stroke-dashoffset: 1;
+		}
+		to {
+			stroke-dashoffset: 0;
+		}
+	}
+
+	@keyframes city-in {
+		from {
+			opacity: 0;
+			transform: scale(0);
+		}
+		to {
+			opacity: 1;
+			transform: scale(1);
+		}
+	}
+
+	@keyframes fade-in {
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: 1;
+		}
+	}
+</style>
+
+<script>
+	const section = document.querySelector<HTMLElement>('.clientes');
+	const map = section?.querySelector<HTMLElement>('[data-mapa]');
+
+	if (section && map) {
+		// Draw the arcs once, the first time the map is well in view
+		if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			map.dataset.state = 'ready';
+			const io = new IntersectionObserver(
+				(entries) => {
+					if (!entries.some((e) => e.isIntersecting)) return;
+					map.dataset.state = 'run';
+					io.disconnect();
+				},
+				{ threshold: 0.35 },
+			);
+			io.observe(map);
+		}
+
+		// Pointing at a country in the list or on the map isolates it
+		const setActive = (key: string | null) => {
+			section.classList.toggle('is-dim', Boolean(key));
+			section.querySelectorAll<HTMLElement | SVGElement>('[data-pais], [data-pais-item]').forEach((el) => {
+				const k = el.getAttribute('data-pais') ?? el.getAttribute('data-pais-item');
+				el.classList.toggle('is-active', k === key);
+			});
+		};
+		section.querySelectorAll<HTMLElement>('[data-pais-item], .map-label').forEach((el) => {
+			const key = el.getAttribute('data-pais-item') ?? el.getAttribute('data-pais');
+			el.addEventListener('pointerenter', () => setActive(key));
+			el.addEventListener('pointerleave', () => setActive(null));
+		});
+	}
+</script>

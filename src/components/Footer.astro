@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/sds-logo.png';
+import { contact, nav, site, streetDisplay, whatsappLink } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<!-- The page ends on the ground: the footing of the load path is drawn under the last line -->
+<footer class="relative">
+	<div class="mx-auto grid max-w-7xl gap-10 border-t border-rule px-5 py-14 sm:px-8 md:grid-cols-12">
+		<div class="md:col-span-4">
+			<Image src={logo} alt={site.name} width={170} densities={[1, 2, 3]} class="h-auto w-[10.5rem]" />
+			<p class="type-data mt-4 max-w-xs text-ink-soft">Cálculo y diseño estructural en Santa Cruz de la Sierra, Bolivia.</p>
+		</div>
+
+		<nav class="md:col-span-3" aria-label="Pie de página">
+			<ul class="space-y-2">
+				{
+					nav.map((item) => (
+						<li>
+							<a href={item.href} class="text-ink-soft hover:text-ink">
+								{item.label}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+
+		<address class="space-y-2 not-italic md:col-span-5">
+			<p>
+				<a class="font-medium hover:text-sds-blue" href={whatsappLink()} target="_blank" rel="noopener">
+					WhatsApp {contact.phoneDisplay}
+				</a>
+			</p>
+			<p><a class="font-medium hover:text-sds-blue" href={`mailto:${contact.email}`}>{contact.email}</a></p>
+			<p class="text-ink-soft">{streetDisplay}, {contact.city}, {contact.country}</p>
+		</address>
+	</div>
+
+	<div>
+		<div class="type-data mx-auto flex max-w-7xl flex-col gap-1 px-5 pt-2 pb-28 text-ink-mute sm:flex-row sm:justify-between sm:px-8">
+			<p>© {year} {site.name}</p>
+			<p>{contact.web}</p>
+		</div>
+	</div>
+</footer>

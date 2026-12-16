@@ -1,0 +1,248 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectCard from './ProjectCard.astro';
+import WhatsApp from './icons/WhatsApp.astro';
+import { categories } from '../data/categories';
+import { contact, site, whatsappLink } from '../data/site';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const filters = [
+	{ id: 'all', label: 'Todos', count: projects.length },
+	...categories.map((c) => ({
+		id: c.id,
+		label: c.label,
+		count: projects.filter((p) => (p.data.categories as string[]).includes(c.id)).length,
+	})),
+].filter((f) => f.count > 0);
+
+const portfolioMessage = 'Hola, quisiera recibir el portafolio completo de proyectos de SDS.';
+const portfolioMail = `mailto:${contact.email}?subject=${encodeURIComponent('Portafolio completo de proyectos SDS')}&body=${encodeURIComponent(portfolioMessage)}`;
+---
+
+<section id="proyectos" class="relative" data-floor>
+	<div class="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
+		<h2 class="type-h2" data-reveal>Proyectos</h2>
+		<p class="mt-5 max-w-[56ch] text-lead text-ink-soft" data-reveal style="--reveal-i: 1">
+			{projects.length} de los {site.projectsDelivered} proyectos que hemos desarrollado: cubiertas de grandes
+			luces, galpones, entrepisos, viviendas y consultorías para empresas de cuatro países.
+		</p>
+
+		<div class="mt-10 flex flex-wrap gap-2" role="group" aria-label="Filtrar proyectos por tipo" data-filters hidden>
+			{
+				filters.map((f) => (
+					<button
+						type="button"
+						class="filter-chip"
+						data-filter={f.id}
+						data-label={f.label}
+						aria-pressed={f.id === 'all' ? 'true' : 'false'}
+					>
+						{f.label}
+						<span class="filter-count">{f.count}</span>
+					</button>
+				))
+			}
+		</div>
+
+		<p class="sr-only" aria-live="polite" data-filter-status></p>
+
+		<ul class="mt-10 grid gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-3" data-project-list>
+			{
+				projects.map((p, i) => (
+					<li
+							data-categories={p.data.categories.join(' ')}
+							class={p.data.featured ? 'md:col-span-2 lg:col-span-3' : ''}
+							data-reveal
+							style={`--reveal-i: ${p.data.featured ? 0 : (i - 1) % 3}`}
+						>
+						<ProjectCard entry={p} />
+					</li>
+				))
+			}
+		</ul>
+
+		<div class="mt-16 flex flex-col gap-6 border-t border-rule pt-8 lg:flex-row lg:items-center lg:justify-between" data-reveal>
+			<p class="max-w-[54ch] text-ink-soft">
+				El portafolio completo reúne los {site.projectsDelivered} proyectos con fichas como estas. Puede pedirlo
+				por WhatsApp o por correo.
+			</p>
+			<div class="flex flex-wrap items-center gap-x-7 gap-y-2">
+				<a class="btn-primary" href={whatsappLink(portfolioMessage)} target="_blank" rel="noopener">
+					<WhatsApp />
+					Pedir el portafolio completo
+				</a>
+				<a class="btn-quiet" href={portfolioMail}>Pedirlo por correo</a>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.filter-chip {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		border: 1px solid var(--color-rule);
+		background: #fff;
+		padding: 0.45rem 0.95rem;
+		border-radius: 999px;
+		font-size: 0.9375rem;
+		font-weight: 500;
+		color: var(--color-ink);
+		transition:
+			border-color 150ms ease,
+			background-color 150ms ease;
+	}
+
+	.filter-chip:hover {
+		border-color: var(--color-rule-strong);
+	}
+
+	.filter-chip[aria-pressed='true'] {
+		background: var(--color-ink);
+		border-color: var(--color-ink);
+		color: #fff;
+	}
+
+	.filter-count {
+		font-size: 0.8125rem;
+		font-variant-numeric: tabular-nums;
+		color: var(--color-ink-mute);
+	}
+
+	.filter-chip[aria-pressed='true'] .filter-count {
+		color: rgb(255 255 255 / 0.7);
+	}
+</style>
+
+<script>
+	const items = [...document.querySelectorAll<HTMLElement>('[data-project-list] > [data-categories]')];
+	const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+	const status = document.querySelector<HTMLElement>('[data-filter-status]');
+	const filters = document.querySelector<HTMLElement>('[data-filters]');
+	if (filters) filters.hidden = false;
+
+	const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+	/* Cards slide to their new place when the filter changes (View Transitions where supported) */
+	function filterTo(id: string, animate = true) {
+		if (!animate || calm.matches || !document.startViewTransition) return applyFilter(id);
+		// Names only for the duration of the filter, so they never interfere with the project sheet
+		items.forEach((item, i) => (item.style.viewTransitionName = `proyecto-${i}`));
+		document
+			.startViewTransition(() => applyFilter(id))
+			.finished.finally(() => items.forEach((item) => (item.style.viewTransitionName = '')));
+	}
+
+	function applyFilter(id: string) {
+		let shown = 0;
+		for (const item of items) {
+			const match = id === 'all' || (item.dataset.categories ?? '').split(' ').includes(id);
+			item.hidden = !match;
+			if (match) shown++;
+		}
+		buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === id)));
+		const label = buttons.find((b) => b.dataset.filter === id)?.dataset.label ?? '';
+		if (status)
+			status.textContent =
+				id === 'all'
+					? `Se muestran los ${shown} proyectos.`
+					: shown === 1
+						? `Se muestra 1 proyecto de ${label.toLowerCase()}.`
+						: `Se muestran ${shown} proyectos de ${label.toLowerCase()}.`;
+	}
+
+	buttons.forEach((b) => b.addEventListener('click', () => filterTo(b.dataset.filter ?? 'all')));
+	// Links from Servicios jump to the list, so the change happens off screen: no transition
+	document
+		.querySelectorAll<HTMLAnchorElement>('[data-filter-link]')
+		.forEach((a) => a.addEventListener('click', () => filterTo(a.dataset.filterLink ?? 'all', false)));
+
+	/* Project sheets open in a modal dialog; the cover grows from the card into the sheet */
+	const canMorph = () => !calm.matches && 'startViewTransition' in document;
+	const IMAGE_NAME = 'ficha-imagen';
+
+	function cardImageFor(dialog: HTMLDialogElement) {
+		return dialog.parentElement?.querySelector<HTMLImageElement>('[data-card-image]') ?? null;
+	}
+
+	async function morph(update: () => void, from: HTMLElement | null, to: HTMLElement | null) {
+		if (!canMorph() || !from || !to) return update();
+		const root = document.documentElement;
+		root.classList.add('vt-ficha');
+		from.style.viewTransitionName = IMAGE_NAME;
+		const t = document.startViewTransition(() => {
+			from.style.viewTransitionName = '';
+			to.style.viewTransitionName = IMAGE_NAME;
+			update();
+		});
+		try {
+			await t.finished;
+		} finally {
+			to.style.viewTransitionName = '';
+			root.classList.remove('vt-ficha');
+		}
+	}
+
+	async function openSheet(dialog: HTMLDialogElement) {
+		const sheetImage = dialog.querySelector<HTMLImageElement>('[data-sheet-image]');
+		if (sheetImage && canMorph()) {
+			// The sheet image is lazy: load it before the transition so it lands on a real picture
+			sheetImage.loading = 'eager';
+			await Promise.race([sheetImage.decode().catch(() => {}), new Promise((r) => setTimeout(r, 300))]);
+		}
+		// The cover grows from its card only when the card is on screen: a sheet can also be
+		// opened from elsewhere on the page (the connection chapter links to one)
+		const card = onScreen(cardImageFor(dialog));
+		dialog.toggleAttribute('data-morph', Boolean(canMorph() && card && sheetImage));
+		await morph(() => dialog.showModal(), card, sheetImage);
+	}
+
+	function onScreen(el: HTMLElement | null) {
+		if (!el) return null;
+		const r = el.getBoundingClientRect();
+		return r.bottom > 0 && r.top < innerHeight && r.width > 0 ? el : null;
+	}
+
+	function closeSheet(dialog: HTMLDialogElement) {
+		if (!dialog.open) return;
+		// Only fly back if the card is on screen (it may be filtered out or scrolled away)
+		morph(() => dialog.close(), dialog.querySelector('[data-sheet-image]'), onScreen(cardImageFor(dialog)));
+	}
+
+	document.querySelectorAll<HTMLButtonElement>('[data-open-dialog]').forEach((btn) => {
+		const dialog = document.getElementById(btn.dataset.openDialog ?? '');
+		if (dialog instanceof HTMLDialogElement) btn.addEventListener('click', () => openSheet(dialog));
+	});
+
+	// Load each sheet's cover once its card nears the screen, so the sheet opens without waiting
+	const warm = new IntersectionObserver(
+		(entries) => {
+			for (const e of entries) {
+				if (!e.isIntersecting) continue;
+				const img = e.target.querySelector<HTMLImageElement>('[data-sheet-image]');
+				if (img) img.loading = 'eager';
+				warm.unobserve(e.target);
+			}
+		},
+		{ rootMargin: '200px 0px' },
+	);
+	items.forEach((item) => warm.observe(item));
+
+	document.querySelectorAll<HTMLDialogElement>('dialog.project-dialog').forEach((dialog) => {
+		dialog.addEventListener('close', () => dialog.removeAttribute('data-morph'));
+		dialog.querySelectorAll('[data-close-dialog]').forEach((b) => b.addEventListener('click', () => closeSheet(dialog)));
+		// Escape and light dismiss: close with the same motion
+		dialog.addEventListener('cancel', (e) => {
+			e.preventDefault();
+			closeSheet(dialog);
+		});
+		// Light dismiss for browsers without closedby="any"
+		dialog.addEventListener('click', (e) => {
+			if (e.target !== dialog) return;
+			const r = dialog.getBoundingClientRect();
+			const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+			if (!inside) closeSheet(dialog);
+		});
+	});
+</script>

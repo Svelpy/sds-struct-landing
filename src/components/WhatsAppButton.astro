@@ -1,0 +1,72 @@
+---
+import WhatsApp from './icons/WhatsApp.astro';
+import { quoteMessage, whatsappLink } from '../data/site';
+---
+
+<a
+	href={whatsappLink(quoteMessage)}
+	target="_blank"
+	rel="noopener"
+	class="wa-float fixed right-4 bottom-4 z-30 grid size-14 place-items-center rounded-full bg-sds-blue text-white shadow-[0_6px_20px_rgb(14_39_66/0.28)] hover:bg-sds-blue-deep sm:right-6 sm:bottom-6"
+	aria-label="Escribir a SDS por WhatsApp"
+	data-wa-float
+>
+	<WhatsApp class="size-7" />
+</a>
+
+<style>
+	.wa-float {
+		transition:
+			opacity 200ms ease,
+			transform 200ms ease,
+			visibility 0s linear 0s;
+	}
+
+	.wa-float[data-hidden] {
+		opacity: 0;
+		transform: translateY(8px);
+		visibility: hidden;
+		transition:
+			opacity 200ms ease,
+			transform 200ms ease,
+			visibility 0s linear 200ms;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.wa-float,
+		.wa-float[data-hidden] {
+			transition: none;
+		}
+	}
+</style>
+
+<script>
+	// Out of the way while an equivalent action is on screen: the hero CTA or the contact section
+	const button = document.querySelector<HTMLElement>('[data-wa-float]');
+	const heroCta = document.querySelector('[data-hero-cta]');
+	const targets = [heroCta, document.querySelector('#contacto')].filter((el): el is Element => Boolean(el));
+	if (button && targets.length) {
+		const covering = new Set<Element>();
+		// The hero is pinned: its CTA stays in view after the text has faded out
+		let heroCopyVisible = true;
+		const sync = () => {
+			const hidden = [...covering].some((el) => el !== heroCta || heroCopyVisible);
+			button.toggleAttribute('data-hidden', hidden);
+		};
+		const io = new IntersectionObserver(
+			(entries) => {
+				for (const e of entries) {
+					if (e.intersectionRatio >= 0.2) covering.add(e.target);
+					else covering.delete(e.target);
+				}
+				sync();
+			},
+			{ threshold: [0, 0.2, 0.4] },
+		);
+		targets.forEach((t) => io.observe(t));
+		document.addEventListener('sds:hero-copy', (e) => {
+			heroCopyVisible = Boolean((e as CustomEvent<{ visible: boolean }>).detail?.visible);
+			sync();
+		});
+	}
+</script>

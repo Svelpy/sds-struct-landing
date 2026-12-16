@@ -1,0 +1,114 @@
+---
+import { getCollection } from 'astro:content';
+import ServiceIcon from './icons/ServiceIcon.astro';
+import { services } from '../data/site';
+
+const projects = await getCollection('projects');
+const countFor = (category: string) =>
+	projects.filter((p) => (p.data.categories as string[]).includes(category)).length;
+---
+
+<section id="servicios" class="relative" data-floor>
+	<div class="mx-auto grid max-w-7xl gap-12 px-5 py-24 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:py-32">
+		<div class="lg:col-span-4">
+			<div class="lg:sticky lg:top-32" data-reveal>
+				<h2 class="type-h2">Servicios</h2>
+				<p class="mt-5 max-w-md text-lead text-ink-soft">
+					Calculamos y documentamos estructuras de cualquier escala y nivel de complejidad, desde una
+					vivienda hasta la cubierta de un estadio.
+				</p>
+			</div>
+		</div>
+
+		<ul class="lg:col-span-8">
+			{
+				services.map((service, i) => {
+					const count = countFor(service.category);
+					return (
+						<li class="service" data-reveal style={`--reveal-i: ${i % 2}`}>
+							<div class="service-icon" aria-hidden="true">
+								<ServiceIcon name={service.icon} class="w-full" />
+							</div>
+							<div>
+								<h3 class="type-h3">{service.title}</h3>
+								<p class="mt-2 max-w-[60ch] text-ink-soft">{service.text}</p>
+								{count > 0 && (
+									<a href="#proyectos" class="service-link" data-filter-link={service.category}>
+										Ver {count} {count === 1 ? 'proyecto' : 'proyectos'}
+									</a>
+								)}
+							</div>
+						</li>
+					);
+				})
+			}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.service {
+		display: grid;
+		grid-template-columns: 4.75rem minmax(0, 1fr);
+		column-gap: 1.25rem;
+		padding-block: 2rem;
+		border-top: 1px solid var(--color-rule);
+	}
+
+	.service:first-child {
+		border-top: 0;
+		padding-top: 0;
+	}
+
+	@media (min-width: 40rem) {
+		.service {
+			grid-template-columns: 7rem minmax(0, 1fr);
+			column-gap: 2rem;
+		}
+	}
+
+	/* Each icon is a small plotted detail on its own sheet */
+	.service-icon {
+		align-self: start;
+		padding: 0.7rem 0.8rem;
+		border: 1px solid var(--color-rule);
+		border-radius: 10px;
+		background: #fff;
+		color: var(--color-ink-soft);
+		transition: border-color 200ms ease;
+	}
+
+	.service:hover .service-icon {
+		border-color: var(--color-rule-strong);
+	}
+
+	.service-link {
+		display: inline-flex;
+		margin-top: 0.75rem;
+		font-size: 0.9375rem;
+		font-weight: 550;
+		color: var(--color-sds-blue);
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-decoration-color: rgb(15 101 176 / 0.35);
+		text-underline-offset: 0.3em;
+		transition: text-decoration-color 150ms ease;
+	}
+
+	.service-link:hover {
+		text-decoration-color: currentColor;
+	}
+
+	/* Pointing at a service runs its analysis: the dashed result lines move */
+	@media (prefers-reduced-motion: no-preference) {
+		.service:hover .service-icon :global(.is-result) {
+			animation: result-run 0.9s linear infinite;
+		}
+	}
+
+	@keyframes result-run {
+		to {
+			stroke-dashoffset: -11;
+		}
+	}
+</style>

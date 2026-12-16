@@ -1,0 +1,86 @@
+---
+import '@fontsource-variable/ibm-plex-sans/wdth.css';
+import '../styles/global.css';
+import plexLatin from '@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wdth-normal.woff2?url';
+import { contact, engineer, site } from '../data/site';
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const { title = site.title, description = site.description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url);
+const ogImage = new URL('/og-sds.jpg', Astro.site ?? site.url);
+
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'ProfessionalService',
+	name: site.name,
+	alternateName: site.shortName,
+	description,
+	url: site.url,
+	image: ogImage.href,
+	logo: new URL('/favicon.png', Astro.site ?? site.url).href,
+	telephone: contact.phoneE164,
+	email: contact.email,
+	address: {
+		'@type': 'PostalAddress',
+		streetAddress: contact.street,
+		addressLocality: contact.city,
+		addressCountry: 'BO',
+	},
+	areaServed: site.countries.map((name) => ({ '@type': 'Country', name })),
+	founder: { '@type': 'Person', name: engineer.name.replace('Ing. ', ''), jobTitle: 'Gerente General' },
+	knowsAbout: [
+		'Cálculo estructural',
+		'Estructuras metálicas',
+		'Hormigón armado',
+		'Perfiles conformados en frío',
+		'Steel framing',
+		'Análisis de vibraciones',
+	],
+};
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonical} />
+		<link rel="preload" href={plexLatin} as="font" type="font/woff2" crossorigin />
+		<link rel="icon" href="/favicon.ico" sizes="48x48" />
+		<link rel="icon" type="image/png" href="/favicon.png" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<meta name="theme-color" content="#0f65b0" />
+		<script is:inline>
+			// Reveal animations only when motion is welcome; set before the first paint
+			if (matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('motion');
+		</script>
+
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="es_BO" />
+		<meta property="og:site_name" content={site.name} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={ogImage} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="Logo de SDS y modelo 3D de la cubierta del Estadio Tahuichi." />
+		<meta name="twitter:card" content="summary_large_image" />
+
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+		<meta name="generator" content={Astro.generator} />
+	</head>
+	<body class="text-ink">
+		<a href="#contenido" class="skip-link">Saltar al contenido</a>
+		<slot />
+		<script>
+			import '../scripts/reveal';
+		</script>
+	</body>
+</html>

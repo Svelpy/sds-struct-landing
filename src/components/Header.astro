@@ -1,0 +1,229 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/sds-logo.png';
+import logoWhite from '../assets/brand/sds-logo-white.png';
+import { nav, quoteMessage, whatsappLink } from '../data/site';
+---
+
+<!-- Fixed over the page; dark while it sits over a blueprint chapter, light over the sheets -->
+<header class="site-header fixed inset-x-0 top-0 z-40" data-header data-theme="dark">
+	<div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-5 sm:px-8 lg:h-18">
+		<a href="#inicio" class="logo-link relative shrink-0" aria-label="SDS Structures Design & Solutions, ir al inicio">
+			<Image
+				src={logo}
+				alt=""
+				width={140}
+				densities={[1, 2, 3]}
+				loading="eager"
+				class="logo-light h-auto w-30 lg:w-35"
+			/>
+			<Image
+				src={logoWhite}
+				alt=""
+				width={140}
+				densities={[1, 2, 3]}
+				loading="eager"
+				class="logo-dark absolute inset-0 h-auto w-30 lg:w-35"
+			/>
+		</a>
+
+		<nav aria-label="Principal" class="hidden lg:block">
+			<ul class="flex items-center gap-8">
+				{
+					nav.map((item) => (
+						<li>
+							<a href={item.href} class="nav-link text-[0.9375rem] font-medium">
+								{item.label}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+
+		<div class="flex items-center gap-2">
+			<a
+				href={whatsappLink(quoteMessage)}
+				class="btn-primary btn-on-dark hidden px-4! py-2.5! text-[0.95rem] sm:inline-flex"
+				target="_blank"
+				rel="noopener"
+			>
+				Cotizar proyecto<span class="sr-only"> por WhatsApp</span>
+			</a>
+			<button
+				type="button"
+				class="menu-toggle -mr-2 grid size-11 place-items-center lg:hidden"
+				aria-expanded="false"
+				aria-controls="menu-movil"
+				data-menu-toggle
+			>
+				<span class="sr-only" data-menu-label>Abrir menú</span>
+				<svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+					<path class="menu-icon-open" d="M3 7h18M3 12h18M3 17h18"></path>
+					<path class="menu-icon-close" d="M5 5l14 14M19 5 5 19"></path>
+				</svg>
+			</button>
+		</div>
+	</div>
+
+	<div id="menu-movil" class="border-t border-rule bg-paper lg:hidden" data-menu hidden>
+		<nav aria-label="Principal" class="mx-auto max-w-7xl px-5 pt-2 pb-6 sm:px-8">
+			<ul>
+				{
+					nav.map((item) => (
+						<li class="border-b border-rule">
+							<a href={item.href} class="block py-3.5 text-lg font-medium">
+								{item.label}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+			<a href={whatsappLink(quoteMessage)} class="btn-primary mt-6 w-full justify-center" target="_blank" rel="noopener">
+				Cotizar proyecto por WhatsApp
+			</a>
+		</nav>
+	</div>
+</header>
+
+<style>
+	.site-header {
+		border-bottom: 1px solid var(--color-rule);
+		background: rgb(243 246 249 / 0.88);
+		backdrop-filter: blur(10px);
+		transition:
+			background-color 300ms ease,
+			border-color 300ms ease;
+	}
+
+	.nav-link {
+		color: var(--color-ink-soft);
+		transition: color 300ms ease;
+	}
+
+	.nav-link:hover {
+		color: var(--color-ink);
+	}
+
+	.menu-toggle {
+		color: var(--color-ink);
+	}
+
+	.logo-light,
+	.logo-dark {
+		transition: opacity 300ms ease;
+	}
+
+	.logo-dark {
+		opacity: 0;
+	}
+
+	/* Over a blueprint chapter */
+	.site-header[data-theme='dark'] {
+		border-bottom-color: rgb(190 216 242 / 0.14);
+		background: rgb(8 30 54 / 0.72);
+	}
+
+	.site-header[data-theme='dark'] .nav-link {
+		color: rgb(214 232 250 / 0.78);
+	}
+
+	.site-header[data-theme='dark'] .nav-link:hover {
+		color: #fff;
+	}
+
+	.site-header[data-theme='dark'] .menu-toggle {
+		color: #fff;
+	}
+
+	.site-header[data-theme='dark'] .logo-light {
+		opacity: 0;
+	}
+
+	.site-header[data-theme='dark'] .logo-dark {
+		opacity: 1;
+	}
+
+	/* The mobile menu panel stays light */
+	.site-header[data-theme='dark']:has([aria-expanded='true']) {
+		background: var(--color-paper);
+	}
+
+	.site-header[data-theme='dark']:has([aria-expanded='true']) .menu-toggle {
+		color: var(--color-ink);
+	}
+
+	.site-header[data-theme='dark']:has([aria-expanded='true']) .logo-light {
+		opacity: 1;
+	}
+
+	.site-header[data-theme='dark']:has([aria-expanded='true']) .logo-dark {
+		opacity: 0;
+	}
+
+	/* The toggle icon follows the menu state */
+	[aria-expanded='true'] .menu-icon-open,
+	[aria-expanded='false'] .menu-icon-close {
+		display: none;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.site-header,
+		.nav-link,
+		.logo-light,
+		.logo-dark {
+			transition: none;
+		}
+	}
+</style>
+
+<script>
+	const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+	const menu = document.querySelector<HTMLElement>('[data-menu]');
+	const label = document.querySelector<HTMLElement>('[data-menu-label]');
+
+	function setOpen(open: boolean) {
+		if (!toggle || !menu) return;
+		menu.hidden = !open;
+		toggle.setAttribute('aria-expanded', String(open));
+		if (label) label.textContent = open ? 'Cerrar menú' : 'Abrir menú';
+	}
+
+	toggle?.addEventListener('click', () => setOpen(Boolean(menu?.hidden)));
+	menu?.addEventListener('click', (e) => {
+		if ((e.target as HTMLElement).closest('a')) setOpen(false);
+	});
+	document.addEventListener('keydown', (e) => {
+		if (e.key === 'Escape' && menu && !menu.hidden) {
+			setOpen(false);
+			toggle?.focus();
+		}
+	});
+	matchMedia('(min-width: 64rem)').addEventListener('change', (e) => {
+		if (e.matches) setOpen(false);
+	});
+
+	// Dark while the line under the header crosses a section marked as dark
+	const header = document.querySelector<HTMLElement>('[data-header]');
+	const darkSections = [...document.querySelectorAll<HTMLElement>('[data-theme-dark]')];
+	let queued = false;
+	function syncTheme() {
+		queued = false;
+		if (!header) return;
+		const line = header.offsetHeight / 2;
+		const dark = darkSections.some((s) => {
+			const r = s.getBoundingClientRect();
+			return r.top <= line && r.bottom > line;
+		});
+		header.dataset.theme = dark ? 'dark' : 'light';
+	}
+	const queue = () => {
+		if (!queued) {
+			queued = true;
+			requestAnimationFrame(syncTheme);
+		}
+	};
+	addEventListener('scroll', queue, { passive: true });
+	addEventListener('resize', queue);
+	syncTheme();
+</script>
