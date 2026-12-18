@@ -1,68 +1,229 @@
 ---
+import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import ServiceIcon from './icons/ServiceIcon.astro';
+import type { CategoryId } from '../data/categories';
 import { services } from '../data/site';
 
 const projects = await getCollection('projects');
 // A service links to the projects only if some featured project shows it
 const hasProjects = (category: string) => projects.some((p) => (p.data.categories as string[]).includes(category));
+
+/**
+ * Each service is shown with pictures from a real project of the portfolio (gallery images, so
+ * the covers stay with the project list). `photo` fills the frame; drawings sit on a white card,
+ * with an optional second detail overlapping it.
+ */
+const visuals: Record<CategoryId, { project: string; main: number; inset?: number; photo?: boolean }> = {
+	metalica: { project: 'camarotes-carnaval-oruro', main: 2, photo: true },
+	hormigon: { project: 'vivienda-soliz', main: 0, inset: 1 },
+	conformados: { project: 'steel-framing-batza', main: 0, inset: 2 },
+	consultoria: { project: 'joist-acero-tecnologias', main: 3, inset: 1 },
+	analisis: { project: 'cubierta-estadio-tahuichi', main: 0, inset: 1 },
+};
+
+const rows = services.map((service) => {
+	const v = visuals[service.category];
+	const entry = projects.find((p) => p.id === v.project);
+	const gallery = entry?.data.gallery ?? [];
+	return {
+		...service,
+		photo: Boolean(v.photo),
+		main: gallery[v.main],
+		inset: v.inset === undefined ? undefined : gallery[v.inset],
+		project: entry ? { title: entry.data.title, dialog: `proyecto-${entry.id}` } : undefined,
+	};
+});
 ---
 
-<section id="servicios" class="sheet relative">
-	<div class="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-36">
-		<div class="grid gap-y-16 lg:grid-cols-12 lg:gap-x-10">
-			<div class="lg:col-span-4">
-				<div class="lg:sticky lg:top-32" data-reveal>
-					<h2 class="type-h2">Servicios</h2>
-					<p class="text-just mt-7 max-w-[26rem] text-lead text-ink-soft">
-						Calculamos y documentamos estructuras de cualquier escala y nivel de complejidad, desde una
-						vivienda hasta la cubierta de un estadio.
-					</p>
-				</div>
-			</div>
+<section id="servicios" class="relative">
+	<div class="mx-auto max-w-7xl px-5 pt-8 pb-24 sm:px-8 lg:pb-32">
+		<div class="section-intro" data-reveal>
+			<p class="eyebrow">Servicios</p>
+			<h2 class="type-h2 mt-4">Desde una vivienda hasta un estadio</h2>
+			<p>
+				Calculamos y documentamos estructuras de acero, de hormigón armado y de perfiles conformados en frío.
+			</p>
+		</div>
 
-			<ul class="grid gap-x-12 gap-y-16 sm:grid-cols-2 lg:col-span-8 lg:gap-y-20">
-				{
-					services.map((service, i) => (
-						<li class="service" data-reveal style={`--reveal-i: ${i % 2}`}>
-							<ServiceIcon name={service.icon} class="service-icon" />
-							<h3 class="type-h3 mt-6">{service.title}</h3>
-							<p class="text-just mt-3.5 text-ink-soft">{service.text}</p>
-							{hasProjects(service.category) && (
-								<a href="#proyectos" class="service-link type-meta" data-filter-link={service.category}>
+		<ul class="mt-16 space-y-24 lg:mt-24 lg:space-y-32">
+			{
+				rows.map((row, i) => (
+					<li class:list={['service grid items-center gap-14 lg:grid-cols-2 lg:gap-20', { 'is-flipped': i % 2 === 1 }]}>
+						<figure class="service-visual" data-reveal>
+							<div class:list={['frame service-frame', { 'is-photo': row.photo }]}>
+								{row.main &&
+									(row.photo ? (
+										<Image
+											src={row.main.src}
+											alt={row.main.alt}
+											widths={[480, 720, 960]}
+											sizes="(min-width: 1024px) 560px, 92vw"
+											class="size-full object-cover"
+										/>
+									) : (
+										<div class="service-card card-shadow">
+											<Image
+												src={row.main.src}
+												alt={row.main.alt}
+												widths={[360, 560, 840]}
+												sizes="(min-width: 1024px) 420px, 70vw"
+												class="service-main"
+											/>
+										</div>
+									))}
+								{row.inset && (
+									<div class="service-inset card-shadow">
+										<Image
+											src={row.inset.src}
+											alt={row.inset.alt}
+											widths={[240, 360, 480]}
+											sizes="(min-width: 1024px) 220px, 40vw"
+											class="h-auto w-full"
+										/>
+									</div>
+								)}
+							</div>
+							{row.project && (
+								<figcaption class="service-chip card-shadow">
+									<span class="service-chip-label">Proyecto</span>
+									<button type="button" class="service-chip-open" data-open-dialog={row.project.dialog} aria-haspopup="dialog">
+										{row.project.title}
+									</button>
+								</figcaption>
+							)}
+						</figure>
+
+						<div class="service-text" data-reveal style="--reveal-i: 1">
+							<ServiceIcon name={row.icon} class="service-icon" />
+							<h3 class="type-h3-lg mt-5">{row.title}</h3>
+							<p class="type-lead mt-5 max-w-[34rem]">{row.text}</p>
+							{hasProjects(row.category) && (
+								<a href="#proyectos" class="link-more mt-7" data-filter-link={row.category}>
 									Ver proyectos
 								</a>
 							)}
-						</li>
-					))
-				}
-			</ul>
-		</div>
+						</div>
+					</li>
+				))
+			}
+		</ul>
 	</div>
 </section>
 
 <style>
-	/* Each icon is a small plotted detail, drawn straight on the sheet */
-	.service :global(.service-icon) {
-		display: block;
-		width: 5.5rem;
-		height: auto;
-		color: var(--color-ink);
+	/* Picture and text swap sides from one row to the next */
+	@media (min-width: 64rem) {
+		.service.is-flipped .service-visual {
+			order: 2;
+		}
 	}
 
-	.service-link {
-		display: inline-flex;
-		margin-top: 1.1rem;
+	.service-visual {
+		position: relative;
+		margin: 0;
+	}
+
+	.service-frame {
+		display: grid;
+		place-items: center;
+		aspect-ratio: 5 / 4;
+		padding: 2rem 2rem 3.5rem;
+	}
+
+	.service-frame.is-photo {
+		padding: 0;
+	}
+
+	/* The drawing on its sheet of paper */
+	.service-card {
+		display: grid;
+		place-items: center;
+		max-width: 100%;
+		max-height: 100%;
+		padding: 0.9rem;
+		border-radius: var(--radius-card);
+		background: #fff;
+	}
+
+	.service-card :global(.service-main) {
+		display: block;
+		width: auto;
+		max-width: 100%;
+		height: auto;
+		max-height: min(22rem, 52vw);
+		object-fit: contain;
+	}
+
+	/* A second detail laid over the first one */
+	.service-inset {
+		position: absolute;
+		right: 1.25rem;
+		top: 1.25rem;
+		width: 38%;
+		padding: 0.5rem;
+		border-radius: var(--radius-card);
+		background: #fff;
+	}
+
+	/* Caption card hanging off the frame: the project the pictures come from */
+	.service-chip {
+		position: absolute;
+		left: 1.25rem;
+		bottom: -1.25rem;
+		max-width: calc(100% - 2.5rem);
+		padding: 0.7rem 1rem 0.75rem;
+		border-radius: var(--radius-card);
+		background: #fff;
+	}
+
+	.service-chip-label {
+		display: block;
+		font-size: 0.75rem;
+		font-weight: 600;
+		color: var(--color-ink-mute);
+	}
+
+	.service-chip-open {
+		display: block;
+		margin-top: 0.15rem;
+		font-size: 0.9375rem;
+		line-height: 1.35;
+		font-weight: 700;
+		text-align: left;
+		color: var(--color-ink);
+		cursor: pointer;
+	}
+
+	.service-chip-open:hover {
 		color: var(--color-sds-blue);
 		text-decoration: underline;
-		text-decoration-thickness: 1px;
-		text-decoration-color: rgb(15 101 176 / 0.35);
-		text-underline-offset: 0.3em;
-		transition: text-decoration-color 150ms ease;
+		text-underline-offset: 0.2em;
 	}
 
-	.service-link:hover {
-		text-decoration-color: currentColor;
+	@media (max-width: 39.99rem) {
+		.service-chip {
+			padding: 0.55rem 0.85rem 0.6rem;
+		}
+
+		.service-chip-open {
+			font-size: 0.875rem;
+		}
+	}
+
+	@media (min-width: 40rem) {
+		.service-chip {
+			left: 2rem;
+			max-width: min(24rem, calc(100% - 4rem));
+		}
+	}
+
+	/* Each icon is a small plotted detail */
+	.service :global(.service-icon) {
+		display: block;
+		width: 4rem;
+		height: auto;
+		color: var(--color-sds-blue);
 	}
 
 	/* Pointing at a service runs its analysis: the dashed result lines move */

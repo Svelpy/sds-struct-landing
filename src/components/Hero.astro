@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import fallbackImage from '../assets/projects/galpon-delta-asuncion/cover.png';
 import WhatsApp from './icons/WhatsApp.astro';
-import { quoteMessage, site, whatsappLink } from '../data/site';
+import { quoteMessage, whatsappLink } from '../data/site';
 
 const stages = [
 	{
@@ -39,7 +39,6 @@ const stages = [
 	data-hero
 	data-state="loading"
 	data-copy="shown"
-	data-theme-dark
 	aria-labelledby="hero-title"
 >
 	<!-- The sheet background lives on the stage: the fallback image blends with it -->
@@ -66,38 +65,20 @@ const stages = [
 		<div class="hero-sheet-frame" data-hero-sheet aria-hidden="true"></div>
 
 		<div class="hero-layer mx-auto max-w-7xl px-5 sm:px-8">
-			<div class="hero-copy" data-hero-copy>
-				<h1 id="hero-title" class="type-display">Estructuras seguras y eficientes</h1>
-				<p class="hero-lead text-just mt-5 max-w-[31rem] text-[0.97rem] leading-normal sm:mt-6 sm:text-lead lg:mt-7">
-					Cálculo y diseño estructural a cualquier escala: estructuras metálicas, de hormigón armado y de
-					perfiles conformados en frío, con planos y memorias de cálculo listos para fabricar y construir.
+			<div class="hero-copy on-dark" data-hero-copy>
+				<p class="hero-eyebrow eyebrow">Cálculo y diseño estructural</p>
+				<h1 id="hero-title" class="type-display mt-4 lg:mt-5">Estructuras seguras y eficientes</h1>
+				<p class="hero-lead type-lead mt-5 max-w-[32rem] sm:mt-6">
+					Estructuras metálicas, de hormigón armado y de perfiles conformados en frío, con planos y memorias de
+					cálculo listos para fabricar y construir.
 				</p>
-				<div class="mt-6 flex flex-wrap items-center gap-x-7 gap-y-2 sm:mt-8 lg:mt-9">
-					<a class="btn-primary btn-on-dark" href={whatsappLink(quoteMessage)} target="_blank" rel="noopener" data-hero-cta>
+				<div class="mt-7 flex flex-wrap items-center gap-3 sm:mt-9 sm:gap-4">
+					<a class="btn btn-primary" href={whatsappLink(quoteMessage)} target="_blank" rel="noopener" data-hero-cta>
 						<WhatsApp />
 						Cotizar por WhatsApp
 					</a>
-					<a class="btn-quiet btn-quiet-dark hidden sm:inline-flex" href="#proyectos">Ver proyectos</a>
+					<a class="btn btn-light hidden sm:inline-flex" href="#proyectos">Ver proyectos</a>
 				</div>
-
-				<dl class="hero-facts mt-11 grid-cols-[auto_1fr] gap-x-12 gap-y-5">
-					<div>
-						<dt class="type-meta">Proyectos</dt>
-						<dd class="hero-count mt-1.5">
-							<span class="sr-only">Más de </span><span aria-hidden="true">+</span><span data-count-to={site.projectsDelivered}>{site.projectsDelivered}</span>
-						</dd>
-					</div>
-					<div>
-						<dt class="type-meta">Clientes en</dt>
-						<dd class="type-data mt-1.5">{site.countries.join(', ')}</dd>
-					</div>
-					<div class="col-span-2">
-						<dt class="type-meta">Modelo de referencia</dt>
-						<dd class="type-data mt-1.5">
-							Galpón de 67,5 × 30 m con pórticos de sección variable, DELTA Ingeniería, Asunción (2026)
-						</dd>
-					</div>
-				</dl>
 
 				<p class="hero-cue" aria-hidden="true">
 					<span class="hero-cue-line"></span>
@@ -120,7 +101,7 @@ const stages = [
 				</div>
 			</div>
 
-			<dl class="hero-titleblock cajetin cajetin-dark grid-cols-[1fr_auto]" data-hero-titleblock data-visible="false" aria-hidden="true">
+			<dl class="hero-titleblock cajetin grid-cols-[1fr_auto]" data-hero-titleblock data-visible="false" aria-hidden="true">
 				<div class="col-span-2">
 					<dt class="type-label">Proyecto</dt>
 					<dd class="type-data mt-0.5">Galpón de 67,5 × 30 m · DELTA Ingeniería</dd>
@@ -142,7 +123,7 @@ const stages = [
 			<div class="hero-hud" data-hero-hud>
 				<div class="hero-hud-text">
 					<p class="hero-caption type-data" data-hero-caption aria-live="polite">{stages[0].caption}</p>
-					<a class="hero-skip" href="#servicios">Saltar animación</a>
+					<a class="hero-skip" href="#resumen">Saltar animación</a>
 				</div>
 				<ol class="hero-tabs" aria-label="Etapas del cálculo">
 					{
@@ -266,40 +247,29 @@ const stages = [
 		will-change: opacity, transform;
 	}
 
+	.hero-eyebrow {
+		color: var(--color-sds-blue-light);
+	}
+
 	.hero-lead {
-		color: rgb(226 238 250 / 0.82);
+		color: rgb(226 238 250 / 0.86);
 	}
 
-	.hero-facts {
-		display: none;
-		color: rgb(226 238 250 / 0.85);
-	}
-
-	.hero-facts dt {
-		color: rgb(190 216 242 / 0.7);
-	}
-
-	.hero-count {
-		font-family: var(--font-display);
-		font-size: 2rem;
-		line-height: 1;
-		font-weight: 800;
-		letter-spacing: -0.02em;
-		font-variant-numeric: tabular-nums;
-		color: #fff;
+	@media (min-width: 40rem) {
+		.hero-copy .btn {
+			min-height: 3.75rem;
+			padding-inline: 2rem;
+		}
 	}
 
 	.hero-cue {
 		display: none;
 		align-items: center;
 		gap: 0.75rem;
-		margin-top: 1.1rem;
-		font-family: var(--font-display);
-		font-size: var(--text-meta);
+		margin-top: 1.5rem;
+		font-size: var(--text-data);
 		font-weight: 600;
-		text-transform: uppercase;
-		letter-spacing: 0.06em;
-		color: rgb(190 216 242 / 0.75);
+		color: rgb(190 216 242 / 0.8);
 	}
 
 	.hero-cue-line {
@@ -336,14 +306,7 @@ const stages = [
 
 	@media (min-width: 40rem) {
 		.hero-cue {
-			margin-top: 1.75rem;
-		}
-	}
-
-	@media (min-width: 40rem) and (min-height: 46rem) {
-		.hero-facts {
-			display: grid;
-			max-width: 34rem;
+			margin-top: 2.5rem;
 		}
 	}
 
@@ -418,12 +381,9 @@ const stages = [
 
 	.hero-skip {
 		flex: none;
-		font-family: var(--font-display);
-		font-size: var(--text-meta);
+		font-size: var(--text-data);
 		font-weight: 600;
-		text-transform: uppercase;
-		letter-spacing: 0.06em;
-		color: rgb(214 232 250 / 0.8);
+		color: rgb(214 232 250 / 0.85);
 		text-decoration: underline;
 		text-decoration-color: rgb(214 232 250 / 0.35);
 		text-underline-offset: 0.3em;
@@ -502,6 +462,7 @@ const stages = [
 		flex: none;
 		border: 1px solid currentColor;
 		border-radius: 999px;
+		font-family: var(--font-plan);
 		font-size: 0.72rem;
 		font-weight: 650;
 		font-stretch: 80%;
@@ -516,12 +477,9 @@ const stages = [
 
 	.hero-tab-title {
 		min-width: 0;
-		font-family: var(--font-display);
-		font-size: 0.625rem;
+		font-size: 0.8125rem;
 		line-height: 1.2;
-		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.04em;
+		font-weight: 600;
 	}
 
 	/* Wherever every title shows, the number sits over it, so the longest stage names fit */
@@ -544,7 +502,7 @@ const stages = [
 			left: 0;
 			top: calc(100% + 0.3rem);
 			white-space: nowrap;
-			font-size: 0.625rem;
+			font-size: 0.75rem;
 		}
 
 			.hero-hud {
@@ -566,6 +524,7 @@ const stages = [
 	.hero-legend {
 		top: 5.25rem;
 		border: 1px solid rgb(190 216 242 / 0.3);
+		border-radius: var(--radius-control);
 		background: rgb(9 31 55 / 0.72);
 		backdrop-filter: blur(6px);
 		color: rgb(214 232 250 / 0.85);
@@ -652,6 +611,7 @@ const stages = [
 		border-radius: 999px;
 		background: var(--color-cian);
 		color: rgb(214 232 250 / 0.9);
+		font-family: var(--font-plan);
 		font-size: 0.68rem;
 		font-weight: 600;
 		font-stretch: 80%;
@@ -669,6 +629,7 @@ const stages = [
 		display: block;
 		transform: translateY(-0.85rem);
 		padding: 0 0.3rem;
+		font-family: var(--font-plan);
 		font-size: 0.78rem;
 		font-weight: 600;
 		font-stretch: 82%;
@@ -697,16 +658,4 @@ const stages = [
 
 	document.querySelectorAll<HTMLElement>('[data-hero]').forEach((el) => mountHero(el));
 
-	// The project count rises once, as the page opens
-	const counter = document.querySelector<HTMLElement>('[data-count-to]');
-	if (counter && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-		const to = Number(counter.dataset.countTo);
-		const start = performance.now();
-		const step = (now: number) => {
-			const k = Math.min(1, (now - start) / 1400);
-			counter.textContent = String(Math.round(to * (1 - (1 - k) ** 3)));
-			if (k < 1) requestAnimationFrame(step);
-		};
-		requestAnimationFrame(step);
-	}
 </script>

@@ -16,12 +16,12 @@ const steps = [
 	},
 	{
 		title: 'Análisis',
-		lead: 'Elementos finitos donde importa.',
-		text: 'Modelamos las conexiones críticas con elementos finitos para ver cómo se reparten los esfuerzos en placas, perfiles y pernos.',
+		lead: 'Elementos finitos en las conexiones críticas.',
+		text: 'El modelo muestra cómo se reparten los esfuerzos en placas, perfiles y pernos.',
 	},
 	{
 		title: 'Verificación',
-		lead: 'Ningún punto por encima de su capacidad.',
+		lead: 'Se verifica la resistencia de cada pieza.',
 		text: 'El esfuerzo máximo queda por debajo de la fluencia del acero. Modelo y resultados ilustrativos.',
 	},
 ];
@@ -36,7 +36,7 @@ const caseDialog = caseStudy ? `proyecto-${caseStudy.id}` : null;
 	meshed and verified with an illustrative stress map. Without scripts or WebGL it reads as a
 	regular section with the four steps listed and a real stress map from the portfolio.
 -->
-<section id="uniones" class="joint relative bg-cian" data-joint data-state="loading" data-theme-dark aria-labelledby="joint-title">
+<section id="uniones" class="joint relative bg-cian" data-joint data-state="loading" data-tone="light" aria-labelledby="joint-title">
 	<div class="joint-stage blueprint" data-joint-stage>
 		<div class="joint-viewport" data-joint-viewport>
 			<canvas
@@ -48,16 +48,16 @@ const caseDialog = caseStudy ? `proyecto-${caseStudy.id}` : null;
 			<div class="pointer-events-none absolute inset-0 overflow-hidden" data-joint-labels></div>
 		</div>
 
-		<div class="joint-layer mx-auto max-w-7xl px-5 sm:px-8">
+		<div class="joint-layer on-dark mx-auto max-w-7xl px-5 sm:px-8">
 			<div class="joint-copy" data-joint-copy>
-				<p class="joint-kicker type-meta">Análisis de conexiones</p>
-				<h2 id="joint-title" class="joint-title type-h2">Cada unión, pieza por pieza</h2>
+				<p class="joint-kicker eyebrow">Análisis de conexiones</p>
+				<h2 id="joint-title" class="joint-title type-h2">Así analizamos una unión</h2>
 
 				<ol class="joint-steps">
 					{
 						steps.map((s, i) => (
 							<li class:list={['joint-step', { 'is-active': i === 0 }]} data-joint-step={i}>
-								<p class="joint-step-num type-meta">
+								<p class="joint-step-num">
 									<span>{String(i + 1).padStart(2, '0')}</span> {s.title}
 								</p>
 								<h3 class="joint-step-lead">{s.lead}</h3>
@@ -155,8 +155,8 @@ const caseDialog = caseStudy ? `proyecto-${caseStudy.id}` : null;
 	.joint-fallback-sheet {
 		display: inline-block;
 		padding: 1rem 1.25rem;
+		border-radius: var(--radius-card);
 		background: #fff;
-		box-shadow: 0 0 0 6px rgb(190 216 242 / 0.12);
 	}
 
 	.joint-fallback figcaption {
@@ -186,19 +186,21 @@ const caseDialog = caseStudy ? `proyecto-${caseStudy.id}` : null;
 
 	/* ------------------------------------------------ copy */
 	.joint-kicker {
-		color: rgb(190 216 242 / 0.8);
+		color: var(--color-sds-blue-light);
 	}
 
 	.joint-title {
-		margin-top: 1.1rem;
-		max-width: 13ch;
+		margin-top: 1rem;
+		max-width: 14ch;
 	}
 
 	.joint-step-num {
 		display: flex;
 		align-items: baseline;
 		gap: 0.6rem;
-		color: rgb(190 216 242 / 0.75);
+		font-size: var(--text-data);
+		font-weight: 600;
+		color: rgb(190 216 242 / 0.8);
 	}
 
 	.joint-step-num span {
@@ -208,35 +210,29 @@ const caseDialog = caseStudy ? `proyecto-${caseStudy.id}` : null;
 
 	.joint-step-lead {
 		margin-top: 0.7rem;
-		font-size: 1.25rem;
+		font-size: 1.375rem;
 		line-height: 1.3;
-		font-weight: 600;
-		letter-spacing: -0.01em;
+		font-weight: 700;
 		max-width: 24ch;
 	}
 
 	.joint-step-text {
 		margin-top: 0.7rem;
 		max-width: 44ch;
-		text-align: justify;
-		hyphens: auto;
-		color: rgb(226 238 250 / 0.8);
+		color: rgb(226 238 250 / 0.84);
 	}
 
 	.joint-case {
-		margin-top: 1rem;
-		font-family: var(--font-display);
-		font-size: var(--text-meta);
-		font-weight: 600;
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
+		margin-top: 1.1rem;
+		font-weight: 700;
+		text-align: left;
 		color: #fff;
 		text-decoration: underline;
+		text-decoration-thickness: 2px;
 		text-decoration-color: rgb(214 232 250 / 0.45);
 		text-underline-offset: 0.3em;
 		cursor: pointer;
 	}
-
 
 
 	.joint-case:hover {
@@ -463,6 +459,7 @@ const caseDialog = caseStudy ? `proyecto-${caseStudy.id}` : null;
 		flex: none;
 		border: 1px solid currentColor;
 		border-radius: 999px;
+		font-family: var(--font-plan);
 		font-size: 0.72rem;
 		font-weight: 650;
 		font-stretch: 80%;
@@ -477,12 +474,9 @@ const caseDialog = caseStudy ? `proyecto-${caseStudy.id}` : null;
 
 	.joint-tab-title {
 		min-width: 0;
-		font-family: var(--font-display);
-		font-size: 0.625rem;
+		font-size: 0.8125rem;
 		line-height: 1.2;
-		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.04em;
+		font-weight: 600;
 	}
 
 	/* Wherever every title shows, the number sits over it, so the longest stage names fit */
@@ -505,7 +499,7 @@ const caseDialog = caseStudy ? `proyecto-${caseStudy.id}` : null;
 			left: 0;
 			top: calc(100% + 0.3rem);
 			white-space: nowrap;
-			font-size: 0.625rem;
+			font-size: 0.75rem;
 		}
 
 			.joint-hud {
@@ -531,6 +525,7 @@ const caseDialog = caseStudy ? `proyecto-${caseStudy.id}` : null;
 		width: 11.5rem;
 		padding: 0.5rem 0.75rem 0.6rem;
 		border: 1px solid rgb(190 216 242 / 0.3);
+		border-radius: var(--radius-control);
 		background: rgb(9 31 55 / 0.72);
 		backdrop-filter: blur(6px);
 		color: rgb(214 232 250 / 0.85);
@@ -657,6 +652,7 @@ const caseDialog = caseStudy ? `proyecto-${caseStudy.id}` : null;
 		display: flex;
 		align-items: center;
 		gap: 0.4rem;
+		font-family: var(--font-plan);
 		font-size: 0.8rem;
 		font-weight: 600;
 		font-stretch: 85%;
@@ -723,6 +719,7 @@ const caseDialog = caseStudy ? `proyecto-${caseStudy.id}` : null;
 	:global(.joint-probe) {
 		display: flex;
 		align-items: flex-end;
+		font-family: var(--font-plan);
 		font-size: 0.82rem;
 		font-weight: 650;
 		font-stretch: 85%;
@@ -758,6 +755,137 @@ const caseDialog = caseStudy ? `proyecto-${caseStudy.id}` : null;
 		:global(.joint-label i) {
 			width: 1.25rem;
 		}
+	}
+
+	/* ------------------------------------------------ light tone (data-tone="light"):
+	   ink lines on a pale drafting sheet instead of the navy blueprint */
+	.joint[data-tone='light'] {
+		background: var(--color-paper);
+	}
+
+	.joint[data-tone='light'] .joint-stage {
+		background-color: var(--color-paper);
+		background-image:
+			radial-gradient(ellipse 60% 55% at 64% 48%, rgb(255 255 255 / 0.9), transparent 75%),
+			linear-gradient(rgb(14 39 66 / 0.06) 1px, transparent 1px),
+			linear-gradient(90deg, rgb(14 39 66 / 0.06) 1px, transparent 1px),
+			linear-gradient(rgb(14 39 66 / 0.03) 1px, transparent 1px),
+			linear-gradient(90deg, rgb(14 39 66 / 0.03) 1px, transparent 1px);
+		color: var(--color-ink);
+	}
+
+	.joint[data-tone='light'] .joint-kicker,
+	.joint[data-tone='light'] .joint-step-num span {
+		color: var(--color-sds-blue);
+	}
+
+	.joint[data-tone='light'] .joint-step-num {
+		color: var(--color-ink-mute);
+	}
+
+	.joint[data-tone='light'] .joint-step-text,
+	.joint[data-tone='light'] .joint-fallback figcaption {
+		color: var(--color-ink-soft);
+	}
+
+	.joint[data-tone='light'] .joint-case {
+		color: var(--color-ink);
+		text-decoration-color: currentColor;
+	}
+
+	.joint[data-tone='light'] .joint-case:hover {
+		color: var(--color-sds-blue);
+	}
+
+	.joint[data-tone='light'] :focus-visible {
+		outline-color: var(--color-sds-blue);
+	}
+
+	.joint[data-tone='light'] .joint-fallback-sheet {
+		box-shadow: 0 10px 30px -12px rgb(14 39 66 / 0.22);
+	}
+
+	.joint[data-tone='light'] .joint-tab {
+		color: var(--color-ink-mute);
+		box-shadow: inset 0 1px 0 var(--color-rule-strong);
+	}
+
+	.joint[data-tone='light'] .joint-tab::before {
+		background: var(--color-sds-blue);
+	}
+
+	.joint[data-tone='light'] .joint-tab[aria-current='step'],
+	.joint[data-tone='light'] .joint-tab:hover {
+		color: var(--color-ink);
+	}
+
+	.joint[data-tone='light'] .joint-tab-num {
+		background: #fff;
+	}
+
+	/* Phones: the model runs under the tabs, so they sit on a paper band */
+	@media (scripting: enabled) and (max-width: 63.99rem) {
+		.joint[data-tone='light']:not([data-state='fallback']) .joint-hud {
+			isolation: isolate;
+		}
+
+		.joint[data-tone='light']:not([data-state='fallback']) .joint-hud::before {
+			content: '';
+			position: absolute;
+			z-index: -1;
+			inset: -1.25rem -2rem -1.1rem;
+			background: linear-gradient(to bottom, rgb(243 246 249 / 0), var(--color-paper) 1.1rem);
+			pointer-events: none;
+		}
+	}
+
+	.joint[data-tone='light'] .joint-tab[aria-current='step'] .joint-tab-num {
+		background: var(--color-sds-blue);
+		border-color: var(--color-sds-blue);
+		color: #fff;
+	}
+
+	.joint[data-tone='light'] .joint-legend {
+		border-color: var(--color-rule);
+		background: rgb(255 255 255 / 0.88);
+		color: var(--color-ink);
+		box-shadow: 0 10px 30px -12px rgb(14 39 66 / 0.22);
+	}
+
+	.joint[data-tone='light'] .joint-legend :global(.type-label) {
+		color: var(--color-ink-mute);
+	}
+
+	.joint[data-tone='light'] .joint-stamp {
+		color: #1d7a36;
+		background: rgb(255 255 255 / 0.9);
+	}
+
+	.joint[data-tone='light'] :global(.joint-label) {
+		color: var(--color-ink);
+		text-shadow: 0 0 6px var(--color-paper), 0 0 2px var(--color-paper);
+	}
+
+	.joint[data-tone='light'] :global(.joint-label i) {
+		background: rgb(14 39 66 / 0.5);
+	}
+
+	.joint[data-tone='light'] :global(.joint-label i::before) {
+		background: var(--color-sds-blue);
+		box-shadow: 0 0 0 2px var(--color-paper);
+	}
+
+	.joint[data-tone='light'] :global(.joint-probe) {
+		color: var(--color-ink);
+	}
+
+	.joint[data-tone='light'] :global(.joint-probe i) {
+		background: linear-gradient(to bottom right, transparent calc(50% - 0.5px), var(--color-ink) calc(50% - 0.5px), var(--color-ink) calc(50% + 0.5px), transparent calc(50% + 0.5px));
+	}
+
+	.joint[data-tone='light'] :global(.joint-probe > span) {
+		border-color: rgb(14 39 66 / 0.4);
+		background: rgb(255 255 255 / 0.92);
 	}
 
 	@media (prefers-reduced-motion: reduce) {

@@ -18,8 +18,8 @@ const quote = `Hola, vi el proyecto "${data.title}" en su sitio y quisiera cotiz
 
 {
 	data.featured ? (
-		<article class="project-card relative grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
-				<div class="project-media flex items-center justify-center p-5 sm:p-8 lg:col-span-7 lg:p-10">
+		<article class="project-card is-featured panel relative grid gap-8 p-4 sm:p-6 lg:grid-cols-12 lg:items-center lg:gap-12 lg:p-10">
+			<div class="project-media flex items-center justify-center p-5 sm:p-8 lg:col-span-7 lg:p-10">
 				<Image
 					data-card-image
 					src={data.cover}
@@ -29,7 +29,7 @@ const quote = `Hola, vi el proyecto "${data.title}" en su sitio y quisiera cotiz
 					class="h-auto w-full object-contain"
 				/>
 			</div>
-			<div class="flex flex-col lg:col-span-4 lg:col-start-9">
+			<div class="flex flex-col px-2 pb-4 sm:px-2 lg:col-span-5 lg:px-0 lg:pb-0">
 				<h3 class="project-title-lg">
 					<button
 						type="button"
@@ -40,7 +40,7 @@ const quote = `Hola, vi el proyecto "${data.title}" en su sitio y quisiera cotiz
 						{data.title}
 					</button>
 				</h3>
-				<div class="text-just mt-5 text-ink-soft">
+				<div class="mt-5">
 					<Content />
 				</div>
 				<dl class="facts mt-7">
@@ -61,12 +61,14 @@ const quote = `Hola, vi el proyecto "${data.title}" en su sitio y quisiera cotiz
 						<dd>{data.keywords.join(', ')}</dd>
 					</div>
 				</dl>
-				<p class="project-more type-meta mt-7">Ver lámina completa</p>
+				<p class="mt-8">
+					<span class="project-more btn btn-outline">Ver ficha completa</span>
+				</p>
 			</div>
 		</article>
 	) : (
 		<article class="project-card relative flex h-full flex-col">
-			<div class="project-media aspect-4/3 min-h-0 shrink-0 p-5">
+			<div class="project-media is-framed aspect-4/3 min-h-0 shrink-0 p-6">
 				<Image
 					data-card-image
 					src={data.cover}
@@ -87,8 +89,8 @@ const quote = `Hola, vi el proyecto "${data.title}" en su sitio y quisiera cotiz
 						{data.title}
 					</button>
 				</h3>
-				<p class="mt-2 text-[0.9375rem] leading-snug text-ink-soft">{data.client}</p>
-				<p class="mt-0.5 text-[0.9375rem] leading-snug text-ink-mute tabular-nums">
+				<p class="mt-2 text-small text-ink-soft">{data.client}</p>
+				<p class="mt-0.5 text-small text-ink-mute tabular-nums">
 					{data.country}, {data.year}
 				</p>
 			</div>
@@ -98,10 +100,10 @@ const quote = `Hola, vi el proyecto "${data.title}" en su sitio y quisiera cotiz
 
 <dialog id={dialogId} class="project-dialog" aria-labelledby={`${dialogId}-titulo`} closedby="any">
 	<div class="flex items-start justify-between gap-6 border-b border-rule px-5 py-4 sm:px-8 sm:py-5">
-		<h2 id={`${dialogId}-titulo`} class="type-h3 pt-1.5">
+		<h2 id={`${dialogId}-titulo`} class="type-h3 pt-2">
 			{data.title}
 		</h2>
-		<button type="button" class="btn-quiet shrink-0 py-1.5!" data-close-dialog>Cerrar</button>
+		<button type="button" class="btn btn-outline btn-sm shrink-0" data-close-dialog>Cerrar</button>
 	</div>
 	<div class="grid lg:grid-cols-12">
 		<div class="space-y-6 p-5 sm:p-8 lg:col-span-8">
@@ -118,7 +120,7 @@ const quote = `Hola, vi el proyecto "${data.title}" en su sitio y quisiera cotiz
 				data.gallery.length > 0 && (
 					<ul class="grid gap-4 sm:grid-cols-2 sm:gap-6">
 						{data.gallery.map((item) => (
-							<li class="flex items-center justify-center border border-rule p-3">
+							<li class="flex items-center justify-center rounded-xl border border-rule p-3">
 								<Image
 									src={item.src}
 									alt={item.alt}
@@ -135,7 +137,7 @@ const quote = `Hola, vi el proyecto "${data.title}" en su sitio y quisiera cotiz
 		</div>
 		<aside class="border-t border-rule bg-paper lg:col-span-4 lg:border-t-0 lg:border-l">
 			<div class="p-5 sm:p-6">
-				<div class="text-ink-soft">
+				<div>
 					<Content />
 				</div>
 				<dl class="facts mt-6">
@@ -156,7 +158,7 @@ const quote = `Hola, vi el proyecto "${data.title}" en su sitio y quisiera cotiz
 						<dd>{data.keywords.join(', ')}</dd>
 					</div>
 				</dl>
-				<a class="btn-primary mt-7" href={whatsappLink(quote)} target="_blank" rel="noopener">
+				<a class="btn btn-primary mt-7" href={whatsappLink(quote)} target="_blank" rel="noopener">
 					<WhatsApp />
 					Cotizar un proyecto similar
 				</a>
@@ -166,29 +168,42 @@ const quote = `Hola, vi el proyecto "${data.title}" en su sitio y quisiera cotiz
 </dialog>
 
 <style>
-	/* The drawing sits on a white plotted sheet; the text sits on the page */
+	/* The drawing sits on white: a card inside the grey panel, or a soft frame in the grid */
 	.project-media {
+		border-radius: var(--radius-card);
 		background: #fff;
 	}
 
-	/* Project names are proper names: the title face, in sentence case */
+	.project-media.is-framed {
+		border-radius: var(--radius-panel);
+		background: var(--color-paper);
+	}
+
+	.project-media.is-framed :global(img) {
+		mix-blend-mode: multiply;
+		transition: transform 400ms cubic-bezier(0.2, 0, 0, 1);
+	}
+
+	.project-card:hover .project-media.is-framed :global(img) {
+		transform: scale(1.03);
+	}
+
 	.project-title,
 	.project-title-lg {
 		font-family: var(--font-display);
-		font-weight: 800;
+		font-weight: 700;
 		text-wrap: balance;
 	}
 
 	.project-title {
-		font-size: 0.9375rem;
-		line-height: 1.25;
-		letter-spacing: 0;
+		font-size: 1.125rem;
+		line-height: 1.3;
 	}
 
 	.project-title-lg {
-		font-size: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
-		line-height: 1.08;
-		letter-spacing: -0.015em;
+		font-size: var(--text-h3-lg);
+		line-height: var(--text-h3-lg--line-height);
+		letter-spacing: -0.01em;
 	}
 
 	.project-open {
@@ -198,17 +213,20 @@ const quote = `Hola, vi el proyecto "${data.title}" en su sitio y quisiera cotiz
 	.project-card:has(.project-open:focus-visible) {
 		outline: 2px solid var(--color-sds-blue);
 		outline-offset: 6px;
+		border-radius: var(--radius-panel);
 	}
 
 	.project-card:hover .project-open {
 		text-decoration: underline;
-		text-decoration-thickness: 1px;
-		text-decoration-color: rgb(14 39 66 / 0.4);
+		text-decoration-thickness: 2px;
+		text-decoration-color: rgb(14 39 66 / 0.3);
 		text-underline-offset: 0.22em;
 	}
 
-	.project-more {
-		color: var(--color-sds-blue);
+	/* The whole panel opens the sheet; its button only shows where to point */
+	.project-card:hover .project-more {
+		background: var(--color-ink);
+		color: #fff;
 	}
 
 	.project-dialog {
@@ -218,6 +236,7 @@ const quote = `Hola, vi el proyecto "${data.title}" en su sitio y quisiera cotiz
 		margin: auto;
 		padding: 0;
 		border: 0;
+		border-radius: var(--radius-panel);
 		background: #fff;
 		color: var(--color-ink);
 		overflow: auto;

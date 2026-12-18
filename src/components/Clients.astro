@@ -13,12 +13,13 @@ const delayOf = (key: string) => Math.max(0, ...arcs.filter((a) => a.key === key
 const clientKeys = ['bolivia', 'mexico', 'argentina', 'paraguay'] as const;
 ---
 
-<section id="clientes" class="clientes blueprint relative overflow-hidden text-white" aria-labelledby="clientes-titulo" data-theme-dark>
-	<div class="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
-		<div class="grid lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-10">
+<section id="clientes" class="clientes relative" aria-labelledby="clientes-titulo">
+	<div class="mx-auto max-w-7xl px-5 sm:px-8">
+		<div class="panel panel-bleed grid px-5 py-12 sm:px-10 sm:py-14 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:px-14 lg:py-16">
 			<div class="lg:col-span-5 lg:col-start-1 lg:row-start-1" data-reveal>
-				<h2 id="clientes-titulo" class="type-h2">Clientes en cuatro países</h2>
-				<p class="text-just mt-7 max-w-[30rem] text-lead text-white/75">
+				<p class="eyebrow">Clientes</p>
+				<h2 id="clientes-titulo" class="type-h2 mt-4">Clientes en cuatro países</h2>
+				<p class="type-lead mt-6 max-w-[30rem]">
 					Desde la oficina en {office.name} calculamos y documentamos proyectos para constructoras, fabricantes y
 					consultoras de Bolivia, México, Argentina y Paraguay.
 				</p>
@@ -109,17 +110,17 @@ const clientKeys = ['bolivia', 'mexico', 'argentina', 'paraguay'] as const;
 						))
 					}
 				</div>
-				<figcaption class="type-data mt-4 flex flex-wrap gap-x-6 gap-y-1 text-white/65">
+				<figcaption class="type-data mt-4 flex flex-wrap gap-x-6 gap-y-1 text-ink-mute">
 					<span class="flex items-center gap-2"><span class="legend-office"></span>Oficina central</span>
 					<span class="flex items-center gap-2"><span class="legend-city"></span>Ciudad con clientes</span>
 				</figcaption>
 			</figure>
 
-			<dl class="mt-12 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:mt-14 lg:self-end">
+			<dl class="mt-12 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:mt-12 lg:self-end">
 				{
 					clientsByCountry.map((group) => (
-						<div class="country-group border-t border-white/20 pt-3" data-pais-item={keyOf[group.country]}>
-							<dt class="type-meta flex items-center gap-2">
+						<div class="country-group border-t border-rule-strong pt-3" data-pais-item={keyOf[group.country]}>
+							<dt class="flex items-center gap-2 text-small font-bold">
 								<span class="legend-country" aria-hidden="true" />
 								{group.country}
 							</dt>
@@ -127,8 +128,8 @@ const clientKeys = ['bolivia', 'mexico', 'argentina', 'paraguay'] as const;
 								<ul class="mt-2 space-y-2.5">
 									{group.clients.map((client) => (
 										<li>
-											<span class="block leading-snug font-medium text-white/90">{client.name}</span>
-											{client.city && <span class="type-data block text-white/60">{client.city}</span>}
+											<span class="block leading-snug font-semibold">{client.name}</span>
+											{client.city && <span class="type-data block text-ink-mute">{client.city}</span>}
 										</li>
 									))}
 								</ul>
@@ -143,19 +144,19 @@ const clientKeys = ['bolivia', 'mexico', 'argentina', 'paraguay'] as const;
 
 <style>
 	.dots-land {
-		stroke: rgb(255 255 255 / 0.14);
+		stroke: rgb(14 39 66 / 0.14);
 	}
 
 	.dots-client {
-		stroke: var(--color-sds-blue-light);
-		opacity: 0.85;
+		stroke: var(--color-sds-blue);
+		opacity: 0.8;
 	}
 
 	.arc {
-		stroke: #fff;
+		stroke: var(--color-ink);
 		stroke-width: 1.5;
 		stroke-dasharray: 11 4 2 4;
-		opacity: 0.9;
+		opacity: 0.75;
 	}
 
 	.arc-reveal {
@@ -167,32 +168,32 @@ const clientKeys = ['bolivia', 'mexico', 'argentina', 'paraguay'] as const;
 	}
 
 	.leader {
-		stroke: rgb(255 255 255 / 0.55);
+		stroke: rgb(14 39 66 / 0.5);
 		stroke-width: 1;
 	}
 
 	.office-halo {
 		fill: none;
-		stroke: rgb(255 255 255 / 0.18);
+		stroke: rgb(15 101 176 / 0.3);
 	}
 
 	.office-ring {
-		fill: var(--color-cian);
-		stroke: var(--color-sds-blue-light);
+		fill: var(--color-paper);
+		stroke: var(--color-sds-blue);
 		stroke-width: 1.5;
 	}
 
 	.office-dot {
-		fill: var(--color-sds-blue-light);
+		fill: var(--color-sds-blue);
 	}
 
 	.city-ring {
-		fill: var(--color-cian);
-		stroke: rgb(255 255 255 / 0.6);
+		fill: var(--color-paper);
+		stroke: rgb(14 39 66 / 0.55);
 	}
 
 	.city-dot {
-		fill: #fff;
+		fill: var(--color-ink);
 	}
 
 	.city {
@@ -202,15 +203,16 @@ const clientKeys = ['bolivia', 'mexico', 'argentina', 'paraguay'] as const;
 
 	.north circle {
 		fill: none;
-		stroke: rgb(255 255 255 / 0.3);
+		stroke: rgb(14 39 66 / 0.3);
 	}
 
 	.north path {
-		fill: rgb(255 255 255 / 0.75);
+		fill: rgb(14 39 66 / 0.7);
 	}
 
 	.north text {
-		fill: rgb(255 255 255 / 0.75);
+		fill: rgb(14 39 66 / 0.7);
+		font-family: var(--font-plan);
 		font-size: 13px;
 		font-weight: 600;
 		font-stretch: 85%;
@@ -222,7 +224,7 @@ const clientKeys = ['bolivia', 'mexico', 'argentina', 'paraguay'] as const;
 		display: grid;
 		gap: 0.1rem;
 		padding-bottom: 0.3rem;
-		border-bottom: 1px solid rgb(255 255 255 / 0.55);
+		border-bottom: 1px solid rgb(14 39 66 / 0.5);
 		white-space: nowrap;
 		pointer-events: auto;
 	}
@@ -237,18 +239,16 @@ const clientKeys = ['bolivia', 'mexico', 'argentina', 'paraguay'] as const;
 	}
 
 	.map-country {
-		font-family: var(--font-display);
-		font-size: clamp(0.66rem, 0.58rem + 0.35vw, 0.8rem);
+		font-size: clamp(0.72rem, 0.62rem + 0.4vw, 0.875rem);
 		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
 	}
 
 	.map-cities {
+		font-family: var(--font-plan);
 		font-size: clamp(0.7rem, 0.62rem + 0.3vw, 0.84rem);
 		line-height: 1.3;
 		font-stretch: 88%;
-		color: rgb(255 255 255 / 0.7);
+		color: var(--color-ink-soft);
 	}
 
 	.legend-office,
@@ -261,19 +261,19 @@ const clientKeys = ['bolivia', 'mexico', 'argentina', 'paraguay'] as const;
 	}
 
 	.legend-office {
-		background: var(--color-sds-blue-light);
-		box-shadow: 0 0 0 2px var(--color-cian), 0 0 0 3px var(--color-sds-blue-light);
+		background: var(--color-sds-blue);
+		box-shadow: 0 0 0 2px var(--color-paper), 0 0 0 3px var(--color-sds-blue);
 	}
 
 	.legend-city {
-		background: #fff;
-		box-shadow: 0 0 0 2px var(--color-cian), 0 0 0 3px rgb(255 255 255 / 0.6);
+		background: var(--color-ink);
+		box-shadow: 0 0 0 2px var(--color-paper), 0 0 0 3px rgb(14 39 66 / 0.55);
 	}
 
 	.legend-country {
 		width: 0.55rem;
 		height: 0.55rem;
-		background: var(--color-sds-blue-light);
+		background: var(--color-sds-blue);
 	}
 
 	/* Highlight one country from the list or its label */
@@ -288,7 +288,8 @@ const clientKeys = ['bolivia', 'mexico', 'argentina', 'paraguay'] as const;
 	}
 
 	.clientes.is-dim .dots-client.is-active {
-		stroke: #9ccbf5;
+		stroke: var(--color-sds-blue-deep);
+		opacity: 1;
 	}
 
 	/* One-time drawing when the map scrolls into view (set up by the script) */

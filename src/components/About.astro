@@ -2,23 +2,57 @@
 import { about } from '../data/site';
 ---
 
-<!-- Laid out like a brand sheet: two peer columns, each a title over justified text -->
-<section id="nosotros" class="sheet relative">
-	<div class="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-36">
-		<div class="grid gap-y-14 lg:grid-cols-12 lg:gap-x-10">
+<!-- The brochure's "Acerca de nosotros": opening line on the left, the other three paragraphs on the right, each under its icon -->
+<section id="nosotros" class="relative" aria-labelledby="nosotros-titulo">
+	<div class="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
+		<div class="grid gap-y-12 lg:grid-cols-12 lg:gap-x-10">
 			<div class="lg:col-span-5" data-reveal>
-				<h2 class="type-h2">Nosotros</h2>
-				<div class="text-just mt-7 space-y-4 text-ink-soft lg:text-lead">
-					{about.nosotros.map((paragraph) => <p>{paragraph}</p>)}
-				</div>
+				<p class="eyebrow">Nosotros</p>
+				<h2 id="nosotros-titulo" class="type-h2 mt-4">{about.title}</h2>
+				<p class="type-lead mt-6 text-ink">{about.lead}</p>
 			</div>
 
-			<div class="lg:col-span-5 lg:col-start-8" data-reveal style="--reveal-i: 1">
-				<h3 class="type-h2">Compromiso</h3>
-				<div class="text-just mt-7 space-y-4 text-ink-soft lg:text-lead">
-					{about.compromiso.map((paragraph) => <p>{paragraph}</p>)}
-				</div>
-			</div>
+			<ul class="divide-y divide-rule border-y border-rule lg:col-span-6 lg:col-start-7">
+				{
+					about.paragraphs.map((p, i) => (
+						<li class="flex gap-5 py-7 sm:gap-7 sm:py-8" data-reveal style={`--reveal-i: ${i + 1}`}>
+							<svg
+								class="size-11 flex-none text-sds-blue sm:size-12"
+								viewBox="0 0 48 48"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="1.8"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"
+							>
+								{p.icon === 'planos' && (
+									<>
+										<path d="M11 5h19l8 8v30H11z" />
+										<path d="M30 5v8h8" />
+										<path d="M17 21h15M17 21v12M32 21v12M17 33h15" opacity="0.5" />
+										<path d="M17 27h15" />
+									</>
+								)}
+								{p.icon === 'experiencia' && (
+									<>
+										<path d="M7 41V7l34 34z" />
+										<path d="M14 34V24l10 10z" opacity="0.5" />
+										<path d="M7 13h4M7 19h6M7 25h4M7 31h6" />
+									</>
+								)}
+								{p.icon === 'seguridad' && (
+									<>
+										<path d="M24 5l15 6v11c0 10-6.5 17-15 21-8.5-4-15-11-15-21V11z" />
+										<path d="M17 23.5l5 5 9.5-10" />
+									</>
+								)}
+							</svg>
+							<p class="text-ink-soft lg:text-[1.0625rem] lg:leading-relaxed">{p.text}</p>
+						</li>
+					))
+				}
+			</ul>
 		</div>
 	</div>
 </section>

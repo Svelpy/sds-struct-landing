@@ -1,29 +1,29 @@
 @import "tailwindcss";
 
 @theme {
-	/* IBM Plex Sans: calm for long reading, exact in figures; its width axis gives the
-	   condensed lettering of drawing annotations */
-	--font-sans: "IBM Plex Sans Variable", "IBM Plex Sans", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
-	/* Montserrat: the heavy geometric capitals of the titles and the small capitals of the
-	   sheet annotations, as in a brand sheet */
+	/* Montserrat carries the whole page, titles and running text alike, as on hootsuite.com:
+	   bold sentence-case titles, a medium weight for reading */
+	--font-sans: "Montserrat Variable", "Montserrat", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
 	--font-display: "Montserrat Variable", "Montserrat", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+	/* IBM Plex Sans, condensed through its width axis, only for the annotations drawn inside
+	   the 3D models and the map: dimensions, grid bubbles, callouts */
+	--font-plan: "IBM Plex Sans Variable", "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
 
 	/* Brand, sampled from the SDS logo in the brochure */
 	--color-sds-blue: #0f65b0;
 	--color-sds-blue-deep: #0a4d88;
 	--color-sds-blue-wash: #e8f0f8;
-	/* Brand blue lifted for dark backgrounds (client map) */
+	/* Brand blue lifted for dark backgrounds */
 	--color-sds-blue-light: #5ea3e6;
 	--color-sds-grey: #9d9d9d;
 
-	/* Drawing sheet: one continuous sheet under every light section */
+	/* White page; the soft blue-grey is for panels, image frames and the footer */
 	--color-paper: #f3f6f9;
 	--color-ink: #0e2742;
-	--color-ink-soft: #44566a;
+	--color-ink-soft: #3d5066;
 	--color-ink-mute: #5d6e81;
-	--color-rule: #d9e1e9;
+	--color-rule: #dbe3eb;
 	--color-rule-strong: #b6c4d2;
-	--color-plano: #f1f4f8;
 
 	/* Blueprint (cyanotype) chapters: the navy sheet the 3D drawings live on */
 	--color-cian: #0a2542;
@@ -37,29 +37,39 @@
 	--color-ratio-3: #f0c02e;
 	--color-ratio-4: #d9392c;
 
-	/* Type scale from a 16px body: 11 (annotations), 14, 16, 18, 20, 56 */
-	--text-meta: 0.6875rem;
-	--text-meta--line-height: 1.25;
+	--radius-control: 6px;
+	--radius-card: 12px;
+	--radius-panel: 20px;
+
+	/* Type scale from a 16px body */
+	--text-eyebrow: 0.8125rem;
+	--text-eyebrow--line-height: 1.35;
 	--text-data: 0.875rem;
-	--text-data--line-height: 1.45;
+	--text-data--line-height: 1.5;
+	--text-small: 0.9375rem;
+	--text-small--line-height: 1.55;
 	--text-body: 1rem;
 	--text-body--line-height: 1.65;
-	--text-lead: clamp(1.0625rem, 1.02rem + 0.2vw, 1.125rem);
+	--text-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
 	--text-lead--line-height: 1.6;
-	--text-h3: clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem);
-	--text-h3--line-height: 1.2;
-	--text-h2: clamp(2rem, 1.45rem + 2.2vw, 3.5rem);
-	--text-h2--line-height: 0.98;
-	--text-display: clamp(2rem, 0.85rem + 3.4vw, 3.5rem);
-	--text-display--line-height: 0.98;
+	--text-h3: 1.25rem;
+	--text-h3--line-height: 1.3;
+	--text-h3-lg: clamp(1.5rem, 1.2rem + 1.1vw, 2.25rem);
+	--text-h3-lg--line-height: 1.15;
+	--text-h2: clamp(1.875rem, 1.45rem + 1.6vw, 2.75rem);
+	--text-h2--line-height: 1.12;
+	--text-display: clamp(2.25rem, 1.5rem + 2.8vw, 3.75rem);
+	--text-display--line-height: 1.06;
+	--text-stat: clamp(3rem, 2.2rem + 3vw, 4.75rem);
+	--text-stat--line-height: 1;
 }
 
 @layer base {
 	html {
 		font-family: var(--font-sans);
+		font-weight: 500;
 		color: var(--color-ink);
-		/* One flat sheet under every light section */
-		background-color: var(--color-paper);
+		background-color: #fff;
 		-webkit-font-smoothing: antialiased;
 		text-rendering: optimizeLegibility;
 		scroll-behavior: smooth;
@@ -77,19 +87,12 @@
 	body {
 		font-size: var(--text-body);
 		line-height: var(--text-body--line-height);
-		font-feature-settings: 'kern';
 	}
 
 	h1,
 	h2,
 	h3 {
 		text-wrap: balance;
-	}
-
-	/* Titles are capitals: accents stay on, and words never break inside */
-	h1,
-	h2 {
-		hyphens: manual;
 	}
 
 	p {
@@ -144,55 +147,52 @@
 }
 
 @layer components {
-	/* Titles: heavy geometric capitals, set tight, as on the brand sheet */
+	/* ------------------------------------------------ type */
 	.type-display,
-	.type-h2 {
+	.type-h2,
+	.type-h3-lg,
+	.type-h3 {
 		font-family: var(--font-display);
-		font-weight: 800;
-		text-transform: uppercase;
-		letter-spacing: -0.02em;
+		font-weight: 700;
 	}
 
 	.type-display {
 		font-size: var(--text-display);
 		line-height: var(--text-display--line-height);
+		letter-spacing: -0.015em;
 	}
 
 	.type-h2 {
 		font-size: var(--text-h2);
 		line-height: var(--text-h2--line-height);
+		letter-spacing: -0.01em;
+	}
+
+	.type-h3-lg {
+		font-size: var(--text-h3-lg);
+		line-height: var(--text-h3-lg--line-height);
+		letter-spacing: -0.01em;
 	}
 
 	.type-h3 {
-		font-family: var(--font-display);
 		font-size: var(--text-h3);
 		line-height: var(--text-h3--line-height);
-		font-weight: 800;
-		text-transform: uppercase;
-		letter-spacing: -0.005em;
 	}
 
-	/* Sheet annotations: small capitals in the corners of each section */
-	.type-meta {
+	/* Small capitals over a title, as in "RATED #1 IN SOCIAL MEDIA MANAGEMENT" */
+	.eyebrow {
 		font-family: var(--font-display);
-		font-size: var(--text-meta);
-		line-height: var(--text-meta--line-height);
-		font-weight: 600;
+		font-size: var(--text-eyebrow);
+		line-height: var(--text-eyebrow--line-height);
+		font-weight: 700;
 		text-transform: uppercase;
 		letter-spacing: 0.04em;
+		color: var(--color-sds-blue);
 	}
 
-	/* Running text set justified like the brand sheet, hyphenated so lines keep even spacing.
-	   Phone columns are too narrow to justify without wide gaps, so they stay flush left. */
-	.text-just {
-		hyphens: auto;
-		-webkit-hyphens: auto;
-	}
-
-	@media (min-width: 40rem) {
-		.text-just {
-			text-align: justify;
-		}
+	.type-lead {
+		font-size: var(--text-lead);
+		line-height: var(--text-lead--line-height);
 	}
 
 	/* Figures and facts: tabular, so columns of numbers line up */
@@ -208,54 +208,152 @@
 		color: var(--color-ink-mute);
 	}
 
-	/* Two light sections in a row: a hairline, aligned with the text, marks where one ends */
-	.sheet + .sheet > div {
-		position: relative;
+	/* A centered section opening: eyebrow, title and one paragraph */
+	.section-intro {
+		max-width: 50rem;
+		margin-inline: auto;
+		text-align: center;
 	}
 
-	.sheet + .sheet > div::before {
-		content: '';
-		position: absolute;
-		top: 0;
-		inset-inline: 1.25rem;
-		height: 1px;
-		background: var(--color-rule);
+	.section-intro > p:last-child {
+		margin-top: 1.25rem;
+		font-size: var(--text-lead);
+		line-height: var(--text-lead--line-height);
 	}
 
-	@media (min-width: 40rem) {
-		.sheet + .sheet > div::before {
-			inset-inline: 2rem;
-		}
+	/* ------------------------------------------------ actions */
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.6rem;
+		min-height: 3rem;
+		padding: 0.8rem 1.5rem;
+		border: 1px solid transparent;
+		border-radius: var(--radius-control);
+		font-family: var(--font-display);
+		font-size: 1rem;
+		font-weight: 700;
+		line-height: 1.25;
+		text-align: center;
+		transition:
+			background-color 150ms ease,
+			border-color 150ms ease,
+			color 150ms ease;
 	}
 
-	/* Title block (cajetín), the information device of a drawing sheet (hero drawing only) */
-	.cajetin {
-		display: grid;
-		gap: 1px;
-		border: 1px solid var(--color-rule-strong);
-		background: var(--color-rule-strong);
+	.btn-lg {
+		min-height: 3.75rem;
+		padding-inline: 2rem;
 	}
 
-	.cajetin > * {
-		padding: 0.5rem 0.75rem 0.6rem;
-		min-width: 0;
+	.btn-sm {
+		min-height: 2.6rem;
+		padding: 0.55rem 1.1rem;
+		font-size: 0.9375rem;
+	}
+
+	.btn-primary {
+		background: var(--color-sds-blue);
+		color: #fff;
+	}
+
+	.btn-primary:hover {
+		background: var(--color-sds-blue-deep);
+	}
+
+	/* Outlined, as the "Learn more" buttons */
+	.btn-outline {
+		border-color: var(--color-ink);
+		background: transparent;
+		color: var(--color-ink);
+	}
+
+	.btn-outline:hover {
+		background: var(--color-ink);
+		color: #fff;
+	}
+
+	/* Light fill for the second action over a dark picture */
+	.btn-light {
+		background: #e9eef3;
+		color: var(--color-ink);
+	}
+
+	.btn-light:hover {
 		background: #fff;
 	}
 
+	.on-dark .btn-primary:hover {
+		background: #1b7ad0;
+	}
 
+	.on-dark :focus-visible {
+		outline-color: var(--color-sds-blue-light);
+	}
 
-	/* Facts of a project or a person: label beside value, hairlines between rows */
+	/* An underlined text link closing a block */
+	.link-more {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		font-family: var(--font-display);
+		font-weight: 700;
+		color: var(--color-ink);
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-decoration-color: currentColor;
+		text-underline-offset: 0.3em;
+		transition:
+			color 150ms ease,
+			text-decoration-color 150ms ease;
+	}
+
+	.link-more:hover {
+		color: var(--color-sds-blue);
+	}
+
+	/* ------------------------------------------------ surfaces */
+	.panel {
+		border-radius: var(--radius-panel);
+		background: var(--color-paper);
+	}
+
+	/* A section-wide panel runs edge to edge on phones, where side margins cost too much room */
+	@media (max-width: 39.99rem) {
+		.panel-bleed {
+			margin-inline: -1.25rem;
+			border-radius: 0;
+		}
+	}
+
+	/* Image frame: a soft panel the drawing or the photo sits in */
+	.frame {
+		position: relative;
+		border-radius: var(--radius-panel);
+		background: var(--color-paper);
+		overflow: hidden;
+	}
+
+	.card-shadow {
+		box-shadow:
+			0 1px 2px rgb(14 39 66 / 0.06),
+			0 10px 30px -12px rgb(14 39 66 / 0.22);
+	}
+
+	/* Facts of a project: label beside value, hairlines between rows */
 	.facts > div {
 		display: grid;
 		grid-template-columns: 5.25rem minmax(0, 1fr);
 		gap: 1rem;
-		padding-block: 0.6rem;
+		padding-block: 0.65rem;
 		border-top: 1px solid var(--color-rule);
 	}
 
 	.facts dt {
 		font-size: 0.875rem;
 		line-height: 1.5;
+		font-weight: 600;
 		color: var(--color-ink-mute);
 	}
 
@@ -266,51 +364,24 @@
 		color: var(--color-ink);
 	}
 
-	.btn-primary {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.65rem;
-		background: var(--color-sds-blue);
-		color: #fff;
-		font-family: var(--font-display);
-		font-size: 0.78125rem;
-		font-weight: 700;
-		line-height: 1.3;
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
-		padding: 1rem 1.4rem;
-		transition: background-color 150ms ease;
+	/* Title block (cajetín), the information device of a drawing sheet (hero drawing only) */
+	.cajetin {
+		display: grid;
+		gap: 1px;
+		border: 1px solid rgb(190 216 242 / 0.26);
+		background: rgb(190 216 242 / 0.26);
 	}
 
-	.btn-primary:hover {
-		background: var(--color-sds-blue-deep);
+	.cajetin > * {
+		padding: 0.5rem 0.75rem 0.6rem;
+		min-width: 0;
+		background: var(--color-cian);
+		color: var(--color-cian-ink);
 	}
 
-	.btn-quiet {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.5rem;
-		font-family: var(--font-display);
-		font-size: 0.78125rem;
-		font-weight: 700;
-		line-height: 1.3;
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
-		color: var(--color-sds-blue);
-		padding: 1rem 0.25rem;
-		text-decoration: underline;
-		text-decoration-thickness: 1px;
-		text-decoration-color: rgb(15 101 176 / 0.35);
-		text-underline-offset: 0.3em;
-		transition: text-decoration-color 150ms ease;
+	.cajetin .type-label {
+		color: rgb(190 216 242 / 0.7);
 	}
-
-	.btn-quiet:hover {
-		color: var(--color-sds-blue-deep);
-		text-decoration-color: currentColor;
-	}
-
-
 
 	/* Blueprint sheet: navy with a fine drafting grid and a soft light in the middle */
 	.blueprint {
@@ -331,44 +402,12 @@
 		color: #fff;
 	}
 
-	.cajetin-dark {
-		border-color: rgb(190 216 242 / 0.26);
-		background: rgb(190 216 242 / 0.26);
-	}
-
-	.cajetin-dark > * {
-		background: var(--color-cian);
-		color: var(--color-cian-ink);
-	}
-
-	.cajetin-dark .type-label {
-		color: rgb(190 216 242 / 0.7);
-	}
-
-	.btn-on-dark:hover {
-		background: #1b7ad0;
-	}
-
-	.btn-on-dark:focus-visible,
-	.btn-quiet-dark:focus-visible {
-		outline-color: var(--color-sds-blue-light);
-	}
-
-	.btn-quiet-dark {
-		color: #fff;
-		text-decoration-color: rgb(255 255 255 / 0.45);
-	}
-
-	.btn-quiet-dark:hover {
-		color: #fff;
-		text-decoration-color: #fff;
-	}
-
 	.skip-link {
 		position: absolute;
 		left: 1rem;
 		top: -4rem;
 		z-index: 100;
+		border-radius: var(--radius-control);
 		background: var(--color-ink);
 		color: #fff;
 		padding: 0.6rem 1rem;
@@ -434,4 +473,3 @@
 ::view-transition-old(ficha-imagen) {
 	opacity: 0;
 }
-

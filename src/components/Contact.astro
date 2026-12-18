@@ -11,29 +11,30 @@ const structureTypes = [
 ];
 ---
 
-<section id="contacto" class="sheet relative">
-	<div class="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-36">
-		<div class="grid gap-16 lg:grid-cols-12 lg:gap-10">
-			<div class="lg:col-span-5" data-reveal>
-				<h2 class="type-h2 max-w-[11ch]">Cuéntenos sobre su proyecto</h2>
-				<p class="text-just mt-7 max-w-[28rem] text-lead text-ink-soft">
+<section id="contacto" class="relative">
+	<div class="mx-auto max-w-7xl px-5 pb-24 sm:px-8 lg:pb-32">
+		<div class="panel panel-bleed grid gap-12 px-5 py-12 sm:px-10 sm:py-14 lg:grid-cols-12 lg:gap-10 lg:px-14 lg:py-16">
+			<div class="lg:col-span-5 lg:self-center" data-reveal>
+				<p class="eyebrow">Contacto</p>
+				<h2 class="type-h2 mt-4 max-w-[13ch]">Cuéntenos sobre su proyecto</h2>
+				<p class="type-lead mt-6 max-w-[28rem]">
 					Con el tipo de estructura, la ubicación y una breve descripción podemos orientarle sobre el
 					alcance y preparar una cotización.
 				</p>
 
-				<dl class="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-1">
+				<dl class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-1">
 					<div>
-						<dt class="type-meta text-ink-mute">WhatsApp y teléfono</dt>
+						<dt class="contact-term">WhatsApp y teléfono</dt>
 						<dd>
 							<a class="contact-link" href={whatsappLink()} target="_blank" rel="noopener">{contact.phoneDisplay}</a>
 						</dd>
 					</div>
 					<div>
-						<dt class="type-meta text-ink-mute">Correo</dt>
+						<dt class="contact-term">Correo</dt>
 						<dd><a class="contact-link" href={`mailto:${contact.email}`}>{contact.email}</a></dd>
 					</div>
 					<div>
-						<dt class="type-meta text-ink-mute">Oficina</dt>
+						<dt class="contact-term">Oficina</dt>
 						<dd>
 							<a class="contact-link" href={contact.mapsUrl} target="_blank" rel="noopener">
 								{streetDisplay}<br />{contact.city}, {contact.country}
@@ -43,9 +44,9 @@ const structureTypes = [
 				</dl>
 			</div>
 
-			<div class="lg:col-span-6 lg:col-start-7" data-reveal style="--reveal-i: 1">
+			<div class="lg:col-span-7" data-reveal style="--reveal-i: 1">
 				<form
-					class="contact-form"
+					class="contact-form card-shadow rounded-[var(--radius-panel)] bg-white p-5 sm:p-9 lg:p-10"
 					novalidate
 					data-contact-form
 					data-whatsapp={whatsappLink()}
@@ -53,11 +54,11 @@ const structureTypes = [
 					data-phone={contact.phoneDisplay}
 				>
 					<h3 class="type-h3">Pedir una cotización</h3>
-					<p class="mt-2.5 text-[0.9375rem] text-ink-mute">
+					<p class="mt-2.5 text-small text-ink-mute">
 						Al enviar, se abre WhatsApp o su correo con el mensaje listo; usted decide si lo envía.
 					</p>
 
-					<div class="mt-9 grid gap-x-8 gap-y-7 sm:grid-cols-2">
+					<div class="mt-8 grid gap-x-5 gap-y-5 sm:grid-cols-2">
 						<div>
 							<label for="c-nombre" class="field-label">Nombre</label>
 							<input id="c-nombre" name="nombre" type="text" autocomplete="name" required class="field-input" aria-describedby="c-nombre-error" />
@@ -94,12 +95,12 @@ const structureTypes = [
 						</div>
 					</div>
 
-					<div class="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3">
-						<button type="submit" class="btn-primary" data-channel="whatsapp">
+					<div class="mt-8 flex flex-wrap items-center gap-3">
+						<button type="submit" class="btn btn-primary" data-channel="whatsapp">
 							<WhatsApp />
 							Enviar por WhatsApp
 						</button>
-						<button type="submit" class="btn-quiet" data-channel="email">Enviar por correo</button>
+						<button type="submit" class="btn btn-outline" data-channel="email">Enviar por correo</button>
 					</div>
 					<p class="type-data mt-4 min-h-[1.45em] text-ink-soft" role="status" data-form-status></p>
 				</form>
@@ -109,33 +110,39 @@ const structureTypes = [
 </section>
 
 <style>
+	.contact-term {
+		font-size: 0.875rem;
+		font-weight: 600;
+		color: var(--color-ink-mute);
+	}
+
 	.contact-link {
 		display: inline-block;
-		margin-top: 0.35rem;
+		margin-top: 0.25rem;
 		font-size: 1.0625rem;
-		font-weight: 550;
+		font-weight: 700;
 		line-height: 1.45;
 		color: var(--color-ink);
 		text-decoration: underline;
-		text-decoration-thickness: 1px;
-		text-decoration-color: rgb(14 39 66 / 0.25);
+		text-decoration-thickness: 2px;
+		text-decoration-color: rgb(14 39 66 / 0.2);
 		text-underline-offset: 0.25em;
-		transition: text-decoration-color 150ms ease;
+		transition:
+			color 150ms ease,
+			text-decoration-color 150ms ease;
 	}
 
 	.contact-link:hover {
+		color: var(--color-sds-blue);
 		text-decoration-color: currentColor;
 	}
 
-	/* Labels are sheet annotations; fields are a single drawn line to write on */
+	/* Labels over boxed fields */
 	.field-label {
 		display: block;
-		font-family: var(--font-display);
-		font-size: var(--text-meta);
-		line-height: var(--text-meta--line-height);
-		font-weight: 600;
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
+		font-size: 0.875rem;
+		line-height: 1.3;
+		font-weight: 700;
 	}
 
 	.field-optional {
@@ -146,12 +153,11 @@ const structureTypes = [
 	.field-input {
 		display: block;
 		width: 100%;
-		margin-top: 0.3rem;
-		border: 0;
-		border-bottom: 1px solid var(--color-rule-strong);
-		border-radius: 0;
-		background: transparent;
-		padding: 0.55rem 0;
+		margin-top: 0.45rem;
+		border: 1px solid var(--color-rule-strong);
+		border-radius: var(--radius-control);
+		background: #fff;
+		padding: 0.7rem 0.85rem;
 		font: inherit;
 		font-size: 1rem;
 		line-height: 1.5;
@@ -171,10 +177,10 @@ const structureTypes = [
 
 	select.field-input {
 		appearance: none;
-		padding-right: 2rem;
+		padding-right: 2.25rem;
 		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%230e2742' stroke-width='1.4'/%3E%3C/svg%3E");
 		background-repeat: no-repeat;
-		background-position: right 0.2rem center;
+		background-position: right 0.85rem center;
 		background-size: 0.7rem;
 	}
 
@@ -185,12 +191,12 @@ const structureTypes = [
 	.field-input:focus {
 		outline: none;
 		border-color: var(--color-sds-blue);
-		box-shadow: 0 1px 0 var(--color-sds-blue);
+		box-shadow: 0 0 0 3px rgb(15 101 176 / 0.18);
 	}
 
 	.field-input[aria-invalid='true'] {
 		border-color: #b42318;
-		box-shadow: 0 1px 0 #b42318;
+		box-shadow: 0 0 0 3px rgb(180 35 24 / 0.12);
 	}
 
 	.field-error {

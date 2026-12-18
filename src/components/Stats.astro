@@ -1,0 +1,81 @@
+---
+import { site } from '../data/site';
+---
+
+<!-- Right under the hero: two large figures, side by side -->
+<section id="resumen" class="relative" aria-labelledby="resumen-titulo">
+	<div class="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
+		<div class="section-intro" data-reveal>
+			<h2 id="resumen-titulo" class="type-h2">SDS en cifras</h2>
+		</div>
+
+		<ul class="stats mx-auto mt-14 grid max-w-4xl gap-y-12 md:mt-16 md:grid-cols-2">
+			<li data-reveal>
+				<p class="stat-value">
+					<span class="sr-only">Más de </span><span aria-hidden="true">+</span><span data-count-to={site.projectsDelivered}
+						>{site.projectsDelivered}</span
+					>
+				</p>
+				<p class="stat-text">proyectos de cálculo y diseño estructural entregados.</p>
+			</li>
+			<li data-reveal style="--reveal-i: 1">
+				<p class="stat-value">{site.countries.length}</p>
+				<p class="stat-text">países con clientes: {site.countries.join(', ').replace(/, ([^,]+)$/, ' y $1')}.</p>
+			</li>
+		</ul>
+	</div>
+</section>
+
+<style>
+	.stats > li {
+		padding-inline: 1.5rem;
+		text-align: center;
+	}
+
+	/* A hairline between the two figures */
+	@media (min-width: 48rem) {
+		.stats > li + li {
+			border-left: 1px solid var(--color-rule);
+		}
+	}
+
+	.stat-value {
+		font-family: var(--font-display);
+		font-size: var(--text-stat);
+		line-height: var(--text-stat--line-height);
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		font-variant-numeric: tabular-nums;
+		color: var(--color-sds-blue);
+	}
+
+	.stat-text {
+		max-width: 22rem;
+		margin: 1.25rem auto 0;
+		font-size: var(--text-lead);
+		line-height: var(--text-lead--line-height);
+	}
+</style>
+
+<script>
+	// The project count rises once, when the figures come into view
+	const counter = document.querySelector<HTMLElement>('[data-count-to]');
+	if (counter && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+		const to = Number(counter.dataset.countTo);
+		const io = new IntersectionObserver(
+			(entries) => {
+				if (!entries.some((e) => e.isIntersecting)) return;
+				io.disconnect();
+				const start = performance.now();
+				const step = (now: number) => {
+					const k = Math.min(1, (now - start) / 1400);
+					counter.textContent = String(Math.round(to * (1 - (1 - k) ** 3)));
+					if (k < 1) requestAnimationFrame(step);
+				};
+				requestAnimationFrame(step);
+			},
+			{ threshold: 0.6 },
+		);
+		io.observe(counter);
+	}
+</script>

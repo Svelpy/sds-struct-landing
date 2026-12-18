@@ -1,25 +1,27 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/brand/sds-logo.png';
-import { contact, nav, site, streetDisplay, whatsappLink } from '../data/site';
+import { contact, nav, services, site, streetDisplay, whatsappLink } from '../data/site';
 
 const year = new Date().getFullYear();
 ---
 
-<footer class="relative">
+<!-- Grey band with columns under bold headings -->
+<footer class="relative bg-paper">
 	<div class="mx-auto max-w-7xl px-5 sm:px-8">
-		<div class="grid gap-10 border-t border-rule py-14 md:grid-cols-12 md:gap-10">
-			<div class="md:col-span-4">
+		<div class="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10 lg:py-20">
+			<div class="lg:col-span-4">
 				<Image src={logo} alt={site.name} width={170} densities={[1, 2, 3]} class="h-auto w-[10.5rem]" />
-				<p class="type-data mt-5 max-w-xs text-ink-soft">Cálculo y diseño estructural en Santa Cruz de la Sierra, Bolivia.</p>
+				<p class="mt-5 max-w-xs text-small text-ink-soft">Cálculo y diseño estructural en Santa Cruz de la Sierra, Bolivia.</p>
 			</div>
 
-			<nav class="md:col-span-3 md:col-start-6" aria-label="Pie de página">
-				<ul class="space-y-2.5">
+			<nav class="lg:col-span-2" aria-label="Pie de página">
+				<h2 class="footer-title">Secciones</h2>
+				<ul class="mt-5 space-y-3">
 					{
 						nav.map((item) => (
 							<li>
-								<a href={item.href} class="footer-link type-meta">
+								<a href={item.href} class="footer-link">
 									{item.label}
 								</a>
 							</li>
@@ -28,30 +30,53 @@ const year = new Date().getFullYear();
 				</ul>
 			</nav>
 
-			<address class="space-y-2 not-italic md:col-span-4">
-				<p>
-					<a class="font-medium hover:text-sds-blue" href={whatsappLink()} target="_blank" rel="noopener">
-						WhatsApp {contact.phoneDisplay}
-					</a>
-				</p>
-				<p><a class="font-medium hover:text-sds-blue" href={`mailto:${contact.email}`}>{contact.email}</a></p>
-				<p class="text-ink-soft">{streetDisplay}, {contact.city}, {contact.country}</p>
-			</address>
+			<div class="lg:col-span-3">
+				<h2 class="footer-title">Servicios</h2>
+				<ul class="mt-5 space-y-3">
+					{
+						services.map((s) => (
+							<li>
+								<a href="#servicios" class="footer-link">
+									{s.title}
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+
+			<div class="lg:col-span-3">
+				<h2 class="footer-title">Contacto</h2>
+				<address class="mt-5 space-y-3 not-italic">
+					<p>
+						<a class="footer-link" href={whatsappLink()} target="_blank" rel="noopener">
+							WhatsApp {contact.phoneDisplay}
+						</a>
+					</p>
+					<p><a class="footer-link break-all sm:break-normal" href={`mailto:${contact.email}`}>{contact.email}</a></p>
+					<p class="text-small text-ink-soft">{streetDisplay}, {contact.city}, {contact.country}</p>
+				</address>
+			</div>
 		</div>
 
-		<p class="type-meta pb-8">© {year} {site.name}</p>
+		<p class="border-t border-rule py-7 text-small text-ink-mute">© {year} {site.name}</p>
 	</div>
 </footer>
 
 <style>
+	.footer-title {
+		font-size: 1rem;
+		font-weight: 700;
+	}
+
 	.footer-link {
-		font-size: 0.71875rem;
-		letter-spacing: 0.06em;
+		font-size: var(--text-small);
+		line-height: var(--text-small--line-height);
 		color: var(--color-ink-soft);
 		transition: color 150ms ease;
 	}
 
 	.footer-link:hover {
-		color: var(--color-ink);
+		color: var(--color-sds-blue);
 	}
 </style>

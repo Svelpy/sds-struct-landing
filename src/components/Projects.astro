@@ -12,22 +12,23 @@ const filters = [
 ];
 ---
 
-<section id="proyectos" class="sheet relative">
-	<div class="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-36">
-		<div class="grid gap-y-7 lg:grid-cols-12 lg:items-end lg:gap-x-10">
-			<h2 class="type-h2 lg:col-span-6" data-reveal>Proyectos destacados</h2>
-			<p class="text-just max-w-[34rem] text-lead text-ink-soft lg:col-span-5 lg:col-start-8" data-reveal style="--reveal-i: 1">
-				Una selección de los más de {site.projectsDelivered} proyectos que hemos desarrollado: cubiertas de
-				grandes luces, galpones, entrepisos, viviendas y consultorías para empresas de cuatro países.
+<section id="proyectos" class="relative">
+	<div class="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
+		<div class="section-intro" data-reveal>
+			<p class="eyebrow">Proyectos</p>
+			<h2 class="type-h2 mt-4">Proyectos destacados</h2>
+			<p>
+				Una selección de los más de {site.projectsDelivered} proyectos que hemos desarrollado: cubiertas de grandes
+				luces, galpones, entrepisos, viviendas y consultorías para empresas de cuatro países.
 			</p>
 		</div>
 
-		<div class="filters mt-14 flex flex-wrap gap-x-7 gap-y-1 lg:mt-20" role="group" aria-label="Filtrar proyectos por tipo" data-filters hidden>
+		<div class="filters mt-12 flex flex-wrap justify-center gap-2 lg:mt-14" role="group" aria-label="Filtrar proyectos por tipo" data-filters hidden>
 			{
 				filters.map((f) => (
 					<button
 						type="button"
-						class="filter-chip type-meta"
+						class="filter-chip"
 						data-filter={f.id}
 						data-label={f.label}
 						aria-pressed={f.id === 'all' ? 'true' : 'false'}
@@ -40,7 +41,7 @@ const filters = [
 
 		<p class="sr-only" aria-live="polite" data-filter-status></p>
 
-		<ul class="mt-10 grid gap-x-10 gap-y-16 md:grid-cols-2 lg:mt-12 lg:grid-cols-3 lg:gap-y-20" data-project-list>
+		<ul class="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-y-16" data-project-list>
 			{
 				projects.map((p, i) => (
 					<li
@@ -58,31 +59,32 @@ const filters = [
 </section>
 
 <style>
-	/* Filters read as the annotations of the sheet: the chosen one is underlined in ink */
+	/* Filters are pills; the chosen one is filled in ink */
 	.filter-chip {
 		display: inline-flex;
-		padding-block: 0.7rem;
-		font-size: 0.71875rem;
-		letter-spacing: 0.06em;
-		color: var(--color-ink-mute);
-		text-decoration: underline;
-		text-decoration-thickness: 2px;
-		text-decoration-color: transparent;
-		text-underline-offset: 0.55em;
+		align-items: center;
+		min-height: 2.75rem;
+		padding: 0.5rem 1.15rem;
+		border: 1px solid var(--color-rule-strong);
+		border-radius: 999px;
+		font-size: 0.9375rem;
+		font-weight: 600;
+		color: var(--color-ink);
 		transition:
-			color 150ms ease,
-			text-decoration-color 150ms ease;
+			background-color 150ms ease,
+			border-color 150ms ease,
+			color 150ms ease;
 	}
 
 	.filter-chip:hover {
-		color: var(--color-ink);
+		border-color: var(--color-ink);
 	}
 
 	.filter-chip[aria-pressed='true'] {
-		color: var(--color-ink);
-		text-decoration-color: var(--color-ink);
+		border-color: var(--color-ink);
+		background: var(--color-ink);
+		color: #fff;
 	}
-
 
 </style>
 

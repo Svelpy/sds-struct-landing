@@ -37,16 +37,24 @@ export function whatsappLink(text?: string) {
 
 export const quoteMessage = 'Hola, quisiera cotizar un proyecto estructural.';
 
-/** Two columns of the Nosotros section: who the firm is, and what it commits to. */
+/** The Nosotros section, word for word from the brochure's "Acerca de nosotros" page. */
 export const about = {
-	nosotros: [
-		'Nos especializamos en el desarrollo de soluciones estructurales, independientemente de su escala o nivel de complejidad.',
-		'Contamos con la experiencia, el conocimiento y la capacidad técnica para abordar cada proyecto con responsabilidad, eficiencia y criterio profesional.',
-	],
-	compromiso: [
-		'En SDS promovemos la excelencia en cada etapa del proceso, desde la concepción inicial hasta la entrega de documentación técnica, con planos y reportes claros, precisos y alineados con los más altos estándares de calidad.',
-		'Nuestro compromiso es entregar soluciones estructurales seguras y eficientes, con resultados confiables, duraderos y sostenibles en el tiempo.',
-	],
+	title: 'Acerca de nosotros',
+	lead: 'Nos especializamos en el desarrollo de soluciones estructurales, independientemente de su escala o nivel de complejidad.',
+	paragraphs: [
+		{
+			icon: 'planos',
+			text: 'En SDS promovemos la excelencia en cada etapa del proceso, desde la concepción inicial hasta la entrega de documentación técnica, asegurando planos y reportes claros, precisos y alineados con los más altos estándares de calidad.',
+		},
+		{
+			icon: 'experiencia',
+			text: 'Contamos con la experiencia, el conocimiento y la capacidad técnica necesarios para abordar cada proyecto con responsabilidad, eficiencia y criterio profesional.',
+		},
+		{
+			icon: 'seguridad',
+			text: 'Nuestro compromiso es brindar a nuestros clientes soluciones estructurales seguras y eficientes, garantizando resultados confiables, duraderos y sostenibles en el tiempo.',
+		},
+	] as const,
 };
 
 export type ServiceIcon = 'portico' | 'hormigon' | 'omega' | 'consultoria' | 'vibracion';
@@ -59,13 +67,13 @@ export const services: {
 }[] = [
 	{
 		title: 'Estructuras metálicas',
-		text: 'Galpones, cubiertas de grandes luces, entrepisos, graderías y estructuras temporales para eventos, con perfiles laminados, armados y de sección variable.',
+		text: 'Galpones, cubiertas de grandes luces, entrepisos y estructuras temporales para eventos, con perfiles laminados, armados y de sección variable.',
 		category: 'metalica',
 		icon: 'portico',
 	},
 	{
 		title: 'Hormigón armado',
-		text: 'Viviendas y edificaciones con sus fundaciones, losas y cubiertas, con secciones y armaduras optimizadas para construir sin desperdicio.',
+		text: 'Viviendas y edificaciones con sus fundaciones, losas y cubiertas, con secciones optimizadas y planos de detalle completos.',
 		category: 'hormigon',
 		icon: 'hormigon',
 	},
@@ -83,7 +91,7 @@ export const services: {
 	},
 	{
 		title: 'Análisis especiales',
-		text: 'Vibraciones en entrepisos y graderías, cargas de viento sobre cubiertas de grandes luces y conexiones modeladas con elementos finitos.',
+		text: 'Vibraciones en entrepisos y en estructuras con público, cargas de viento sobre cubiertas de grandes luces y conexiones modeladas con elementos finitos.',
 		category: 'analisis',
 		icon: 'vibracion',
 	},

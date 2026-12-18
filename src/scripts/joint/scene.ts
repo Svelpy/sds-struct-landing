@@ -83,6 +83,7 @@ const fragmentShader = /* glsl */ `
 	uniform float uSweep;
 	uniform vec3 uSeed;
 	uniform float uOpacity;
+	uniform vec3 uFront;
 	varying float vStress;
 	varying vec3 vNormal;
 	varying vec3 vAssembled;
@@ -101,7 +102,7 @@ const fragmentShader = /* glsl */ `
 		float inside = 1.0 - smoothstep(uSweep - 0.06, uSweep, d);
 		float front = inside * smoothstep(uSweep - 0.06, uSweep, d + 0.03) * step(0.01, uSweep) * step(uSweep, 2.5);
 		vec3 c = mix(uFace, ramp(vStress), uStress * inside);
-		c += vec3(0.6, 0.85, 1.0) * front * 0.7;
+		c = mix(c, uFront, front * 0.7);
 		gl_FragColor = vec4(c * light, uOpacity);
 		#include <colorspace_fragment>
 	}`;
@@ -133,9 +134,17 @@ export function createJointScene(canvas: HTMLCanvasElement, labelHost: HTMLEleme
 
 	const { pieces, labels: labelDefs, seed, probe } = buildJoint();
 
+	/* Two tones: light lines on the navy blueprint, or ink lines on a light sheet
+	   (data-tone="light" on the section) */
+	const light = Boolean(canvas.closest('[data-tone="light"]'));
+	const tone = light
+		? { face: '#dfe7ef', front: '#0f65b0', edge: 0x0e2742, edgeMesh: 0x0e2742, xray: 0x0f65b0, mesh: 0x0e2742 }
+		: { face: '#16406b', front: '#a9d6ff', edge: 0xd6e8fa, edgeMesh: 0x06182b, xray: 0x8fc2f0, mesh: 0x051526 };
+
 	/* Faces: blueprint navy until the analysis front floods them with the stress colours */
 	const shared = {
-		uFace: { value: new Color('#16406b') },
+		uFace: { value: new Color(tone.face) },
+		uFront: { value: new Color(tone.front) },
 		uR0: { value: new Color(css('--color-ratio-0', '#2f5bd1')) },
 		uR1: { value: new Color(css('--color-ratio-1', '#1fb3c9')) },
 		uR2: { value: new Color(css('--color-ratio-2', '#33b04a')) },
@@ -146,18 +155,18 @@ export function createJointScene(canvas: HTMLCanvasElement, labelHost: HTMLEleme
 		uSeed: { value: new Vector3(...seed) },
 	};
 
-	const edgeMaterial = new LineMaterial({ color: 0xd6e8fa, linewidth: 1.25, transparent: true, depthWrite: false });
+	const edgeMaterial = new LineMaterial({ color: tone.edge, linewidth: 1.25, transparent: true, depthWrite: false });
 	const xrayMaterial = new LineMaterial({
-		color: 0x8fc2f0,
+		color: tone.xray,
 		linewidth: 1,
 		transparent: true,
 		opacity: 0.16,
 		depthTest: false,
 		depthWrite: false,
 	});
-	const meshMaterial = new LineBasicMaterial({ color: 0x051526, transparent: true, opacity: 0, depthWrite: false });
-	const edgeLight = new Color(0xd6e8fa);
-	const edgeDark = new Color(0x06182b);
+	const meshMaterial = new LineBasicMaterial({ color: tone.mesh, transparent: true, opacity: 0, depthWrite: false });
+	const edgeLight = new Color(tone.edge);
+	const edgeDark = new Color(tone.edgeMesh);
 
 	let peak = 0;
 	const parts: Part[] = [];
