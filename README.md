@@ -1,6 +1,6 @@
 # SDS · Structures Design & Solutions
 
-Landing de SDS, firma de cálculo y diseño estructural de Santa Cruz de la Sierra, Bolivia. Hecha con Astro 7, Tailwind CSS 4 y Three.js (los tres capítulos 3D que avanzan con el scroll). La tipografía es IBM Plex Sans.
+Landing de SDS, firma de cálculo y diseño estructural de Santa Cruz de la Sierra, Bolivia. Hecha con Astro 7, Tailwind CSS 4 y Three.js (los dos capítulos 3D que avanzan con el scroll). La tipografía es IBM Plex Sans.
 
 ## Requisitos
 
@@ -29,12 +29,10 @@ src/
 ├── components/           Secciones de la página
 ├── scripts/hero/         Capítulo 3D del inicio: el galpón (geometría, solver, escena)
 ├── scripts/joint/        Capítulo "Uniones": la unión viga-columna (piezas, escena)
-├── scripts/finale/       Capítulo "Nuestra firma": el logo como edificio
 ├── scripts/scrolly.ts    Capítulos fijados al scroll y bucle de animación compartidos
 ├── scripts/framing.ts    Rectángulos de pantalla y órbitas de cámara (sin Three.js)
 ├── scripts/framer.ts     Encuadre de la cámara dentro de un rectángulo de pantalla
 ├── scripts/reveal.ts     Aparición de bloques al entrar en pantalla
-├── scripts/loadpath.ts   Fondo animado de las secciones claras: la ruta de la carga
 ├── styles/global.css     Colores, tipografía y piezas comunes (cajetín, botones)
 └── layouts/Layout.astro  SEO, Open Graph y datos estructurados (JSON-LD)
 ```
@@ -76,26 +74,17 @@ Las imágenes se optimizan al compilar (WebP en varios anchos), así que convien
 
 ## Capítulos 3D
 
-Tres secciones quedan fijas en pantalla mientras se hace scroll, y el scroll hace avanzar la animación. En el inicio y en Uniones, las pestañas saltan a cada etapa.
+Dos secciones quedan fijas en pantalla mientras se hace scroll, y el scroll hace avanzar la animación. En el inicio y en Uniones, las pestañas saltan a cada etapa.
 
 1. **Inicio** (`Hero.astro`): el galpón de 67,5 × 30 m de DELTA Ingeniería en cinco etapas: estructuración, cargas, análisis, verificación y planos. La deformada y los colores de demanda/capacidad salen de un cálculo real de rigidez de un pórtico plano (`src/scripts/hero/frame-solver.ts`). Al final, el modelo se aplana en la elevación acotada del pórtico tipo.
 2. **Uniones** (`Joint.astro`): una unión viga-columna con placa de extremo. Sus piezas se dibujan por separado, se ensamblan con los pernos, se dividen en elementos finitos y se colorean con un mapa de esfuerzos ilustrativo. El enlace "Ver un caso real" abre la ficha del Estadio Tahuichi.
-3. **Nuestra firma** (`Finale.astro`): el logo de SDS reconstruido como un edificio de nueve niveles. Se dibuja piso por piso y gira hasta la única vista en la que coincide con el logo. La geometría está medida sobre `src/assets/brand/sds-mark.png` (`src/scripts/finale/mark.ts`).
 
 Los resultados de cálculo que se muestran son ilustrativos.
 
 - Three.js (unos 140 kB comprimido) se carga aparte, solo cuando un capítulo está por aparecer. Cada animación se pausa fuera de pantalla.
-- Con "reducir movimiento" activado en el sistema, los capítulos no se fijan al scroll. Cada uno muestra una etapa fija: los planos del galpón, el mapa de esfuerzos de la unión y el logo como edificio. Las pestañas cambian de etapa sin animación.
-- Sin WebGL o sin JavaScript, cada capítulo muestra su versión estática: el render del galpón, el mapa de esfuerzos real de la cubierta del Estadio Tahuichi y el logo.
+- Con "reducir movimiento" activado en el sistema, los capítulos no se fijan al scroll. Cada uno muestra una etapa fija: los planos del galpón y el mapa de esfuerzos de la unión. Las pestañas cambian de etapa sin animación.
+- Sin WebGL o sin JavaScript, cada capítulo muestra su versión estática: el render del galpón y el mapa de esfuerzos real de la cubierta del Estadio Tahuichi.
 
-## Fondo: la ruta de la carga
-
-Las secciones claras comparten una sola lámina de fondo (`LoadPath.astro` y `src/scripts/loadpath.ts`). La página se dibuja como el corte de un edificio: cada sección clara (las que llevan `data-floor`) es un piso con su viga, dos columnas bajan por los márgenes y al pie de la página hay una zapata. Una carga P avanza con el scroll: cruza cada viga, baja por la columna al piso siguiente y termina en la zapata.
-
-- Mientras la carga cruza una viga, se dibujan la deformada y el diagrama de momentos, con su valor (M = P·a·b/L, exacto para una viga simplemente apoyada).
-- La deformada es el primer modo de vibración de la viga: con un scroll rápido, la viga sigue vibrando un momento después de que pasa la carga.
-- Para sumar un piso, basta con poner `data-floor` en una sección clara sin fondo propio. Las secciones oscuras tapan el dibujo.
-- Con "reducir movimiento" se ve el edificio quieto con la ruta completa, sin la carga. Sin JavaScript queda solo la retícula del papel.
 
 ## Despliegue (Cloudflare Workers)
 

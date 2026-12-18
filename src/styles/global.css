@@ -73,8 +73,6 @@
 	}
 
 	body {
-		/* The load path layer spans the whole document from here (see LoadPath.astro) */
-		position: relative;
 		font-size: var(--text-body);
 		line-height: var(--text-body--line-height);
 		font-feature-settings: 'kern';

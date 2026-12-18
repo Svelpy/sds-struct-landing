@@ -37,14 +37,6 @@ export function whatsappLink(text?: string) {
 
 export const quoteMessage = 'Hola, quisiera cotizar un proyecto estructural.';
 
-export const engineer = {
-	name: 'Ing. Mario Alberto Durán Mendoza',
-	roles: [
-		{ title: 'Gerente General', org: 'Structures Design & Solutions' },
-		{ title: 'Senior Engineer', org: 'Bentley Systems, Inc.' },
-	],
-};
-
 export const about = [
 	'Nos especializamos en el desarrollo de soluciones estructurales, independientemente de su escala o nivel de complejidad.',
 	'En SDS promovemos la excelencia en cada etapa del proceso, desde la concepción inicial hasta la entrega de documentación técnica, con planos y reportes claros, precisos y alineados con los más altos estándares de calidad.',

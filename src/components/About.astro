@@ -1,10 +1,10 @@
 ---
 import { Image } from 'astro:assets';
 import planos from '../assets/projects/vivienda-soliz/planos.png';
-import { about, contact, engineer } from '../data/site';
+import { about, contact, site } from '../data/site';
 ---
 
-<section id="nosotros" class="relative" data-floor>
+<section id="nosotros" class="relative">
 	<div class="mx-auto grid max-w-7xl gap-14 px-5 py-24 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:py-32">
 		<div class="lg:col-span-6" data-reveal>
 			<h2 class="type-h2">Nosotros</h2>
@@ -13,16 +13,15 @@ import { about, contact, engineer } from '../data/site';
 			</div>
 
 			<div class="panel mt-12 max-w-xl p-6 sm:p-7">
-				<p class="type-label">Dirección técnica</p>
-				<p class="mt-1 text-[1.1875rem] leading-snug font-semibold tracking-[-0.01em]">{engineer.name}</p>
+				<p class="type-label">La empresa</p>
+				<p class="mt-1 text-[1.1875rem] leading-snug font-semibold tracking-[-0.01em]">{site.name}</p>
 				<ul class="mt-4 space-y-1.5 text-[0.96875rem] text-ink-soft">
-					{
-						engineer.roles.map((role) => (
-							<li>
-								<span class="font-medium text-ink">{role.title}</span>, {role.org}
-							</li>
-						))
-					}
+					<li>
+						<span class="font-medium text-ink">Oficina</span>, {contact.city}, {contact.country}
+					</li>
+					<li>
+						<span class="font-medium text-ink">Proyectos</span> en {site.countries.slice(0, -1).join(', ')} y {site.countries.at(-1)}
+					</li>
 				</ul>
 				<a class="about-mail mt-5" href={`mailto:${contact.email}`}>{contact.email}</a>
 			</div>
