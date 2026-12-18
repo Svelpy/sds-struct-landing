@@ -1,63 +1,24 @@
 ---
-import { Image } from 'astro:assets';
-import planos from '../assets/projects/vivienda-soliz/planos.png';
-import { about, contact, site } from '../data/site';
+import { about } from '../data/site';
 ---
 
-<section id="nosotros" class="relative">
-	<div class="mx-auto grid max-w-7xl gap-14 px-5 py-24 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:py-32">
-		<div class="lg:col-span-6" data-reveal>
-			<h2 class="type-h2">Nosotros</h2>
-			<div class="mt-6 max-w-[62ch] space-y-4 text-ink-soft">
-				{about.map((paragraph) => <p>{paragraph}</p>)}
+<!-- Laid out like a brand sheet: two peer columns, each a title over justified text -->
+<section id="nosotros" class="sheet relative">
+	<div class="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-36">
+		<div class="grid gap-y-14 lg:grid-cols-12 lg:gap-x-10">
+			<div class="lg:col-span-5" data-reveal>
+				<h2 class="type-h2">Nosotros</h2>
+				<div class="text-just mt-7 space-y-4 text-ink-soft lg:text-lead">
+					{about.nosotros.map((paragraph) => <p>{paragraph}</p>)}
+				</div>
 			</div>
 
-			<div class="panel mt-12 max-w-xl p-6 sm:p-7">
-				<p class="type-label">La empresa</p>
-				<p class="mt-1 text-[1.1875rem] leading-snug font-semibold tracking-[-0.01em]">{site.name}</p>
-				<ul class="mt-4 space-y-1.5 text-[0.96875rem] text-ink-soft">
-					<li>
-						<span class="font-medium text-ink">Oficina</span>, {contact.city}, {contact.country}
-					</li>
-					<li>
-						<span class="font-medium text-ink">Proyectos</span> en {site.countries.slice(0, -1).join(', ')} y {site.countries.at(-1)}
-					</li>
-				</ul>
-				<a class="about-mail mt-5" href={`mailto:${contact.email}`}>{contact.email}</a>
+			<div class="lg:col-span-5 lg:col-start-8" data-reveal style="--reveal-i: 1">
+				<h3 class="type-h2">Compromiso</h3>
+				<div class="text-just mt-7 space-y-4 text-ink-soft lg:text-lead">
+					{about.compromiso.map((paragraph) => <p>{paragraph}</p>)}
+				</div>
 			</div>
 		</div>
-
-		<figure class="lg:col-span-6" data-reveal style="--reveal-i: 1">
-			<div class="panel p-4 sm:p-8">
-				<Image
-					src={planos}
-					alt="Juego de láminas de planos estructurales de la Vivienda Soliz, superpuestas."
-					widths={[480, 720, 960, 1280]}
-					sizes="(min-width: 1280px) 600px, (min-width: 1024px) 48vw, 100vw"
-					class="mx-auto h-auto w-full max-w-lg"
-				/>
-			</div>
-			<figcaption class="type-data mt-3 text-ink-mute">
-				Juego de planos estructurales de la Vivienda Soliz (2026): la documentación que acompaña cada
-				cálculo.
-			</figcaption>
-		</figure>
 	</div>
 </section>
-
-<style>
-	.about-mail {
-		display: inline-flex;
-		font-weight: 550;
-		color: var(--color-sds-blue);
-		text-decoration: underline;
-		text-decoration-thickness: 1px;
-		text-decoration-color: rgb(15 101 176 / 0.35);
-		text-underline-offset: 0.3em;
-		transition: text-decoration-color 150ms ease;
-	}
-
-	.about-mail:hover {
-		text-decoration-color: currentColor;
-	}
-</style>

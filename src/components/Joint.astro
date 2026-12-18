@@ -50,14 +50,14 @@ const caseDialog = caseStudy ? `proyecto-${caseStudy.id}` : null;
 
 		<div class="joint-layer mx-auto max-w-7xl px-5 sm:px-8">
 			<div class="joint-copy" data-joint-copy>
-				<p class="joint-kicker">Análisis de conexiones</p>
+				<p class="joint-kicker type-meta">Análisis de conexiones</p>
 				<h2 id="joint-title" class="joint-title type-h2">Cada unión, pieza por pieza</h2>
 
 				<ol class="joint-steps">
 					{
 						steps.map((s, i) => (
 							<li class:list={['joint-step', { 'is-active': i === 0 }]} data-joint-step={i}>
-								<p class="joint-step-num">
+								<p class="joint-step-num type-meta">
 									<span>{String(i + 1).padStart(2, '0')}</span> {s.title}
 								</p>
 								<h3 class="joint-step-lead">{s.lead}</h3>
@@ -186,32 +186,18 @@ const caseDialog = caseStudy ? `proyecto-${caseStudy.id}` : null;
 
 	/* ------------------------------------------------ copy */
 	.joint-kicker {
-		display: flex;
-		align-items: center;
-		gap: 0.7rem;
-		font-size: 0.9375rem;
-		font-weight: 550;
-		color: var(--color-sds-blue-light);
-	}
-
-	.joint-kicker::before {
-		content: '';
-		width: 1.75rem;
-		height: 1px;
-		background: currentColor;
+		color: rgb(190 216 242 / 0.8);
 	}
 
 	.joint-title {
-		margin-top: 0.85rem;
-		max-width: 15ch;
+		margin-top: 1.1rem;
+		max-width: 13ch;
 	}
 
 	.joint-step-num {
 		display: flex;
 		align-items: baseline;
-		gap: 0.5rem;
-		font-size: 0.875rem;
-		font-weight: 500;
+		gap: 0.6rem;
 		color: rgb(190 216 242 / 0.75);
 	}
 
@@ -221,24 +207,29 @@ const caseDialog = caseStudy ? `proyecto-${caseStudy.id}` : null;
 	}
 
 	.joint-step-lead {
-		margin-top: 0.5rem;
-		font-size: var(--text-h3);
-		line-height: var(--text-h3--line-height);
+		margin-top: 0.7rem;
+		font-size: 1.25rem;
+		line-height: 1.3;
 		font-weight: 600;
-		letter-spacing: -0.012em;
+		letter-spacing: -0.01em;
 		max-width: 24ch;
 	}
 
 	.joint-step-text {
-		margin-top: 0.6rem;
-		max-width: 46ch;
+		margin-top: 0.7rem;
+		max-width: 44ch;
+		text-align: justify;
+		hyphens: auto;
 		color: rgb(226 238 250 / 0.8);
 	}
 
 	.joint-case {
-		margin-top: 0.75rem;
-		font-size: 0.9375rem;
-		font-weight: 550;
+		margin-top: 1rem;
+		font-family: var(--font-display);
+		font-size: var(--text-meta);
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
 		color: #fff;
 		text-decoration: underline;
 		text-decoration-color: rgb(214 232 250 / 0.45);
@@ -246,9 +237,7 @@ const caseDialog = caseStudy ? `proyecto-${caseStudy.id}` : null;
 		cursor: pointer;
 	}
 
-	.joint-case::after {
-		content: ' →';
-	}
+
 
 	.joint-case:hover {
 		text-decoration-color: #fff;
@@ -362,18 +351,16 @@ const caseDialog = caseStudy ? `proyecto-${caseStudy.id}` : null;
 
 	/* Phones: compact copy above the model, tabs along the bottom */
 	@media (scripting: enabled) and (max-width: 63.99rem) {
-		.joint:not([data-state='fallback']) .joint-kicker {
-			font-size: 0.72rem;
-		}
+
 
 		.joint:not([data-state='fallback']) .joint-title {
 			margin-top: 0.5rem;
 			font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.075rem);
-			max-width: 18ch;
+			max-width: 16ch;
 		}
 
 		.joint:not([data-state='fallback']) .joint-step-lead {
-			font-size: 1.15rem;
+			font-size: 1.0625rem;
 			margin-top: 0.3rem;
 		}
 
@@ -490,10 +477,21 @@ const caseDialog = caseStudy ? `proyecto-${caseStudy.id}` : null;
 
 	.joint-tab-title {
 		min-width: 0;
-		font-size: 0.92rem;
-		line-height: 1.15;
-		font-weight: 600;
-		font-stretch: 88%;
+		font-family: var(--font-display);
+		font-size: 0.625rem;
+		line-height: 1.2;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+	}
+
+	/* Wherever every title shows, the number sits over it, so the longest stage names fit */
+	@media (min-width: 48rem) {
+		.joint-tab {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 0.55rem;
+		}
 	}
 
 	@media (max-width: 47.99rem) {
@@ -507,10 +505,10 @@ const caseDialog = caseStudy ? `proyecto-${caseStudy.id}` : null;
 			left: 0;
 			top: calc(100% + 0.3rem);
 			white-space: nowrap;
-			font-size: 0.85rem;
+			font-size: 0.625rem;
 		}
 
-		.joint-hud {
+			.joint-hud {
 			padding-bottom: 1.6rem;
 		}
 
@@ -585,19 +583,19 @@ const caseDialog = caseStudy ? `proyecto-${caseStudy.id}` : null;
 		display: flex;
 		align-items: center;
 		gap: 0.45rem;
+		font-family: var(--font-display);
 		font-size: 1.35rem;
 		line-height: 1;
-		font-weight: 780;
-		font-stretch: 118%;
-		letter-spacing: 0.04em;
+		font-weight: 800;
+		letter-spacing: 0.03em;
 	}
 
 	.joint-stamp-sub {
 		display: block;
 		margin-top: 0.3rem;
-		font-size: 0.68rem;
+		font-family: var(--font-display);
+		font-size: 0.62rem;
 		font-weight: 600;
-		font-stretch: 82%;
 		letter-spacing: 0.06em;
 	}
 

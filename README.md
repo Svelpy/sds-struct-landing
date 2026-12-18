@@ -1,6 +1,6 @@
 # SDS · Structures Design & Solutions
 
-Landing de SDS, firma de cálculo y diseño estructural de Santa Cruz de la Sierra, Bolivia. Hecha con Astro 7, Tailwind CSS 4 y Three.js (los dos capítulos 3D que avanzan con el scroll). La tipografía es IBM Plex Sans.
+Landing de SDS, firma de cálculo y diseño estructural de Santa Cruz de la Sierra, Bolivia. Hecha con Astro 7, Tailwind CSS 4 y Three.js (los dos capítulos 3D que avanzan con el scroll). La tipografía es Montserrat en mayúsculas gruesas para los títulos y las anotaciones de esquina de cada sección, e IBM Plex Sans para el texto.
 
 ## Requisitos
 
@@ -23,7 +23,7 @@ src/
 ├── content/projects/     Un archivo .md por proyecto del portafolio
 ├── assets/projects/      Imágenes de cada proyecto, en una carpeta por slug
 ├── assets/brand/         Logo de SDS (extraído del brochure)
-├── data/site.ts          Contacto, servicios, proceso, clientes y menú
+├── data/site.ts          Contacto, servicios, nosotros, clientes y menú
 ├── data/categories.ts    Categorías de los filtros de proyectos
 ├── data/clientMap.ts     Mapa de clientes: ciudades, etiquetas y puntos (se calcula al compilar)
 ├── components/           Secciones de la página
@@ -39,7 +39,7 @@ src/
 
 ## Cambiar datos de contacto
 
-Todo sale de `src/data/site.ts`: teléfono, WhatsApp, correo, dirección, países y el total de proyectos (`projectsDelivered`). Un cambio ahí se refleja en el encabezado, el formulario, el pie, los enlaces de WhatsApp y el JSON-LD.
+Todo sale de `src/data/site.ts`: teléfono, WhatsApp, correo, dirección, países y el total de proyectos (`projectsDelivered`, que la página muestra como «más de 80» o «+80»). Un cambio ahí se refleja en el encabezado, el formulario, el pie, los enlaces de WhatsApp y el JSON-LD.
 
 ## Agregar un proyecto
 

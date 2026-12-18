@@ -18,8 +18,8 @@ const quote = `Hola, vi el proyecto "${data.title}" en su sitio y quisiera cotiz
 
 {
 	data.featured ? (
-		<article class="project-card relative grid gap-6 lg:grid-cols-12 lg:gap-10">
-			<div class="project-media flex items-center justify-center p-5 sm:p-8 lg:col-span-8 lg:p-10">
+		<article class="project-card relative grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
+				<div class="project-media flex items-center justify-center p-5 sm:p-8 lg:col-span-7 lg:p-10">
 				<Image
 					data-card-image
 					src={data.cover}
@@ -29,8 +29,8 @@ const quote = `Hola, vi el proyecto "${data.title}" en su sitio y quisiera cotiz
 					class="h-auto w-full object-contain"
 				/>
 			</div>
-			<div class="flex flex-col lg:col-span-4 lg:py-3">
-				<h3 class="type-h3">
+			<div class="flex flex-col lg:col-span-4 lg:col-start-9">
+				<h3 class="project-title-lg">
 					<button
 						type="button"
 						class="project-open text-left after:absolute after:inset-0"
@@ -40,10 +40,10 @@ const quote = `Hola, vi el proyecto "${data.title}" en su sitio y quisiera cotiz
 						{data.title}
 					</button>
 				</h3>
-				<div class="mt-3 text-ink-soft">
+				<div class="text-just mt-5 text-ink-soft">
 					<Content />
 				</div>
-				<dl class="facts mt-6">
+				<dl class="facts mt-7">
 					<div>
 						<dt>Cliente</dt>
 						<dd>{data.client}</dd>
@@ -61,7 +61,7 @@ const quote = `Hola, vi el proyecto "${data.title}" en su sitio y quisiera cotiz
 						<dd>{data.keywords.join(', ')}</dd>
 					</div>
 				</dl>
-				<p class="project-more mt-6">Ver lámina completa</p>
+				<p class="project-more type-meta mt-7">Ver lámina completa</p>
 			</div>
 		</article>
 	) : (
@@ -76,8 +76,8 @@ const quote = `Hola, vi el proyecto "${data.title}" en su sitio y quisiera cotiz
 					class="size-full object-contain"
 				/>
 			</div>
-			<div class="mt-4">
-				<h3 class="text-[1.0625rem] leading-snug font-semibold">
+			<div class="mt-5">
+				<h3 class="project-title">
 					<button
 						type="button"
 						class="project-open text-left after:absolute after:inset-0"
@@ -87,7 +87,7 @@ const quote = `Hola, vi el proyecto "${data.title}" en su sitio y quisiera cotiz
 						{data.title}
 					</button>
 				</h3>
-				<p class="mt-1.5 text-[0.9375rem] leading-snug text-ink-soft">{data.client}</p>
+				<p class="mt-2 text-[0.9375rem] leading-snug text-ink-soft">{data.client}</p>
 				<p class="mt-0.5 text-[0.9375rem] leading-snug text-ink-mute tabular-nums">
 					{data.country}, {data.year}
 				</p>
@@ -118,7 +118,7 @@ const quote = `Hola, vi el proyecto "${data.title}" en su sitio y quisiera cotiz
 				data.gallery.length > 0 && (
 					<ul class="grid gap-4 sm:grid-cols-2 sm:gap-6">
 						{data.gallery.map((item) => (
-							<li class="flex items-center justify-center rounded-lg border border-rule p-3">
+							<li class="flex items-center justify-center border border-rule p-3">
 								<Image
 									src={item.src}
 									alt={item.alt}
@@ -169,13 +169,26 @@ const quote = `Hola, vi el proyecto "${data.title}" en su sitio y quisiera cotiz
 	/* The drawing sits on a white plotted sheet; the text sits on the page */
 	.project-media {
 		background: #fff;
-		border: 1px solid var(--color-rule);
-		border-radius: 10px;
-		transition: border-color 200ms ease;
 	}
 
-	.project-card:hover .project-media {
-		border-color: var(--color-rule-strong);
+	/* Project names are proper names: the title face, in sentence case */
+	.project-title,
+	.project-title-lg {
+		font-family: var(--font-display);
+		font-weight: 800;
+		text-wrap: balance;
+	}
+
+	.project-title {
+		font-size: 0.9375rem;
+		line-height: 1.25;
+		letter-spacing: 0;
+	}
+
+	.project-title-lg {
+		font-size: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
+		line-height: 1.08;
+		letter-spacing: -0.015em;
 	}
 
 	.project-open {
@@ -185,7 +198,6 @@ const quote = `Hola, vi el proyecto "${data.title}" en su sitio y quisiera cotiz
 	.project-card:has(.project-open:focus-visible) {
 		outline: 2px solid var(--color-sds-blue);
 		outline-offset: 6px;
-		border-radius: 10px;
 	}
 
 	.project-card:hover .project-open {
@@ -196,7 +208,6 @@ const quote = `Hola, vi el proyecto "${data.title}" en su sitio y quisiera cotiz
 	}
 
 	.project-more {
-		font-weight: 550;
 		color: var(--color-sds-blue);
 	}
 
@@ -206,8 +217,7 @@ const quote = `Hola, vi el proyecto "${data.title}" en su sitio y quisiera cotiz
 		max-height: calc(100dvh - 2rem);
 		margin: auto;
 		padding: 0;
-		border: 1px solid var(--color-rule);
-		border-radius: 14px;
+		border: 0;
 		background: #fff;
 		color: var(--color-ink);
 		overflow: auto;

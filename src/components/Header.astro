@@ -28,11 +28,11 @@ import { nav, quoteMessage, whatsappLink } from '../data/site';
 		</a>
 
 		<nav aria-label="Principal" class="hidden lg:block">
-			<ul class="flex items-center gap-8">
+			<ul class="flex items-center gap-9">
 				{
 					nav.map((item) => (
 						<li>
-							<a href={item.href} class="nav-link text-[0.9375rem] font-medium">
+							<a href={item.href} class="nav-link type-meta">
 								{item.label}
 							</a>
 						</li>
@@ -44,7 +44,7 @@ import { nav, quoteMessage, whatsappLink } from '../data/site';
 		<div class="flex items-center gap-2">
 			<a
 				href={whatsappLink(quoteMessage)}
-				class="btn-primary btn-on-dark hidden px-4! py-2.5! text-[0.95rem] sm:inline-flex"
+				class="btn-primary btn-on-dark hidden px-4! py-3! sm:inline-flex"
 				target="_blank"
 				rel="noopener"
 			>
@@ -72,7 +72,7 @@ import { nav, quoteMessage, whatsappLink } from '../data/site';
 				{
 					nav.map((item) => (
 						<li class="border-b border-rule">
-							<a href={item.href} class="block py-3.5 text-lg font-medium">
+							<a href={item.href} class="type-h3 block py-4">
 								{item.label}
 							</a>
 						</li>
@@ -88,8 +88,8 @@ import { nav, quoteMessage, whatsappLink } from '../data/site';
 
 <style>
 	.site-header {
-		border-bottom: 1px solid var(--color-rule);
-		background: rgb(243 246 249 / 0.88);
+		border-bottom: 1px solid transparent;
+		background: rgb(243 246 249 / 0.9);
 		backdrop-filter: blur(10px);
 		transition:
 			background-color 300ms ease,
@@ -97,6 +97,8 @@ import { nav, quoteMessage, whatsappLink } from '../data/site';
 	}
 
 	.nav-link {
+		font-size: 0.71875rem;
+		letter-spacing: 0.06em;
 		color: var(--color-ink-soft);
 		transition: color 300ms ease;
 	}
@@ -120,7 +122,6 @@ import { nav, quoteMessage, whatsappLink } from '../data/site';
 
 	/* Over a blueprint chapter */
 	.site-header[data-theme='dark'] {
-		border-bottom-color: rgb(190 216 242 / 0.14);
 		background: rgb(8 30 54 / 0.72);
 	}
 

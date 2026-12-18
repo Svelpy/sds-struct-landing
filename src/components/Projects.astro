@@ -1,44 +1,38 @@
 ---
 import { getCollection } from 'astro:content';
 import ProjectCard from './ProjectCard.astro';
-import WhatsApp from './icons/WhatsApp.astro';
 import { categories } from '../data/categories';
-import { contact, site, whatsappLink } from '../data/site';
+import { site } from '../data/site';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+// Only categories with at least one featured project get a filter
 const filters = [
-	{ id: 'all', label: 'Todos', count: projects.length },
-	...categories.map((c) => ({
-		id: c.id,
-		label: c.label,
-		count: projects.filter((p) => (p.data.categories as string[]).includes(c.id)).length,
-	})),
-].filter((f) => f.count > 0);
-
-const portfolioMessage = 'Hola, quisiera recibir el portafolio completo de proyectos de SDS.';
-const portfolioMail = `mailto:${contact.email}?subject=${encodeURIComponent('Portafolio completo de proyectos SDS')}&body=${encodeURIComponent(portfolioMessage)}`;
+	{ id: 'all', label: 'Todos' },
+	...categories.filter((c) => projects.some((p) => (p.data.categories as string[]).includes(c.id))),
+];
 ---
 
-<section id="proyectos" class="relative">
-	<div class="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
-		<h2 class="type-h2" data-reveal>Proyectos</h2>
-		<p class="mt-5 max-w-[56ch] text-lead text-ink-soft" data-reveal style="--reveal-i: 1">
-			{projects.length} de los {site.projectsDelivered} proyectos que hemos desarrollado: cubiertas de grandes
-			luces, galpones, entrepisos, viviendas y consultorías para empresas de cuatro países.
-		</p>
+<section id="proyectos" class="sheet relative">
+	<div class="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-36">
+		<div class="grid gap-y-7 lg:grid-cols-12 lg:items-end lg:gap-x-10">
+			<h2 class="type-h2 lg:col-span-6" data-reveal>Proyectos destacados</h2>
+			<p class="text-just max-w-[34rem] text-lead text-ink-soft lg:col-span-5 lg:col-start-8" data-reveal style="--reveal-i: 1">
+				Una selección de los más de {site.projectsDelivered} proyectos que hemos desarrollado: cubiertas de
+				grandes luces, galpones, entrepisos, viviendas y consultorías para empresas de cuatro países.
+			</p>
+		</div>
 
-		<div class="mt-10 flex flex-wrap gap-2" role="group" aria-label="Filtrar proyectos por tipo" data-filters hidden>
+		<div class="filters mt-14 flex flex-wrap gap-x-7 gap-y-1 lg:mt-20" role="group" aria-label="Filtrar proyectos por tipo" data-filters hidden>
 			{
 				filters.map((f) => (
 					<button
 						type="button"
-						class="filter-chip"
+						class="filter-chip type-meta"
 						data-filter={f.id}
 						data-label={f.label}
 						aria-pressed={f.id === 'all' ? 'true' : 'false'}
 					>
 						{f.label}
-						<span class="filter-count">{f.count}</span>
 					</button>
 				))
 			}
@@ -46,7 +40,7 @@ const portfolioMail = `mailto:${contact.email}?subject=${encodeURIComponent('Por
 
 		<p class="sr-only" aria-live="polite" data-filter-status></p>
 
-		<ul class="mt-10 grid gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-3" data-project-list>
+		<ul class="mt-10 grid gap-x-10 gap-y-16 md:grid-cols-2 lg:mt-12 lg:grid-cols-3 lg:gap-y-20" data-project-list>
 			{
 				projects.map((p, i) => (
 					<li
@@ -60,59 +54,36 @@ const portfolioMail = `mailto:${contact.email}?subject=${encodeURIComponent('Por
 				))
 			}
 		</ul>
-
-		<div class="mt-16 flex flex-col gap-6 border-t border-rule pt-8 lg:flex-row lg:items-center lg:justify-between" data-reveal>
-			<p class="max-w-[54ch] text-ink-soft">
-				El portafolio completo reúne los {site.projectsDelivered} proyectos con fichas como estas. Puede pedirlo
-				por WhatsApp o por correo.
-			</p>
-			<div class="flex flex-wrap items-center gap-x-7 gap-y-2">
-				<a class="btn-primary" href={whatsappLink(portfolioMessage)} target="_blank" rel="noopener">
-					<WhatsApp />
-					Pedir el portafolio completo
-				</a>
-				<a class="btn-quiet" href={portfolioMail}>Pedirlo por correo</a>
-			</div>
-		</div>
 	</div>
 </section>
 
 <style>
+	/* Filters read as the annotations of the sheet: the chosen one is underlined in ink */
 	.filter-chip {
 		display: inline-flex;
-		align-items: center;
-		gap: 0.5rem;
-		border: 1px solid var(--color-rule);
-		background: #fff;
-		padding: 0.45rem 0.95rem;
-		border-radius: 999px;
-		font-size: 0.9375rem;
-		font-weight: 500;
-		color: var(--color-ink);
+		padding-block: 0.7rem;
+		font-size: 0.71875rem;
+		letter-spacing: 0.06em;
+		color: var(--color-ink-mute);
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-decoration-color: transparent;
+		text-underline-offset: 0.55em;
 		transition:
-			border-color 150ms ease,
-			background-color 150ms ease;
+			color 150ms ease,
+			text-decoration-color 150ms ease;
 	}
 
 	.filter-chip:hover {
-		border-color: var(--color-rule-strong);
+		color: var(--color-ink);
 	}
 
 	.filter-chip[aria-pressed='true'] {
-		background: var(--color-ink);
-		border-color: var(--color-ink);
-		color: #fff;
+		color: var(--color-ink);
+		text-decoration-color: var(--color-ink);
 	}
 
-	.filter-count {
-		font-size: 0.8125rem;
-		font-variant-numeric: tabular-nums;
-		color: var(--color-ink-mute);
-	}
 
-	.filter-chip[aria-pressed='true'] .filter-count {
-		color: rgb(255 255 255 / 0.7);
-	}
 </style>
 
 <script>
@@ -135,21 +106,16 @@ const portfolioMail = `mailto:${contact.email}?subject=${encodeURIComponent('Por
 	}
 
 	function applyFilter(id: string) {
-		let shown = 0;
 		for (const item of items) {
-			const match = id === 'all' || (item.dataset.categories ?? '').split(' ').includes(id);
-			item.hidden = !match;
-			if (match) shown++;
+			item.hidden = !(id === 'all' || (item.dataset.categories ?? '').split(' ').includes(id));
 		}
 		buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === id)));
 		const label = buttons.find((b) => b.dataset.filter === id)?.dataset.label ?? '';
 		if (status)
 			status.textContent =
 				id === 'all'
-					? `Se muestran los ${shown} proyectos.`
-					: shown === 1
-						? `Se muestra 1 proyecto de ${label.toLowerCase()}.`
-						: `Se muestran ${shown} proyectos de ${label.toLowerCase()}.`;
+					? 'Se muestran todos los proyectos destacados.'
+					: `Se muestran los proyectos destacados de ${label.toLowerCase()}.`;
 	}
 
 	buttons.forEach((b) => b.addEventListener('click', () => filterTo(b.dataset.filter ?? 'all')));

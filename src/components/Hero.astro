@@ -68,11 +68,11 @@ const stages = [
 		<div class="hero-layer mx-auto max-w-7xl px-5 sm:px-8">
 			<div class="hero-copy" data-hero-copy>
 				<h1 id="hero-title" class="type-display">Estructuras seguras y eficientes</h1>
-				<p class="hero-lead mt-4 max-w-[34rem] text-[1.04rem] leading-snug sm:mt-5 sm:text-lead lg:mt-6">
+				<p class="hero-lead text-just mt-5 max-w-[31rem] text-[0.97rem] leading-normal sm:mt-6 sm:text-lead lg:mt-7">
 					Cálculo y diseño estructural a cualquier escala: estructuras metálicas, de hormigón armado y de
 					perfiles conformados en frío, con planos y memorias de cálculo listos para fabricar y construir.
 				</p>
-				<div class="mt-6 flex flex-wrap items-center gap-x-7 gap-y-2 sm:mt-7 lg:mt-8">
+				<div class="mt-6 flex flex-wrap items-center gap-x-7 gap-y-2 sm:mt-8 lg:mt-9">
 					<a class="btn-primary btn-on-dark" href={whatsappLink(quoteMessage)} target="_blank" rel="noopener" data-hero-cta>
 						<WhatsApp />
 						Cotizar por WhatsApp
@@ -80,20 +80,20 @@ const stages = [
 					<a class="btn-quiet btn-quiet-dark hidden sm:inline-flex" href="#proyectos">Ver proyectos</a>
 				</div>
 
-				<dl class="hero-facts cajetin cajetin-dark mt-9 grid-cols-[auto_1fr]">
+				<dl class="hero-facts mt-11 grid-cols-[auto_1fr] gap-x-12 gap-y-5">
 					<div>
-						<dt class="type-label">Proyectos</dt>
-						<dd class="mt-0.5 text-h3 leading-none font-semibold font-stretch-90% tabular-nums" data-count-to={site.projectsDelivered}>
-							{site.projectsDelivered}
+						<dt class="type-meta">Proyectos</dt>
+						<dd class="hero-count mt-1.5">
+							<span class="sr-only">Más de </span><span aria-hidden="true">+</span><span data-count-to={site.projectsDelivered}>{site.projectsDelivered}</span>
 						</dd>
 					</div>
 					<div>
-						<dt class="type-label">Clientes en</dt>
-						<dd class="type-data mt-1">{site.countries.join(', ')}</dd>
+						<dt class="type-meta">Clientes en</dt>
+						<dd class="type-data mt-1.5">{site.countries.join(', ')}</dd>
 					</div>
 					<div class="col-span-2">
-						<dt class="type-label">Modelo de referencia</dt>
-						<dd class="type-data mt-1">
+						<dt class="type-meta">Modelo de referencia</dt>
+						<dd class="type-data mt-1.5">
 							Galpón de 67,5 × 30 m con pórticos de sección variable, DELTA Ingeniería, Asunción (2026)
 						</dd>
 					</div>
@@ -134,7 +134,7 @@ const stages = [
 					<dd class="type-data mt-0.5">E-03</dd>
 				</div>
 				<div class="col-span-2 flex items-center justify-between gap-4">
-					<span class="text-[0.95rem] font-bold tracking-[0.04em] font-stretch-125%">SDS</span>
+					<span class="font-display text-[0.95rem] font-extrabold tracking-[0.02em]">SDS</span>
 					<span class="type-label text-right">Structures Design &amp; Solutions</span>
 				</div>
 			</dl>
@@ -272,6 +272,21 @@ const stages = [
 
 	.hero-facts {
 		display: none;
+		color: rgb(226 238 250 / 0.85);
+	}
+
+	.hero-facts dt {
+		color: rgb(190 216 242 / 0.7);
+	}
+
+	.hero-count {
+		font-family: var(--font-display);
+		font-size: 2rem;
+		line-height: 1;
+		font-weight: 800;
+		letter-spacing: -0.02em;
+		font-variant-numeric: tabular-nums;
+		color: #fff;
 	}
 
 	.hero-cue {
@@ -279,7 +294,11 @@ const stages = [
 		align-items: center;
 		gap: 0.75rem;
 		margin-top: 1.1rem;
-		font-size: 0.875rem;
+		font-family: var(--font-display);
+		font-size: var(--text-meta);
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
 		color: rgb(190 216 242 / 0.75);
 	}
 
@@ -399,9 +418,11 @@ const stages = [
 
 	.hero-skip {
 		flex: none;
-		font-size: 0.85rem;
-		font-weight: 560;
-		font-stretch: 92%;
+		font-family: var(--font-display);
+		font-size: var(--text-meta);
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
 		color: rgb(214 232 250 / 0.8);
 		text-decoration: underline;
 		text-decoration-color: rgb(214 232 250 / 0.35);
@@ -495,10 +516,21 @@ const stages = [
 
 	.hero-tab-title {
 		min-width: 0;
-		font-size: 0.92rem;
-		line-height: 1.15;
-		font-weight: 600;
-		font-stretch: 88%;
+		font-family: var(--font-display);
+		font-size: 0.625rem;
+		line-height: 1.2;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+	}
+
+	/* Wherever every title shows, the number sits over it, so the longest stage names fit */
+	@media (min-width: 48rem) {
+		.hero-tab {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 0.55rem;
+		}
 	}
 
 	@media (max-width: 47.99rem) {
@@ -512,10 +544,10 @@ const stages = [
 			left: 0;
 			top: calc(100% + 0.3rem);
 			white-space: nowrap;
-			font-size: 0.85rem;
+			font-size: 0.625rem;
 		}
 
-		.hero-hud {
+			.hero-hud {
 			padding-bottom: 1.6rem;
 		}
 

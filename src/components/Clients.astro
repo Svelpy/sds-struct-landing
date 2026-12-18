@@ -14,130 +14,130 @@ const clientKeys = ['bolivia', 'mexico', 'argentina', 'paraguay'] as const;
 ---
 
 <section id="clientes" class="clientes blueprint relative overflow-hidden text-white" aria-labelledby="clientes-titulo" data-theme-dark>
-	<div
-		class="mx-auto grid max-w-7xl px-5 py-24 sm:px-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:py-32"
-	>
-		<div class="lg:col-span-5 lg:col-start-1 lg:row-start-1" data-reveal>
-			<h2 id="clientes-titulo" class="type-h2">Clientes en cuatro países</h2>
-			<p class="mt-5 max-w-[46ch] text-lead text-white/75">
-				Desde la oficina en {office.name} calculamos y documentamos proyectos para constructoras, fabricantes y
-				consultoras de Bolivia, México, Argentina y Paraguay.
-			</p>
-		</div>
+	<div class="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
+		<div class="grid lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-10">
+			<div class="lg:col-span-5 lg:col-start-1 lg:row-start-1" data-reveal>
+				<h2 id="clientes-titulo" class="type-h2">Clientes en cuatro países</h2>
+				<p class="text-just mt-7 max-w-[30rem] text-lead text-white/75">
+					Desde la oficina en {office.name} calculamos y documentamos proyectos para constructoras, fabricantes y
+					consultoras de Bolivia, México, Argentina y Paraguay.
+				</p>
+			</div>
 
-		<figure
-			class="mapa relative mt-10 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:mt-0"
-			data-mapa
-			data-state="static"
-		>
-			<div class="relative">
-				<svg
-					viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
-					class="block h-auto w-full"
-					role="img"
-					aria-label="Mapa de América con la oficina de SDS en Santa Cruz de la Sierra y líneas hacia los clientes en Oruro, Asunción, Córdoba y Nuevo León."
-				>
-					<defs>
+			<figure
+				class="mapa relative mt-10 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:mt-0"
+				data-mapa
+				data-state="static"
+			>
+				<div class="relative">
+					<svg
+						viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
+						class="block h-auto w-full"
+						role="img"
+						aria-label="Mapa de América con la oficina de SDS en Santa Cruz de la Sierra y líneas hacia los clientes en Oruro, Asunción, Córdoba y Nuevo León."
+					>
+						<defs>
+							{
+								arcs.map((a) => (
+									<mask id={`arco-${a.i}`} maskUnits="userSpaceOnUse" x="0" y="0" width={MAP_WIDTH} height={MAP_HEIGHT}>
+										<path
+											d={a.d}
+											class="arc-reveal"
+											pathLength="1"
+											style={`animation-delay: ${a.delay}s`}
+										/>
+									</mask>
+								))
+							}
+						</defs>
+
+						<g fill="none" stroke-linecap="round" stroke-width={dotSize}>
+							<path d={dotPaths.land} class="dots-land" />
+							{clientKeys.map((k) => <path d={dotPaths[k]} class="dots-client" data-pais={k} />)}
+						</g>
+
+						<g fill="none">
+							{arcs.map((a) => <path d={a.d} class="arc" mask={`url(#arco-${a.i})`} data-pais={a.key} />)}
+							{markers.map((m) => <path d={m.leader} class="leader" data-pais={m.key} style={`animation-delay: ${delayOf(m.key)}s`} />)}
+						</g>
+
 						{
-							arcs.map((a) => (
-								<mask id={`arco-${a.i}`} maskUnits="userSpaceOnUse" x="0" y="0" width={MAP_WIDTH} height={MAP_HEIGHT}>
-									<path
-										d={a.d}
-										class="arc-reveal"
-										pathLength="1"
-										style={`animation-delay: ${a.delay}s`}
-									/>
-								</mask>
-							))
-						}
-					</defs>
-
-					<g fill="none" stroke-linecap="round" stroke-width={dotSize}>
-						<path d={dotPaths.land} class="dots-land" />
-						{clientKeys.map((k) => <path d={dotPaths[k]} class="dots-client" data-pais={k} />)}
-					</g>
-
-					<g fill="none">
-						{arcs.map((a) => <path d={a.d} class="arc" mask={`url(#arco-${a.i})`} data-pais={a.key} />)}
-						{markers.map((m) => <path d={m.leader} class="leader" data-pais={m.key} style={`animation-delay: ${delayOf(m.key)}s`} />)}
-					</g>
-
-					{
-						markers.flatMap((m) =>
-							m.cities.map((c) =>
-								c.isOffice ? (
-									<g class="office" transform={`translate(${c.xy[0]} ${c.xy[1]})`}>
-										<circle r="17" class="office-halo" />
-										<circle r="10.5" class="office-ring" />
-										<circle r="5.5" class="office-dot" />
-									</g>
-								) : (
-									<g transform={`translate(${c.xy[0]} ${c.xy[1]})`} data-pais={m.key}>
-										<g class="city" style={`animation-delay: ${delayOf(m.key) - 0.15}s`}>
-											<circle r="8.5" class="city-ring" />
-											<circle r="4" class="city-dot" />
+							markers.flatMap((m) =>
+								m.cities.map((c) =>
+									c.isOffice ? (
+										<g class="office" transform={`translate(${c.xy[0]} ${c.xy[1]})`}>
+											<circle r="17" class="office-halo" />
+											<circle r="10.5" class="office-ring" />
+											<circle r="5.5" class="office-dot" />
 										</g>
-									</g>
+									) : (
+										<g transform={`translate(${c.xy[0]} ${c.xy[1]})`} data-pais={m.key}>
+											<g class="city" style={`animation-delay: ${delayOf(m.key) - 0.15}s`}>
+												<circle r="8.5" class="city-ring" />
+												<circle r="4" class="city-dot" />
+											</g>
+										</g>
+									),
 								),
-							),
-						)
+							)
+						}
+
+						<!-- North arrow, as on a site plan -->
+						<g class="north" transform={`translate(34 ${MAP_HEIGHT - 70})`} aria-hidden="true">
+							<circle r="17" />
+							<path d="M0 -24 L6 8 L0 3 L-6 8 Z" />
+							<text y="34" text-anchor="middle">N</text>
+						</g>
+					</svg>
+
+					<!-- Labels in HTML so they keep a readable size on any screen -->
+					{
+						markers.map((m) => (
+							<p
+								class:list={['map-label', m.side === 'left' ? 'is-left' : 'is-right']}
+								style={`left: ${pct(m.label[0], MAP_WIDTH)}; top: ${pct(m.label[1], MAP_HEIGHT)}; animation-delay: ${delayOf(m.key)}s`}
+								data-pais={m.key}
+								aria-hidden="true"
+							>
+								<span class="map-country">{m.country}</span>
+								<span class="map-cities">
+									{m.cities.map((c) => (
+										<span class="block">{c.name}</span>
+									))}
+								</span>
+							</p>
+						))
 					}
+				</div>
+				<figcaption class="type-data mt-4 flex flex-wrap gap-x-6 gap-y-1 text-white/65">
+					<span class="flex items-center gap-2"><span class="legend-office"></span>Oficina central</span>
+					<span class="flex items-center gap-2"><span class="legend-city"></span>Ciudad con clientes</span>
+				</figcaption>
+			</figure>
 
-					<!-- North arrow, as on a site plan -->
-					<g class="north" transform={`translate(34 ${MAP_HEIGHT - 70})`} aria-hidden="true">
-						<circle r="17" />
-						<path d="M0 -24 L6 8 L0 3 L-6 8 Z" />
-						<text y="34" text-anchor="middle">N</text>
-					</g>
-				</svg>
-
-				<!-- Labels in HTML so they keep a readable size on any screen -->
+			<dl class="mt-12 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:mt-14 lg:self-end">
 				{
-					markers.map((m) => (
-						<p
-							class:list={['map-label', m.side === 'left' ? 'is-left' : 'is-right']}
-							style={`left: ${pct(m.label[0], MAP_WIDTH)}; top: ${pct(m.label[1], MAP_HEIGHT)}; animation-delay: ${delayOf(m.key)}s`}
-							data-pais={m.key}
-							aria-hidden="true"
-						>
-							<span class="map-country">{m.country}</span>
-							<span class="map-cities">
-								{m.cities.map((c) => (
-									<span class="block">{c.name}</span>
-								))}
-							</span>
-						</p>
+					clientsByCountry.map((group) => (
+						<div class="country-group border-t border-white/20 pt-3" data-pais-item={keyOf[group.country]}>
+							<dt class="type-meta flex items-center gap-2">
+								<span class="legend-country" aria-hidden="true" />
+								{group.country}
+							</dt>
+							<dd>
+								<ul class="mt-2 space-y-2.5">
+									{group.clients.map((client) => (
+										<li>
+											<span class="block leading-snug font-medium text-white/90">{client.name}</span>
+											{client.city && <span class="type-data block text-white/60">{client.city}</span>}
+										</li>
+									))}
+								</ul>
+							</dd>
+						</div>
 					))
 				}
-			</div>
-			<figcaption class="type-data mt-4 flex flex-wrap gap-x-6 gap-y-1 text-white/65">
-				<span class="flex items-center gap-2"><span class="legend-office"></span>Oficina central</span>
-				<span class="flex items-center gap-2"><span class="legend-city"></span>Ciudad con clientes</span>
-			</figcaption>
-		</figure>
-
-		<dl class="mt-12 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:mt-14 lg:self-end">
-			{
-				clientsByCountry.map((group) => (
-					<div class="country-group border-t border-white/20 pt-3" data-pais-item={keyOf[group.country]}>
-						<dt class="flex items-center gap-2 font-semibold">
-							<span class="legend-country" aria-hidden="true" />
-							{group.country}
-						</dt>
-						<dd>
-							<ul class="mt-2 space-y-2.5">
-								{group.clients.map((client) => (
-									<li>
-										<span class="block leading-snug font-medium text-white/90">{client.name}</span>
-										{client.city && <span class="type-data block text-white/60">{client.city}</span>}
-									</li>
-								))}
-							</ul>
-						</dd>
-					</div>
-				))
-			}
-		</dl>
+			</dl>
+		</div>
 	</div>
 </section>
 
@@ -237,8 +237,11 @@ const clientKeys = ['bolivia', 'mexico', 'argentina', 'paraguay'] as const;
 	}
 
 	.map-country {
-		font-size: clamp(0.82rem, 0.7rem + 0.5vw, 1.05rem);
-		font-weight: 600;
+		font-family: var(--font-display);
+		font-size: clamp(0.66rem, 0.58rem + 0.35vw, 0.8rem);
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
 	}
 
 	.map-cities {

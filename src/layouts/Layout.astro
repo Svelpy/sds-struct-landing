@@ -1,7 +1,9 @@
 ---
 import '@fontsource-variable/ibm-plex-sans/wdth.css';
+import '@fontsource-variable/montserrat/wght.css';
 import '../styles/global.css';
 import plexLatin from '@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wdth-normal.woff2?url';
+import montserratLatin from '@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2?url';
 import { contact, site } from '../data/site';
 
 interface Props {
@@ -51,6 +53,7 @@ const jsonLd = {
 		<meta name="description" content={description} />
 		<link rel="canonical" href={canonical} />
 		<link rel="preload" href={plexLatin} as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href={montserratLatin} as="font" type="font/woff2" crossorigin />
 		<link rel="icon" href="/favicon.ico" sizes="48x48" />
 		<link rel="icon" type="image/png" href="/favicon.png" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />

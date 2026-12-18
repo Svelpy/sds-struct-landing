@@ -6,7 +6,8 @@ export const site = {
 	url: 'https://www.sdstruct.com',
 	title: 'SDS Structures Design & Solutions | Cálculo estructural en Santa Cruz, Bolivia',
 	description:
-		'Cálculo y diseño de estructuras metálicas, de hormigón armado y de perfiles conformados en frío. 80 proyectos para clientes de Bolivia, México, Argentina y Paraguay.',
+		'Cálculo y diseño de estructuras metálicas, de hormigón armado y de perfiles conformados en frío. Más de 80 proyectos para clientes de Bolivia, México, Argentina y Paraguay.',
+	/** A lower bound: the page always says "más de" (or "+") before it */
 	projectsDelivered: 80,
 	countries: ['Bolivia', 'México', 'Argentina', 'Paraguay'],
 };
@@ -17,7 +18,6 @@ export const contact = {
 	phoneDisplay: '+591 780 15 670',
 	phoneE164: '+59178015670',
 	email: 'mario.duran@sdstruct.com',
-	web: 'www.sdstruct.com',
 	street: 'Urbanización Akualand Guapay, Calle 12 #11',
 	city: 'Santa Cruz de la Sierra',
 	country: 'Bolivia',
@@ -37,12 +37,17 @@ export function whatsappLink(text?: string) {
 
 export const quoteMessage = 'Hola, quisiera cotizar un proyecto estructural.';
 
-export const about = [
-	'Nos especializamos en el desarrollo de soluciones estructurales, independientemente de su escala o nivel de complejidad.',
-	'En SDS promovemos la excelencia en cada etapa del proceso, desde la concepción inicial hasta la entrega de documentación técnica, con planos y reportes claros, precisos y alineados con los más altos estándares de calidad.',
-	'Contamos con la experiencia, el conocimiento y la capacidad técnica para abordar cada proyecto con responsabilidad, eficiencia y criterio profesional.',
-	'Nuestro compromiso es entregar soluciones estructurales seguras y eficientes, con resultados confiables, duraderos y sostenibles en el tiempo.',
-];
+/** Two columns of the Nosotros section: who the firm is, and what it commits to. */
+export const about = {
+	nosotros: [
+		'Nos especializamos en el desarrollo de soluciones estructurales, independientemente de su escala o nivel de complejidad.',
+		'Contamos con la experiencia, el conocimiento y la capacidad técnica para abordar cada proyecto con responsabilidad, eficiencia y criterio profesional.',
+	],
+	compromiso: [
+		'En SDS promovemos la excelencia en cada etapa del proceso, desde la concepción inicial hasta la entrega de documentación técnica, con planos y reportes claros, precisos y alineados con los más altos estándares de calidad.',
+		'Nuestro compromiso es entregar soluciones estructurales seguras y eficientes, con resultados confiables, duraderos y sostenibles en el tiempo.',
+	],
+};
 
 export type ServiceIcon = 'portico' | 'hormigon' | 'omega' | 'consultoria' | 'vibracion';
 
@@ -84,30 +89,6 @@ export const services: {
 	},
 ];
 
-/** Same vocabulary as the hero animation stages (the first four steps). */
-export const processSteps = [
-	{
-		title: 'Estructuración',
-		text: 'Definimos el sistema estructural junto con la arquitectura y el uso: materiales, ejes, luces y apoyos.',
-	},
-	{
-		title: 'Cargas',
-		text: 'Modelamos la estructura en 3D con las cargas de peso propio, uso y viento, y sus combinaciones de diseño.',
-	},
-	{
-		title: 'Análisis',
-		text: 'Obtenemos esfuerzos y deformaciones, y revisamos vibraciones cuando el uso de la estructura lo exige.',
-	},
-	{
-		title: 'Verificación',
-		text: 'Dimensionamos cada elemento y conexión para que trabaje cerca de su capacidad, sin excederla.',
-	},
-	{
-		title: 'Planos y memoria de cálculo',
-		text: 'Entregamos planos de detalle y memorias de cálculo claros, listos para fabricar y construir.',
-	},
-];
-
 export const clientsByCountry: { country: string; clients: { name: string; city?: string }[] }[] = [
 	{
 		country: 'Bolivia',
@@ -126,7 +107,6 @@ export const clientsByCountry: { country: string; clients: { name: string; city?
 export const nav = [
 	{ href: '#servicios', label: 'Servicios' },
 	{ href: '#proyectos', label: 'Proyectos' },
-	{ href: '#proceso', label: 'Proceso' },
 	{ href: '#nosotros', label: 'Nosotros' },
 	{ href: '#contacto', label: 'Contacto' },
 ];

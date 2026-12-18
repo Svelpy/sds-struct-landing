@@ -11,147 +11,107 @@ const structureTypes = [
 ];
 ---
 
-<section id="contacto" class="relative">
-	<div class="mx-auto grid max-w-7xl gap-12 px-5 py-24 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:py-32">
-		<div class="lg:col-span-5" data-reveal>
-			<h2 class="type-h2">Cuéntenos sobre su proyecto</h2>
-			<p class="mt-5 max-w-md text-lead text-ink-soft">
-				Con el tipo de estructura, la ubicación y una breve descripción podemos orientarle sobre el
-				alcance y preparar una cotización.
-			</p>
+<section id="contacto" class="sheet relative">
+	<div class="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-36">
+		<div class="grid gap-16 lg:grid-cols-12 lg:gap-10">
+			<div class="lg:col-span-5" data-reveal>
+				<h2 class="type-h2 max-w-[11ch]">Cuéntenos sobre su proyecto</h2>
+				<p class="text-just mt-7 max-w-[28rem] text-lead text-ink-soft">
+					Con el tipo de estructura, la ubicación y una breve descripción podemos orientarle sobre el
+					alcance y preparar una cotización.
+				</p>
 
-			<dl class="mt-10 space-y-5">
-				<div class="contact-row">
-					<span class="contact-icon" aria-hidden="true"><WhatsApp class="size-[1.125rem]" /></span>
+				<dl class="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-1">
 					<div>
-						<dt class="type-label">WhatsApp y teléfono</dt>
+						<dt class="type-meta text-ink-mute">WhatsApp y teléfono</dt>
 						<dd>
 							<a class="contact-link" href={whatsappLink()} target="_blank" rel="noopener">{contact.phoneDisplay}</a>
 						</dd>
 					</div>
-				</div>
-				<div class="contact-row">
-					<span class="contact-icon" aria-hidden="true">
-						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
-							<rect x="3" y="5.5" width="18" height="13" rx="2"></rect>
-							<path d="m3.8 7 8.2 6 8.2-6"></path>
-						</svg>
-					</span>
 					<div>
-						<dt class="type-label">Correo</dt>
+						<dt class="type-meta text-ink-mute">Correo</dt>
 						<dd><a class="contact-link" href={`mailto:${contact.email}`}>{contact.email}</a></dd>
 					</div>
-				</div>
-				<div class="contact-row">
-					<span class="contact-icon" aria-hidden="true">
-						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
-							<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"></path>
-							<circle cx="12" cy="10" r="2.3"></circle>
-						</svg>
-					</span>
 					<div>
-						<dt class="type-label">Oficina</dt>
+						<dt class="type-meta text-ink-mute">Oficina</dt>
 						<dd>
 							<a class="contact-link" href={contact.mapsUrl} target="_blank" rel="noopener">
 								{streetDisplay}<br />{contact.city}, {contact.country}
 							</a>
 						</dd>
 					</div>
-				</div>
-			</dl>
-		</div>
+				</dl>
+			</div>
 
-		<div class="lg:col-span-7" data-reveal style="--reveal-i: 1">
-			<form
-				class="panel contact-form p-6 sm:p-9"
-				novalidate
-				data-contact-form
-				data-whatsapp={whatsappLink()}
-				data-email={contact.email}
-				data-phone={contact.phoneDisplay}
-			>
-				<h3 class="type-h3">Pedir una cotización</h3>
-				<p class="mt-1.5 text-[0.9375rem] text-ink-mute">
-					Al enviar, se abre WhatsApp o su correo con el mensaje listo; usted decide si lo envía.
-				</p>
+			<div class="lg:col-span-6 lg:col-start-7" data-reveal style="--reveal-i: 1">
+				<form
+					class="contact-form"
+					novalidate
+					data-contact-form
+					data-whatsapp={whatsappLink()}
+					data-email={contact.email}
+					data-phone={contact.phoneDisplay}
+				>
+					<h3 class="type-h3">Pedir una cotización</h3>
+					<p class="mt-2.5 text-[0.9375rem] text-ink-mute">
+						Al enviar, se abre WhatsApp o su correo con el mensaje listo; usted decide si lo envía.
+					</p>
 
-				<div class="mt-7 grid gap-5 sm:grid-cols-2">
-					<div>
-						<label for="c-nombre" class="field-label">Nombre</label>
-						<input id="c-nombre" name="nombre" type="text" autocomplete="name" required class="field-input" aria-describedby="c-nombre-error" />
-						<p id="c-nombre-error" class="field-error" hidden></p>
+					<div class="mt-9 grid gap-x-8 gap-y-7 sm:grid-cols-2">
+						<div>
+							<label for="c-nombre" class="field-label">Nombre</label>
+							<input id="c-nombre" name="nombre" type="text" autocomplete="name" required class="field-input" aria-describedby="c-nombre-error" />
+							<p id="c-nombre-error" class="field-error" hidden></p>
+						</div>
+						<div>
+							<label for="c-empresa" class="field-label">Empresa <span class="field-optional">(opcional)</span></label>
+							<input id="c-empresa" name="empresa" type="text" autocomplete="organization" class="field-input" />
+						</div>
+						<div>
+							<label for="c-tipo" class="field-label">Tipo de estructura</label>
+							<select id="c-tipo" name="tipo" required class="field-input" aria-describedby="c-tipo-error">
+								<option value="">Elija una opción</option>
+								{structureTypes.map((t) => <option value={t}>{t}</option>)}
+							</select>
+							<p id="c-tipo-error" class="field-error" hidden></p>
+						</div>
+						<div>
+							<label for="c-ciudad" class="field-label">Ubicación <span class="field-optional">(opcional)</span></label>
+							<input id="c-ciudad" name="ciudad" type="text" autocomplete="address-level2" placeholder="Ciudad o zona de la obra" class="field-input" />
+						</div>
+						<div class="sm:col-span-2">
+							<label for="c-descripcion" class="field-label">Descripción del proyecto</label>
+							<textarea
+								id="c-descripcion"
+								name="descripcion"
+								rows="4"
+								required
+								minlength="15"
+								placeholder="Uso, dimensiones aproximadas, número de plantas, plazos"
+								class="field-input resize-y"
+								aria-describedby="c-descripcion-error"></textarea>
+							<p id="c-descripcion-error" class="field-error" hidden></p>
+						</div>
 					</div>
-					<div>
-						<label for="c-empresa" class="field-label">Empresa <span class="field-optional">(opcional)</span></label>
-						<input id="c-empresa" name="empresa" type="text" autocomplete="organization" class="field-input" />
-					</div>
-					<div>
-						<label for="c-tipo" class="field-label">Tipo de estructura</label>
-						<select id="c-tipo" name="tipo" required class="field-input" aria-describedby="c-tipo-error">
-							<option value="">Elija una opción</option>
-							{structureTypes.map((t) => <option value={t}>{t}</option>)}
-						</select>
-						<p id="c-tipo-error" class="field-error" hidden></p>
-					</div>
-					<div>
-						<label for="c-ciudad" class="field-label">Ubicación <span class="field-optional">(opcional)</span></label>
-						<input id="c-ciudad" name="ciudad" type="text" autocomplete="address-level2" placeholder="Ciudad o zona de la obra" class="field-input" />
-					</div>
-					<div class="sm:col-span-2">
-						<label for="c-descripcion" class="field-label">Descripción del proyecto</label>
-						<textarea
-							id="c-descripcion"
-							name="descripcion"
-							rows="4"
-							required
-							minlength="15"
-							placeholder="Uso, dimensiones aproximadas, número de plantas, plazos"
-							class="field-input resize-y"
-							aria-describedby="c-descripcion-error"></textarea>
-						<p id="c-descripcion-error" class="field-error" hidden></p>
-					</div>
-				</div>
 
-				<div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
-					<button type="submit" class="btn-primary" data-channel="whatsapp">
-						<WhatsApp />
-						Enviar por WhatsApp
-					</button>
-					<button type="submit" class="btn-quiet" data-channel="email">Enviar por correo</button>
-				</div>
-				<p class="type-data mt-4 min-h-[1.45em] text-ink-soft" role="status" data-form-status></p>
-			</form>
+					<div class="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3">
+						<button type="submit" class="btn-primary" data-channel="whatsapp">
+							<WhatsApp />
+							Enviar por WhatsApp
+						</button>
+						<button type="submit" class="btn-quiet" data-channel="email">Enviar por correo</button>
+					</div>
+					<p class="type-data mt-4 min-h-[1.45em] text-ink-soft" role="status" data-form-status></p>
+				</form>
+			</div>
 		</div>
 	</div>
 </section>
 
 <style>
-	.contact-row {
-		display: grid;
-		grid-template-columns: 2.5rem minmax(0, 1fr);
-		column-gap: 0.9rem;
-		align-items: start;
-	}
-
-	.contact-icon {
-		display: grid;
-		place-items: center;
-		width: 2.5rem;
-		height: 2.5rem;
-		border: 1px solid var(--color-rule);
-		border-radius: 999px;
-		background: #fff;
-		color: var(--color-sds-blue);
-	}
-
-	.contact-icon svg {
-		width: 1.125rem;
-		height: 1.125rem;
-	}
-
 	.contact-link {
 		display: inline-block;
-		margin-top: 0.1rem;
+		margin-top: 0.35rem;
 		font-size: 1.0625rem;
 		font-weight: 550;
 		line-height: 1.45;
@@ -167,29 +127,31 @@ const structureTypes = [
 		text-decoration-color: currentColor;
 	}
 
-	.contact-form {
-		box-shadow: 0 1px 0 rgb(14 39 66 / 0.03);
-	}
-
+	/* Labels are sheet annotations; fields are a single drawn line to write on */
 	.field-label {
 		display: block;
-		font-size: 0.9375rem;
-		font-weight: 550;
+		font-family: var(--font-display);
+		font-size: var(--text-meta);
+		line-height: var(--text-meta--line-height);
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
 	}
 
 	.field-optional {
-		font-weight: 400;
+		font-weight: 500;
 		color: var(--color-ink-mute);
 	}
 
 	.field-input {
 		display: block;
 		width: 100%;
-		margin-top: 0.4rem;
-		border: 1px solid #c8d3de;
-		border-radius: 6px;
-		background: #fff;
-		padding: 0.65rem 0.8rem;
+		margin-top: 0.3rem;
+		border: 0;
+		border-bottom: 1px solid var(--color-rule-strong);
+		border-radius: 0;
+		background: transparent;
+		padding: 0.55rem 0;
 		font: inherit;
 		font-size: 1rem;
 		line-height: 1.5;
@@ -200,15 +162,19 @@ const structureTypes = [
 	}
 
 	.field-input:hover {
-		border-color: var(--color-rule-strong);
+		border-color: var(--color-ink-mute);
+	}
+
+	textarea.field-input {
+		min-height: 7.5rem;
 	}
 
 	select.field-input {
 		appearance: none;
-		padding-right: 2.5rem;
+		padding-right: 2rem;
 		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%230e2742' stroke-width='1.4'/%3E%3C/svg%3E");
 		background-repeat: no-repeat;
-		background-position: right 0.85rem center;
+		background-position: right 0.2rem center;
 		background-size: 0.7rem;
 	}
 
@@ -219,11 +185,12 @@ const structureTypes = [
 	.field-input:focus {
 		outline: none;
 		border-color: var(--color-sds-blue);
-		box-shadow: 0 0 0 3px rgb(15 101 176 / 0.18);
+		box-shadow: 0 1px 0 var(--color-sds-blue);
 	}
 
 	.field-input[aria-invalid='true'] {
 		border-color: #b42318;
+		box-shadow: 0 1px 0 #b42318;
 	}
 
 	.field-error {

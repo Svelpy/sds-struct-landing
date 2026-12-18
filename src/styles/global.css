@@ -4,6 +4,9 @@
 	/* IBM Plex Sans: calm for long reading, exact in figures; its width axis gives the
 	   condensed lettering of drawing annotations */
 	--font-sans: "IBM Plex Sans Variable", "IBM Plex Sans", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+	/* Montserrat: the heavy geometric capitals of the titles and the small capitals of the
+	   sheet annotations, as in a brand sheet */
+	--font-display: "Montserrat Variable", "Montserrat", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
 
 	/* Brand, sampled from the SDS logo in the brochure */
 	--color-sds-blue: #0f65b0;
@@ -34,30 +37,29 @@
 	--color-ratio-3: #f0c02e;
 	--color-ratio-4: #d9392c;
 
-	/* Type scale from a 17px body: 14, 17, 20, 22, 44, 60 */
+	/* Type scale from a 16px body: 11 (annotations), 14, 16, 18, 20, 56 */
+	--text-meta: 0.6875rem;
+	--text-meta--line-height: 1.25;
 	--text-data: 0.875rem;
 	--text-data--line-height: 1.45;
-	--text-body: 1.0625rem;
+	--text-body: 1rem;
 	--text-body--line-height: 1.65;
-	--text-lead: clamp(1.125rem, 1.06rem + 0.3vw, 1.25rem);
-	--text-lead--line-height: 1.55;
-	--text-h3: clamp(1.25rem, 1.17rem + 0.35vw, 1.375rem);
-	--text-h3--line-height: 1.3;
-	--text-h2: clamp(2rem, 1.6rem + 1.5vw, 2.75rem);
-	--text-h2--line-height: 1.1;
-	--text-display: clamp(2.5rem, 1.85rem + 2.6vw, 3.75rem);
-	--text-display--line-height: 1.04;
+	--text-lead: clamp(1.0625rem, 1.02rem + 0.2vw, 1.125rem);
+	--text-lead--line-height: 1.6;
+	--text-h3: clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem);
+	--text-h3--line-height: 1.2;
+	--text-h2: clamp(2rem, 1.45rem + 2.2vw, 3.5rem);
+	--text-h2--line-height: 0.98;
+	--text-display: clamp(2rem, 0.85rem + 3.4vw, 3.5rem);
+	--text-display--line-height: 0.98;
 }
 
 @layer base {
 	html {
 		font-family: var(--font-sans);
 		color: var(--color-ink);
-		/* The drawing sheet: registration crosses every 96px, as on a plotted plan */
+		/* One flat sheet under every light section */
 		background-color: var(--color-paper);
-		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cpath d='M48.5 44v9M44 48.5h9' stroke='%230e2742' stroke-opacity='.075'/%3E%3C/svg%3E");
-		background-size: 96px 96px;
-		background-position: center top;
 		-webkit-font-smoothing: antialiased;
 		text-rendering: optimizeLegibility;
 		scroll-behavior: smooth;
@@ -82,6 +84,12 @@
 	h2,
 	h3 {
 		text-wrap: balance;
+	}
+
+	/* Titles are capitals: accents stay on, and words never break inside */
+	h1,
+	h2 {
+		hyphens: manual;
 	}
 
 	p {
@@ -136,26 +144,55 @@
 }
 
 @layer components {
-	/* Headings: one family, set tight and semibold; size and space carry the hierarchy */
+	/* Titles: heavy geometric capitals, set tight, as on the brand sheet */
+	.type-display,
+	.type-h2 {
+		font-family: var(--font-display);
+		font-weight: 800;
+		text-transform: uppercase;
+		letter-spacing: -0.02em;
+	}
+
 	.type-display {
 		font-size: var(--text-display);
 		line-height: var(--text-display--line-height);
-		font-weight: 600;
-		letter-spacing: -0.03em;
 	}
 
 	.type-h2 {
 		font-size: var(--text-h2);
 		line-height: var(--text-h2--line-height);
-		font-weight: 600;
-		letter-spacing: -0.026em;
 	}
 
 	.type-h3 {
+		font-family: var(--font-display);
 		font-size: var(--text-h3);
 		line-height: var(--text-h3--line-height);
+		font-weight: 800;
+		text-transform: uppercase;
+		letter-spacing: -0.005em;
+	}
+
+	/* Sheet annotations: small capitals in the corners of each section */
+	.type-meta {
+		font-family: var(--font-display);
+		font-size: var(--text-meta);
+		line-height: var(--text-meta--line-height);
 		font-weight: 600;
-		letter-spacing: -0.012em;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+	}
+
+	/* Running text set justified like the brand sheet, hyphenated so lines keep even spacing.
+	   Phone columns are too narrow to justify without wide gaps, so they stay flush left. */
+	.text-just {
+		hyphens: auto;
+		-webkit-hyphens: auto;
+	}
+
+	@media (min-width: 40rem) {
+		.text-just {
+			text-align: justify;
+		}
 	}
 
 	/* Figures and facts: tabular, so columns of numbers line up */
@@ -169,6 +206,26 @@
 		font-size: 0.8125rem;
 		line-height: 1.3;
 		color: var(--color-ink-mute);
+	}
+
+	/* Two light sections in a row: a hairline, aligned with the text, marks where one ends */
+	.sheet + .sheet > div {
+		position: relative;
+	}
+
+	.sheet + .sheet > div::before {
+		content: '';
+		position: absolute;
+		top: 0;
+		inset-inline: 1.25rem;
+		height: 1px;
+		background: var(--color-rule);
+	}
+
+	@media (min-width: 40rem) {
+		.sheet + .sheet > div::before {
+			inset-inline: 2rem;
+		}
 	}
 
 	/* Title block (cajetín), the information device of a drawing sheet (hero drawing only) */
@@ -185,12 +242,7 @@
 		background: #fff;
 	}
 
-	/* A plotted sheet: white panel with a hairline edge, for drawings and forms */
-	.panel {
-		background: #fff;
-		border: 1px solid var(--color-rule);
-		border-radius: 10px;
-	}
+
 
 	/* Facts of a project or a person: label beside value, hairlines between rows */
 	.facts > div {
@@ -217,13 +269,16 @@
 	.btn-primary {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.6rem;
+		gap: 0.65rem;
 		background: var(--color-sds-blue);
 		color: #fff;
-		font-weight: 550;
-		line-height: 1.4;
-		padding: 0.8rem 1.3rem;
-		border-radius: 6px;
+		font-family: var(--font-display);
+		font-size: 0.78125rem;
+		font-weight: 700;
+		line-height: 1.3;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		padding: 1rem 1.4rem;
 		transition: background-color 150ms ease;
 	}
 
@@ -235,10 +290,14 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.5rem;
-		font-weight: 550;
-		line-height: 1.4;
+		font-family: var(--font-display);
+		font-size: 0.78125rem;
+		font-weight: 700;
+		line-height: 1.3;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
 		color: var(--color-sds-blue);
-		padding: 0.8rem 0.25rem;
+		padding: 1rem 0.25rem;
 		text-decoration: underline;
 		text-decoration-thickness: 1px;
 		text-decoration-color: rgb(15 101 176 / 0.35);
@@ -251,33 +310,7 @@
 		text-decoration-color: currentColor;
 	}
 
-	/* Grid-axis bubble, as used on structural plans */
-	.eje {
-		display: inline-grid;
-		place-items: center;
-		width: 2.1rem;
-		height: 2.1rem;
-		border: 1px solid var(--color-rule-strong);
-		border-radius: 999px;
-		font-weight: 600;
-		font-size: 0.875rem;
-		font-variant-numeric: tabular-nums;
-		background: var(--color-paper);
-	}
 
-	/* Dash-dot axis line */
-	.eje-line {
-		background-image: linear-gradient(
-			to right,
-			var(--color-sds-grey) 0 14px,
-			transparent 14px 18px,
-			var(--color-sds-grey) 18px 21px,
-			transparent 21px 25px
-		);
-		background-size: 25px 1px;
-		background-repeat: repeat-x;
-		height: 1px;
-	}
 
 	/* Blueprint sheet: navy with a fine drafting grid and a soft light in the middle */
 	.blueprint {
